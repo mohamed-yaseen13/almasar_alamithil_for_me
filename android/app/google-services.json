@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "327989563041",
+    "project_id": "almasar-alamithil-5b951",
+    "storage_bucket": "almasar-alamithil-5b951.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327989563041:android:437606acd7ce33fcfa6ae0",
+        "android_client_info": {
+          "package_name": "com.zeroonez.almasar_alamithil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsWZE7QTHfV6YLHD1JjtSf5GZwmhBHy-Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
