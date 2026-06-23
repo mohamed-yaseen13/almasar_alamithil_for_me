@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/helper_function/navigation.dart';
 import '../../../../core/helper_function/prefs.dart';
-import '../../../auth/presentation/providers/login_provider.dart';
+import '../../../auth/presentation/providers/login/login_provider.dart';
 import '../pages/onboarding_page.dart';
 
 class OnboardingEntity {

@@ -1,4 +1,5 @@
-import 'package:almasar_alamithil/features/auth/presentation/providers/login_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/Theme/theme_provider.dart';
@@ -21,6 +22,7 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => OnboardingProvider()),
         ChangeNotifierProvider(create: (_) => ProgressProvider()),
         ChangeNotifierProvider(create: (_) => LoginProvider()),
+        ChangeNotifierProvider(create: (_) => OtpProvider()),
       ],
       child: child,
     );

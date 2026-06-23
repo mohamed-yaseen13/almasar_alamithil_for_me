@@ -106,7 +106,7 @@ flutter:
   assets:
     - assets/images/logo/
     - assets/images/onboarding/
-    - assets/icons/
+    - assets/icons/auth/
     - assets/lotties/
     - assets/fonts/
     - assets/languages/

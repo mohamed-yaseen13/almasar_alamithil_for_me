@@ -1,0 +1,46 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/widgets/checkbox_widget.dart';
+import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+class LoginForm extends StatelessWidget {
+  const LoginForm({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final loginProvider = context.read<LoginProvider>();
+    final style = context.text.bodyMedium;
+
+    return Form(
+      key: loginProvider.formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ListTextFieldWidget(inputs: loginProvider.loginInputs),
+          SizedBox(height: 12.h),
+          Row(
+            children: [
+              CheckBoxWidget(
+                check: loginProvider.isAcceptTerms,
+                onChange: (value) {
+                  loginProvider.toggleAcceptTerms();
+                },
+              ),
+              SizedBox(width: 12.w),
+              Text(LanguageProvider.translate('auth', 'accept'), style: style),
+              Text(
+                LanguageProvider.translate('auth', 'terms'),
+                style: style!.copyWith(color: context.colors.primary),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
