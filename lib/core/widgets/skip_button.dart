@@ -17,12 +17,15 @@ class SkipButton extends StatelessWidget {
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24.r),
-            side: BorderSide(color: context.colors.tertiary),
+            side: BorderSide(color: context.colors.primary),
           ),
         ),
         child: Text(
           LanguageProvider.translate('global', 'skip'),
-          style: context.text.bodySmall,
+          style: context.text.bodySmall!.copyWith(
+            color: Colors.white,
+            fontSize: 500.sp,
+          ),
         ),
       ),
     );

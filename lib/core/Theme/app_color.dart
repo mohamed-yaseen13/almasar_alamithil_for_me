@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 class AppColor {
   AppColor._();
 
-  static const Color scaffoldBackgroundColor = Color(0xFFFCFCFD);
+  static const Color scaffoldBackgroundColor = Colors.white;
 
-  static const Color primaryColor = Color(0xFF234F68);
+  static const Color primaryColor = Color(0xFF355095);
 
   static const Color secondaryColor = Color(0xFF9DA4AE);
 
