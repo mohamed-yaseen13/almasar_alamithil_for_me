@@ -11,6 +11,17 @@ class CarPriceRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final style1 = context.text.bodyMedium!.copyWith(
+      fontSize: 8.sp,
+      color: Colors.white,
+      decoration: TextDecoration.lineThrough,
+      decorationColor: Colors.white,
+    );
+
+    final style2 = context.text.bodyMedium!.copyWith(
+      fontSize: 8.sp,
+      color: Colors.white,
+    );
     return Row(
       children: [
         Spacer(),
@@ -25,43 +36,12 @@ class CarPriceRowWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                '${car.oldPrice.toStringAsFixed(0)} ',
-                style: context.text.bodyMedium!.copyWith(
-                  fontSize: 8.sp,
-                  color: Colors.white,
-                  decoration: TextDecoration.lineThrough,
-                  decorationColor: Colors.white,
-                ),
+                '${car.oldPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ',
+                style: style1,
               ),
               Text(
-                "${LanguageProvider.translate('home', 'riyal')} ",
-                style: context.text.bodyMedium!.copyWith(
-                  fontSize: 8.sp,
-                  color: Colors.white,
-                  decoration: TextDecoration.lineThrough,
-                  decorationColor: Colors.white,
-                ),
-              ),
-              Text(
-                '${car.newPrice.toStringAsFixed(0)} ',
-                style: context.text.bodyMedium!.copyWith(
-                  fontSize: 8.sp,
-                  color: Colors.white,
-                ),
-              ),
-              Text(
-                "${LanguageProvider.translate('home', 'riyal')} ",
-                style: context.text.bodyMedium!.copyWith(
-                  fontSize: 8.sp,
-                  color: Colors.white,
-                ),
-              ),
-              Text(
-                LanguageProvider.translate('home', 'per_day'),
-                style: context.text.bodyMedium!.copyWith(
-                  fontSize: 8.sp,
-                  color: Colors.white,
-                ),
+                '${car.newPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ${LanguageProvider.translate('home', 'per_day')}',
+                style: style2,
               ),
             ],
           ),

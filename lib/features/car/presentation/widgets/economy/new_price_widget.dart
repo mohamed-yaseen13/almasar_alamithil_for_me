@@ -23,16 +23,11 @@ class NewPriceWidget extends StatelessWidget {
           color: Color(0xFFFCC340),
           borderRadius: BorderRadius.circular(5.r),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('${newPrice.toStringAsFixed(0)} ', style: style),
-            Text(
-              "${LanguageProvider.translate('home', 'riyal')} ",
-              style: style,
-            ),
-            Text(LanguageProvider.translate('home', 'per_day'), style: style),
-          ],
+        child: Center(
+          child: Text(
+            '${newPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ${LanguageProvider.translate('home', 'per_day')}',
+            style: style,
+          ),
         ),
       ),
     );

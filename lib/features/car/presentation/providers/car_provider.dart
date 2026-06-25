@@ -1,6 +1,12 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/models/text_field_model.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/search/presentation/pages/search_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CarProvider extends ChangeNotifier {
   List<CarEntity> list1 = [
@@ -68,4 +74,23 @@ class CarProvider extends ChangeNotifier {
       engineType: 'بنزين',
     ),
   ];
+
+  List<TextFieldModel> search = [];
+
+  void goToSearchPage() {
+    search = [
+      TextFieldModel(
+        key: 'search',
+        controller: TextEditingController(),
+        hint: LanguageProvider.translate('home', 'search'),
+        next: false,
+        validator: (value) {
+          return null;
+        },
+        prefix: SvgWidget(svg: AppImages.searchIcon),
+        contentPadding: EdgeInsets.symmetric(horizontal: 12.w),
+      ),
+    ];
+    navP(SearchPage());
+  }
 }

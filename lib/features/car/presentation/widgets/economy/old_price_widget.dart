@@ -28,20 +28,11 @@ class OldPriceWidget extends StatelessWidget {
             topEnd: Radius.circular(14.r),
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              '${oldPrice.toStringAsFixed(0)} ',
-              style: style,
-              textAlign: TextAlign.center,
-            ),
-            Text(
-              "${LanguageProvider.translate('home', 'riyal')} ",
-              style: style,
-            ),
-            Text(LanguageProvider.translate('home', 'per_day'), style: style),
-          ],
+        child: Center(
+          child: Text(
+            '${oldPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ${LanguageProvider.translate('home', 'per_day')}',
+            style: style,
+          ),
         ),
       ),
     );

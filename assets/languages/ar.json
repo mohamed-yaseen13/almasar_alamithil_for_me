@@ -42,7 +42,8 @@
   },
   "app_bar": {
     "otp": "كود التحقق",
-    "continue": "اكمل بياناتك"
+    "continue": "اكمل بياناتك",
+    "search": "البحث"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -80,5 +81,9 @@
     "categories": "الفئات",
     "economy_cars": "سيارات اقتصاديه",
     "default_cars": "سيارات متوسطة"
+  },
+  "search": {
+    "search_results": "نتائج البحث",
+    "availabe_cars": "سيارة متاحة"
   }
 }
