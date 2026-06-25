@@ -36,7 +36,7 @@ extension LoginOperations on LoginProvider {
               Text(
                 LanguageProvider.translate('auth', 'phone'),
                 style: Constants.globalContext().text.bodyMedium!.copyWith(
-                  color: Color(0xFF5B5B5B),
+                  color: Constants.globalContext().colors.secondary,
                 ),
               ),
             ],
@@ -45,7 +45,7 @@ extension LoginOperations on LoginProvider {
         title: Text(
           LanguageProvider.translate('auth', 'phone'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
-            color: Color(0xFF5B5B5B),
+            color: Constants.globalContext().colors.secondary,
           ),
         ),
       ),

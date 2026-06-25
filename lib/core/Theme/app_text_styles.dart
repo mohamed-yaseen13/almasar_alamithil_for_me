@@ -5,26 +5,14 @@ class AppTextStyles {
   AppTextStyles._();
 
   static TextStyle get headline =>
-      TextStyle(
-        fontSize: 24.sp,
-        fontWeight: FontWeight.bold,
-      );
+      TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold);
 
   static TextStyle get title =>
-      TextStyle(
-        fontSize: 18.sp,
-        fontWeight: FontWeight.w600,
-      );
+      TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600);
 
   static TextStyle get body =>
-      TextStyle(
-        fontSize: 14.sp,
-        fontWeight: FontWeight.normal,
-      );
+      TextStyle(fontSize: 14.sp, fontWeight: FontWeight.normal);
 
   static TextStyle get caption =>
-      TextStyle(
-        fontSize: 12.sp,
-        color: Colors.grey,
-      );
+      TextStyle(fontSize: 12.sp, color: Colors.grey);
 }

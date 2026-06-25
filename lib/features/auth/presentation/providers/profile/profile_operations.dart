@@ -1,0 +1,279 @@
+import 'dart:io';
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
+import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
+import 'package:almasar_alamithil/core/helper_function/image.dart';
+import 'package:almasar_alamithil/core/helper_function/loading.dart';
+import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
+import 'package:almasar_alamithil/core/models/text_field_model.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+import '../../../../../core/constants/constants.dart';
+
+extension ProfileOperations on ProfileProvider {
+  Future<void> pickProfileImage() async {
+    final XFile? pickedFile = await chooseMedia<XFile>();
+    if (pickedFile != null) {
+      updateImage(pickedFile);
+    }
+  }
+
+  void updateImage(XFile image) {
+    this.image = image;
+    rebuild();
+  }
+
+  ImageProvider<Object> showUserImage() {
+    if (image != null) {
+      return FileImage(File(image!.path));
+    } else if (userEntity != null &&
+        userEntity!.image != null &&
+        userEntity!.image!.isNotEmpty) {
+      return CachedNetworkImageProvider(userEntity!.image!);
+    } else {
+      return AssetImage(AppImages.userImagePlaceHolder);
+    }
+  }
+
+  void initInputs() {
+    userInputs = [
+      TextFieldModel(
+        key: 'name',
+        controller: TextEditingController(),
+        validator: (value) => validateName(value),
+        prefix: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgWidget(svg: AppImages.userIcon),
+              SizedBox(width: 8.w),
+              Text(
+                LanguageProvider.translate('auth', 'full_name'),
+                style: Constants.globalContext().text.bodyMedium!.copyWith(
+                  color: Constants.globalContext().colors.secondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        title: Text(
+          LanguageProvider.translate('auth', 'name'),
+          style: Constants.globalContext().text.titleMedium!.copyWith(
+            color: Constants.globalContext().colors.secondary,
+          ),
+        ),
+      ),
+      TextFieldModel(
+        key: 'phone',
+        controller: TextEditingController(),
+        textInputType: TextInputType.phone,
+        validator: (value) => validatePhone(value),
+        prefix: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgWidget(svg: AppImages.phoneIcon),
+              SizedBox(width: 8.w),
+              Text(
+                LanguageProvider.translate('auth', 'phone'),
+                style: Constants.globalContext().text.bodyMedium!.copyWith(
+                  color: Constants.globalContext().colors.secondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        title: Text(
+          LanguageProvider.translate('auth', 'phone'),
+          style: Constants.globalContext().text.titleMedium!.copyWith(
+            color: Constants.globalContext().colors.secondary,
+          ),
+        ),
+      ),
+      TextFieldModel(
+        key: 'email',
+        controller: TextEditingController(),
+        textInputType: TextInputType.emailAddress,
+        next: false,
+        validator: (value) => validateEmail(value),
+        prefix: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgWidget(svg: AppImages.emailIcon),
+              SizedBox(width: 8.w),
+              Text(
+                LanguageProvider.translate('auth', 'email'),
+                style: Constants.globalContext().text.bodyMedium!.copyWith(
+                  color: Constants.globalContext().colors.secondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        title: Text(
+          LanguageProvider.translate('auth', 'email'),
+          style: Constants.globalContext().text.titleMedium!.copyWith(
+            color: Constants.globalContext().colors.secondary,
+          ),
+        ),
+      ),
+    ];
+  }
+
+  Future<void> pickLicense() async {
+    final XFile? pickedFile = await chooseMedia<XFile>();
+    if (pickedFile != null) {
+      updateLicense(pickedFile);
+    }
+  }
+
+  void updateLicense(XFile license) {
+    this.license = license;
+    rebuild();
+  }
+
+  Widget showLicense() {
+    if (license != null) {
+      return Image.file(
+        File(license!.path),
+        width: 343.w,
+        height: 175.h,
+        fit: BoxFit.cover,
+      );
+    } else if (userEntity != null &&
+        userEntity!.license != null &&
+        userEntity!.license!.isNotEmpty) {
+      return CachedNetworkImage(
+        imageUrl: userEntity!.license!,
+        width: 343.w,
+        height: 175.h,
+        fit: BoxFit.cover,
+      );
+    } else {
+      return SizedBox(
+        width: 343.w,
+        height: 175.h,
+        child: DottedBorder(
+          options: RoundedRectDottedBorderOptions(
+            radius: Radius.circular(16.r),
+            color: Constants.globalContext().colors.secondary.withAlpha(40),
+            dashPattern: [16, 16],
+            strokeWidth: 5.w,
+          ),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgWidget(svg: AppImages.licenseIcon),
+                Text(
+                  LanguageProvider.translate('auth', 'pick_license'),
+                  style: Constants.globalContext().text.bodyMedium!.copyWith(
+                    fontSize: 16.sp,
+                    color: Color(0xFF444444),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
+  void submit() {
+    String nameError = '';
+    for (var element in userInputs) {
+      if (!formKey.currentState!.validate()) {
+        String? error = element.validator!(element.controller.text);
+        if (error != null && error.isNotEmpty) {
+          nameError += '$error\n';
+        }
+      }
+    }
+    if (nameError.isEmpty) {
+      updateProfile();
+    } else {
+      showToast(nameError.trim());
+    }
+  }
+
+  Future<void> updateProfile() async {
+    // Map<String, dynamic> data = {};
+    // for (var element in userInputs) {
+    //   data[element.key] = element.controller.text;
+    // }
+    // if (image != null) {
+    //   data['image'] = await MultipartFile.fromFile(image!.path);
+    // }
+    loading();
+    await delay(300);
+    navPopLoading();
+    Constants.globalContext().read<NavBarProvider>().goTo();
+    // var response = await authUseCases.updateProfile(data);
+    // response.fold(
+    //   (l) {
+    //     showToast(l.message ?? "");
+    //   },
+    //   (r) {
+    //     successLogin(userEntity: r);
+    //   },
+    // );
+  }
+
+  // void successLogin({required UserEntity userEntity}) async {
+  //   this.userEntity = userEntity;
+  //   if (userEntity.token != null) {
+  //     ApiHandel.getInstance.updateHeader(userEntity.token!);
+  //     sharedPreferences.setString('token', userEntity.token!);
+  //   }
+  //   if (userEntity.firstName == null ||
+  //       userEntity.lastName == null ||
+  //       userEntity.email == null) {
+  //     goTo();
+  //   } else {
+  //     Constants.globalContext().read<NavBarProvider>().goTo();
+  //   }
+  // }
+
+  // Future<void> getProfile() async {
+  //   var response = await authUseCases.getProfile();
+  //   response.fold(
+  //     (l) {
+  //       showToast(l.message ?? "");
+  //     },
+  //     (r) {
+  //       userEntity = r;
+  //       rebuild();
+  //     },
+  //   );
+  // }
+
+  // Future<void> refreshToken() async {
+  //   String? token = sharedPreferences.getString('token');
+  //   Map<String, dynamic> data = {};
+  //   data['token'] = token;
+  //   var response = await authUseCases.refreshToken(data);
+  //   response.fold(
+  //     (l) {
+  //       showToast(l.message ?? "");
+  //     },
+  //     (r) {
+  //       ApiHandel.getInstance.updateHeader(r);
+  //       sharedPreferences.setString('token', r);
+  //     },
+  //   );
+  // }
+}

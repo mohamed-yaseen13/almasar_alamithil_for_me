@@ -7,7 +7,7 @@ class AppColor {
 
   static const Color primaryColor = Color(0xFF355095);
 
-  static const Color secondaryColor = Color(0xFF9DA4AE);
+  static const Color secondaryColor = Color(0xFF5B5B5B);
 
   static const Color tertiaryColor = Color(0xFFE5E7EB);
 }

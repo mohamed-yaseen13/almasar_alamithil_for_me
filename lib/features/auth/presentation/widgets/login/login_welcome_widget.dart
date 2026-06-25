@@ -18,9 +18,9 @@ class LoginWelcomeWidget extends StatelessWidget {
         SizedBox(height: 18.h),
         Text(
           LanguageProvider.translate('auth', 'enter_phone'),
-          style: context.text.titleMedium!.copyWith(
-            fontSize: 16.sp,
+          style: context.text.bodyMedium!.copyWith(
             color: Color(0xFF444444),
+            fontSize: 16.sp,
           ),
         ),
         SizedBox(height: 24.h),

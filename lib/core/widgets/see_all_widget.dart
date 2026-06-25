@@ -2,32 +2,32 @@ import 'package:flutter/material.dart';
 import '../../features/language/presentation/provider/language_provider.dart';
 
 class SeeAllWidget extends StatelessWidget {
-  const SeeAllWidget({super.key, required this.text});
   final String text;
+  final bool? seeAll;
+
+  const SeeAllWidget({super.key, required this.text, this.seeAll = true});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            text,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          LanguageProvider.translate('see_all', text),
+          style: theme.textTheme.headlineLarge?.copyWith(
+            fontWeight: FontWeight.bold,
           ),
+        ),
+        if (seeAll == true)
           Text(
             LanguageProvider.translate("global", "see_all"),
-            style: theme.textTheme.titleMedium?.copyWith(
+            style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.primary,
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 }
