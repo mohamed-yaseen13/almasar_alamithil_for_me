@@ -1,0 +1,66 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+class StationWidget extends StatelessWidget {
+  final StationEntity entity;
+
+  const StationWidget({super.key, required this.entity});
+
+  @override
+  Widget build(BuildContext context) {
+    final stationProvider = context.read<StationProvider>();
+    final isSelected = stationProvider.isSelected(entity);
+
+    return GestureDetector(
+      onTap: () {
+        stationProvider.onSelect(entity);
+      },
+      child: Container(
+        height: 84.h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color: isSelected
+                ? context.colors.primary.withAlpha(50)
+                : Colors.transparent,
+            width: 2.w,
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12.w),
+          child: Row(
+            children: [
+              Container(
+                width: 48.w,
+                height: 48.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
+                  color: context.colors.primary.withAlpha(25),
+                ),
+                child: Center(
+                  child: SvgWidget(svg: entity.icon, width: 20.w, height: 20.h),
+                ),
+              ),
+              SizedBox(width: 12.w),
+              Text(
+                LanguageProvider.translate('home', entity.name),
+                style: context.text.titleMedium,
+              ),
+              Spacer(),
+              isSelected
+                  ? SvgWidget(svg: AppImages.stationSelectedIcon)
+                  : Icon(Icons.arrow_forward_ios_rounded, size: 12.sp),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

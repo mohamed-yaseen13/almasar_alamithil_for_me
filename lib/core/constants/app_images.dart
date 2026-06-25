@@ -43,4 +43,12 @@ class AppImages {
   static const String car4 = 'assets/images/home/car4.png';
   static const String car5 = 'assets/images/home/car5.png';
   static const String car6 = 'assets/images/home/car6.png';
+  static const String stationIcon = 'assets/icons/home/station_icon.svg';
+  static const String planeIcon = 'assets/icons/home/plane_icon.svg';
+  static const String filterPlaneIcon =
+      'assets/icons/home/filter_plane_icon.svg';
+  static const String filterStationIcon =
+      'assets/icons/home/filter_station_icon.svg';
+  static const String stationSelectedIcon =
+      'assets/icons/home/station_selected_icon.svg';
 }

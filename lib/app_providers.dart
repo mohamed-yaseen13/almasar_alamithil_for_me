@@ -3,6 +3,8 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/login/log
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/Theme/theme_provider.dart';
@@ -29,6 +31,8 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
         ChangeNotifierProvider(create: (_) => NavBarProvider()),
         ChangeNotifierProvider(create: (_) => CarProvider()),
+        ChangeNotifierProvider(create: (_) => StationProvider()),
+        ChangeNotifierProvider(create: (_) => StationFilterProvider()),
       ],
       child: child,
     );
