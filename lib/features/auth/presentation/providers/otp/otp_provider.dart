@@ -14,6 +14,8 @@ class OtpProvider extends ChangeNotifier {
   late String phone;
   String? hashedCode;
 
+  bool isOrder = false;
+
   void rebuild() {
     notifyListeners();
   }

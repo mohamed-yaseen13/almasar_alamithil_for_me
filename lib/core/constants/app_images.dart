@@ -70,4 +70,25 @@ class AppImages {
   static const String dateIcon = 'assets/icons/car/date_icon.svg';
   static const String timeIcon = 'assets/icons/car/time_icon.svg';
   static const String successIcon = 'assets/icons/car/success_icon.svg';
+
+  // payment
+  static const String applePayIcon = "assets/icons/payment/apple_pay_icon.svg";
+  static const String samsungPayIcon =
+      "assets/icons/payment/samsung_pay_icon.svg";
+  static const String creditPayIcon =
+      "assets/icons/payment/credit_card_icon.svg";
+  static const String tabiPayIcon = "assets/icons/payment/tabi_pay_icon.svg";
+  static const String tamaraPayIcon =
+      "assets/icons/payment/tamara_pay_icon.svg";
+  static const String walletIcon = "assets/icons/payment/wallet_icon.svg";
+  static const String circleIcon = "assets/icons/payment/circle_icon.svg";
+  static const String selectedCircleIcon =
+      "assets/icons/payment/selected_circle_icon.svg";
+
+  // Address
+  static const String homeIcon = "assets/icons/address/home_icon.svg";
+  static const String workIcon = "assets/icons/address/work_icon.svg";
+  static const String clubIcon = "assets/icons/address/club_icon.svg";
+  static const String editIcon = "assets/icons/address/edit_icon.svg";
+  static const String deleteIcon = "assets/icons/address/delete_icon.svg";
 }

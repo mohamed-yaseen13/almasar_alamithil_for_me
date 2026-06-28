@@ -9,7 +9,7 @@ import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/small_login_form_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/terms_widget.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/widgets/coupon_widget.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/create_order_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_conditions_list_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/section_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_delivery_list_widget.dart';
@@ -62,8 +62,10 @@ class CarPage extends StatelessWidget {
                   ),
                   SizedBox(height: 24.h),
                   OrderDeliveryListWidget(),
+                  // validation widget
                   SizedBox(height: 24.h),
                   ListTextFieldWidget(inputs: createOrderProvider.orderInputs),
+                  // validation widget
                   SizedBox(height: 24.h),
                   if (context.read<ProfileProvider>().userEntity == null)
                     SmallLoginFormWidget(),
@@ -76,6 +78,7 @@ class CarPage extends StatelessWidget {
                     height: 78.h,
                     child: TermsWidget(),
                   ),
+                  // validation widget
                   SizedBox(height: 24.h),
                   SectionWidget(
                     text: 'payment',

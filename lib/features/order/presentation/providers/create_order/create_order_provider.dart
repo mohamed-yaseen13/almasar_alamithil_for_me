@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 class CreateOrderProvider extends ChangeNotifier {
   DateTime? deliveryDate;
-  String? rentPeriod;
   String? deliveryTime;
 
   List<TextFieldModel> orderInputs = [];

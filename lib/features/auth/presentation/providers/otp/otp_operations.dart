@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -53,7 +54,12 @@ extension OtpOperations on OtpProvider {
     await delay(300);
     // final response = await authUseCases.checkCode(data);
     navPopLoading();
-    Constants.globalContext().read<ProfileProvider>().goTo();
+    if (isOrder) {
+      Constants.globalContext().read<OrderDetailsProvider>().goTo();
+    } else {
+      Constants.globalContext().read<ProfileProvider>().goTo();
+    }
+
     // response.fold(
     //   (l) {
     //     showToast(l.message!);

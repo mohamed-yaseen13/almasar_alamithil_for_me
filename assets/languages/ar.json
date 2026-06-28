@@ -33,14 +33,20 @@
     "confirm": "تأكيد",
     "order_now": "حجز الآن",
     "order": "احجز الآن",
-    "apply": "تطبيق"
+    "apply": "تطبيق",
+    "pay_now": "ادفع الآن",
+    "confirm_address": "تأكيد العنوان"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
-    "must_accept_term": "لابد من الموافقة علي الشروط",
+    "must_accept_terms": "لابد من الموافقة علي الشروط",
     "otp_invalid": "الكود غير صالح",
     "name": "من فضلك ادخل اسمك",
-    "email": "من فضلك ادخل بريدك الالكنروني"
+    "email": "من فضلك ادخل بريدك الالكنروني",
+    "delivery_method_required": "برجاء اختيار طريقة التوصيل",
+    "delivery_date_required": "برجاء اختيار موعد الاستلام",
+    "rent_period_required": "برجاء اختار مدة الايجار",
+    "delivery_time_required": "برجاء اختيار وقت الاستلام"
   },
   "app_bar": {
     "otp": "كود التحقق",
@@ -144,5 +150,21 @@
     "phone": "رقم الهاتف",
     "full_name": "الاسم بالكامل",
     "email": "البريد الالكتروني"
+  },
+  "payment": {
+    "apple_pay": "ابل باي",
+    "samsung_pay": "سامسونج باي",
+    "credit": "بطاقة ائتمانية",
+    "tabi_pay": "تابي",
+    "tamara": "تمارا",
+    "wallet": "المحفظة",
+    "select_payment_method": "اختار طريقة الدفع"
+  },
+  "address": {
+    "home": "المنزل",
+    "work": "العمل",
+    "club": "النادي",
+    "address": "12 شارع السيده امنه ، مصطفي كامل",
+    "select_address": "اختار عنوان للتوصيل"
   }
 }

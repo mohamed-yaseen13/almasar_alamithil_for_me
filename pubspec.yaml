@@ -113,6 +113,8 @@ flutter:
     - assets/icons/nav/
     - assets/icons/home/
     - assets/icons/car/
+    - assets/icons/payment/
+    - assets/icons/address/
 
     - assets/lotties/
 

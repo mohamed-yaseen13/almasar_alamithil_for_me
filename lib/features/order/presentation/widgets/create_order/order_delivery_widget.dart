@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/features/address/presentation/widgets/addresses_list_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/delivery_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
@@ -18,10 +19,16 @@ class OrderDeliveryWidget extends StatelessWidget {
     final isSelected = receiptMethodProvider.isSelected(entity);
 
     return GestureDetector(
-      onTap: () {
+      onTap: () async {
         receiptMethodProvider.onSelect(entity);
         if (entity.id == 0) {
-          // show bottom sheet for address
+          await showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            builder: (bottomSheetContext) {
+              return AddressesListWidget();
+            },
+          );
         }
       },
       child: Container(
