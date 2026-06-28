@@ -1,10 +1,10 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/helper_function/navigation.dart';
 import '../../../../core/helper_function/prefs.dart';
-import '../../../auth/presentation/providers/login/login_provider.dart';
 import '../pages/onboarding_page.dart';
 
 class OnboardingEntity {
@@ -66,7 +66,7 @@ class OnboardingProvider extends ChangeNotifier {
 
   void finishOnboarding() async {
     await setIsFirstTime(false);
-    Constants.globalContext().read<LoginProvider>().goTo();
+    Constants.globalContext().read<NavBarProvider>().goTo();
   }
 
   void goTo() {

@@ -1,12 +1,8 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
-import 'package:almasar_alamithil/features/auth/domain/entities/user_entity.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/pages/home_page.dart';
 import 'package:almasar_alamithil/features/nav/presentation/pages/nav_view.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class NavItemEntity {
   final String title;
@@ -48,9 +44,6 @@ class NavBarProvider extends ChangeNotifier {
   }
 
   void goTo() {
-    Constants.globalContext().read<ProfileProvider>().userEntity = UserEntity(
-      name: "محمد ياسين",
-    );
     navPARU(NavView());
   }
 }

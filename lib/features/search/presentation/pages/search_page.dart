@@ -1,7 +1,7 @@
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/default/search/searched_cars_list_widget.dart';
+import 'package:almasar_alamithil/features/car/presentation/widgets/search/searched_cars_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';

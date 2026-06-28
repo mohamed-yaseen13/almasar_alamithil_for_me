@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../features/language/presentation/provider/language_provider.dart';
@@ -31,7 +32,9 @@ class ListTextFieldWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final defaultTextStyle = style ?? theme.textTheme.bodyMedium;
+    final defaultTextStyle =
+        style ??
+        context.text.bodyMedium!.copyWith(color: context.colors.secondary);
 
     List telInputs = ['phone', 'whats', 'whatsapp'];
 
@@ -58,13 +61,7 @@ class ListTextFieldWidget extends StatelessWidget {
                   return Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        input.editTextString!,
-                        style: defaultTextStyle?.copyWith(
-                          color: finalTextColor,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      Text(input.editTextString!, style: defaultTextStyle),
                       SizedBox(width: .01.sw),
                     ],
                   );
@@ -83,9 +80,7 @@ class ListTextFieldWidget extends StatelessWidget {
                     if (input.label != null)
                       Text(
                         LanguageProvider.translate('inputs', input.label!),
-                        style: defaultTextStyle?.copyWith(
-                          color: finalTextColor,
-                        ),
+                        style: defaultTextStyle,
                       ),
                   ],
                 );
@@ -108,6 +103,7 @@ class ListTextFieldWidget extends StatelessWidget {
             prefix: input.prefix,
             readOnly: input.readOnly,
             width: input.width,
+            height: input.height,
             contentPadding: input.contentPadding,
           );
         }),

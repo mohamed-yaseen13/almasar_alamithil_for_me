@@ -1,8 +1,5 @@
-import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,20 +10,18 @@ class CarSpecsRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = context.text.bodyMedium!.copyWith(
-      fontSize: 11.sp,
-      color: Color(0xFF444650),
-    );
     return Row(
       children: [
-        SvgWidget(svg: AppImages.personIcon),
-        SizedBox(width: 4.w),
-        Text('${car.passengers.toString()} ', style: style),
-        Text(LanguageProvider.translate('home', 'passengers'), style: style),
-        SizedBox(width: 24.w),
-        SvgWidget(svg: AppImages.engineIcon),
-        SizedBox(width: 4.w),
-        Text(car.engineType, style: style),
+        Row(
+          children: List.generate(car.specs.length, (index) {
+            return Padding(
+              padding: EdgeInsetsDirectional.only(
+                end: index == car.specs.length - 1 ? 0 : 24.w,
+              ),
+              child: CarSpecWidget(spec: car.specs[index]),
+            );
+          }),
+        ),
         Spacer(),
         Icon(
           car.isFavorited ? Icons.favorite : Icons.favorite_border,

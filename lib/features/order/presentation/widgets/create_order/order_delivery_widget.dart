@@ -1,0 +1,57 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/delivery_entity.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+class OrderDeliveryWidget extends StatelessWidget {
+  final DeliveryEntity entity;
+
+  const OrderDeliveryWidget({super.key, required this.entity});
+
+  @override
+  Widget build(BuildContext context) {
+    final receiptMethodProvider = context.read<DeliveryProvider>();
+    final isSelected = receiptMethodProvider.isSelected(entity);
+
+    return GestureDetector(
+      onTap: () {
+        receiptMethodProvider.onSelect(entity);
+        if (entity.id == 0) {
+          // show bottom sheet for address
+        }
+      },
+      child: Container(
+        width: 150.w,
+        height: 84.h,
+        decoration: BoxDecoration(
+          color: isSelected ? Color(0xFFF0F4FF) : Colors.white,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected ? context.colors.primary : Color(0xFFEDEDF3),
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgWidget(
+              svg: entity.icon,
+              color: isSelected ? context.colors.primary : Color(0xFF444650),
+            ),
+            SizedBox(height: 8.h),
+            Text(
+              LanguageProvider.translate('car', entity.name),
+              style: context.text.titleMedium!.copyWith(
+                fontSize: 14.sp,
+                color: isSelected ? context.colors.primary : Color(0xFF444650),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

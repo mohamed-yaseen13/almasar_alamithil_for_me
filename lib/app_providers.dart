@@ -2,9 +2,15 @@ import 'package:almasar_alamithil/features/car/presentation/providers/car_provid
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/rent_period_provider.dart';
+import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/Theme/theme_provider.dart';
@@ -32,7 +38,13 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => NavBarProvider()),
         ChangeNotifierProvider(create: (_) => CarProvider()),
         ChangeNotifierProvider(create: (_) => StationProvider()),
+        ChangeNotifierProvider(create: (_) => StationSelectorProvider()),
         ChangeNotifierProvider(create: (_) => StationFilterProvider()),
+        ChangeNotifierProvider(create: (_) => CreateOrderProvider()),
+        ChangeNotifierProvider(create: (_) => DeliveryProvider()),
+        ChangeNotifierProvider(create: (_) => RentPeriodProvider()),
+        ChangeNotifierProvider(create: (_) => CouponProvider()),
+        ChangeNotifierProvider(create: (_) => PaymentProvider()),
       ],
       child: child,
     );

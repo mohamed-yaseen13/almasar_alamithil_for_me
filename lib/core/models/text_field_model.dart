@@ -10,7 +10,7 @@ class TextFieldModel {
   String? Function(String?)? validator;
   Widget? suffix, prefix, title;
   void Function()? onTap;
-  double? width;
+  double? width, height;
   int? min, max;
   String? editTextString;
   EdgeInsets? contentPadding;
@@ -37,6 +37,7 @@ class TextFieldModel {
     this.min,
     this.max,
     this.width,
+    this.height,
     this.contentPadding,
     this.obscureText = false,
     this.titleWidgets,

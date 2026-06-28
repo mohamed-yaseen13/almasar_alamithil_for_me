@@ -37,8 +37,7 @@ class AppImages {
   static const String car1 = 'assets/images/home/car1.png';
   static const String car2 = 'assets/images/home/car2.png';
   static const String starIcon = 'assets/icons/home/star_icon.svg';
-  static const String personIcon = 'assets/icons/home/person_icon.svg';
-  static const String engineIcon = 'assets/icons/home/engine_icon.svg';
+
   static const String car3 = 'assets/images/home/car3.png';
   static const String car4 = 'assets/images/home/car4.png';
   static const String car5 = 'assets/images/home/car5.png';
@@ -51,4 +50,24 @@ class AppImages {
       'assets/icons/home/filter_station_icon.svg';
   static const String stationSelectedIcon =
       'assets/icons/home/station_selected_icon.svg';
+
+  // Car
+  static const String personIcon = 'assets/icons/car/person_icon.svg';
+  static const String engineIcon = 'assets/icons/car/engine_icon.svg';
+  static const String transmissiomIcon =
+      'assets/icons/car/transmission_icon.svg';
+  static const String colorIcon = 'assets/icons/car/color_icon.svg';
+  static const String ageIcon = 'assets/icons/car/age_icon.svg';
+  static const String licenseCardIcon = 'assets/icons/car/license_icon.svg';
+  static const String identityCardIcon =
+      'assets/icons/car/identity_card_icon.svg';
+  static const String insuranceIcon = 'assets/icons/car/insurance_icon.svg';
+  static const String counterIcon = 'assets/icons/car/counter_icon.svg';
+  static const String screenIcon = 'assets/icons/car/screen_icon.svg';
+  static const String cameraIcon = 'assets/icons/car/camera_icon.svg';
+  static const String deliveryIcon = 'assets/icons/car/delivery_icon.svg';
+  static const String branchIcon = 'assets/icons/car/branch_icon.svg';
+  static const String dateIcon = 'assets/icons/car/date_icon.svg';
+  static const String timeIcon = 'assets/icons/car/time_icon.svg';
+  static const String successIcon = 'assets/icons/car/success_icon.svg';
 }

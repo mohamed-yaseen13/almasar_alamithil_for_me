@@ -3,7 +3,7 @@ import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
-import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -15,12 +15,12 @@ class StationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stationProvider = context.read<StationProvider>();
-    final isSelected = stationProvider.isSelected(entity);
+    final stationSelectorProvider = context.watch<StationSelectorProvider>();
+    final isSelected = stationSelectorProvider.isSelected(entity);
 
     return GestureDetector(
       onTap: () {
-        stationProvider.onSelect(entity);
+        stationSelectorProvider.onSelect(entity);
       },
       child: Container(
         height: 84.h,

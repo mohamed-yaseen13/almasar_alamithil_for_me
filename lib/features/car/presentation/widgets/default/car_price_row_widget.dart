@@ -1,6 +1,5 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -35,14 +34,8 @@ class CarPriceRowWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                '${car.oldPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ',
-                style: style1,
-              ),
-              Text(
-                '${car.newPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ${LanguageProvider.translate('home', 'per_day')}',
-                style: style2,
-              ),
+              Text(car.oldPriceString1, style: style1),
+              Text(car.newPriceString, style: style2),
             ],
           ),
         ),

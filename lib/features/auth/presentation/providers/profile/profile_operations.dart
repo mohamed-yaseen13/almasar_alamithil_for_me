@@ -52,20 +52,9 @@ extension ProfileOperations on ProfileProvider {
         validator: (value) => validateName(value),
         prefix: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.w),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgWidget(svg: AppImages.userIcon),
-              SizedBox(width: 8.w),
-              Text(
-                LanguageProvider.translate('auth', 'full_name'),
-                style: Constants.globalContext().text.bodyMedium!.copyWith(
-                  color: Constants.globalContext().colors.secondary,
-                ),
-              ),
-            ],
-          ),
+          child: SvgWidget(svg: AppImages.userIcon),
         ),
+        hint: LanguageProvider.translate('auth', 'full_name'),
         title: Text(
           LanguageProvider.translate('auth', 'name'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -80,20 +69,9 @@ extension ProfileOperations on ProfileProvider {
         validator: (value) => validatePhone(value),
         prefix: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.w),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgWidget(svg: AppImages.phoneIcon),
-              SizedBox(width: 8.w),
-              Text(
-                LanguageProvider.translate('auth', 'phone'),
-                style: Constants.globalContext().text.bodyMedium!.copyWith(
-                  color: Constants.globalContext().colors.secondary,
-                ),
-              ),
-            ],
-          ),
+          child: SvgWidget(svg: AppImages.phoneIcon),
         ),
+        hint: LanguageProvider.translate('auth', 'phone'),
         title: Text(
           LanguageProvider.translate('auth', 'phone'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -109,22 +87,49 @@ extension ProfileOperations on ProfileProvider {
         validator: (value) => validateEmail(value),
         prefix: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.w),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgWidget(svg: AppImages.emailIcon),
-              SizedBox(width: 8.w),
-              Text(
-                LanguageProvider.translate('auth', 'email'),
-                style: Constants.globalContext().text.bodyMedium!.copyWith(
-                  color: Constants.globalContext().colors.secondary,
-                ),
-              ),
-            ],
-          ),
+          child: SvgWidget(svg: AppImages.emailIcon),
         ),
+        hint: LanguageProvider.translate('auth', 'email'),
         title: Text(
           LanguageProvider.translate('auth', 'email'),
+          style: Constants.globalContext().text.titleMedium!.copyWith(
+            color: Constants.globalContext().colors.secondary,
+          ),
+        ),
+      ),
+    ];
+  }
+
+  void initInputsForCarPage() {
+    userInputs = [
+      TextFieldModel(
+        key: 'name',
+        controller: TextEditingController(),
+        validator: (value) => validateName(value),
+        prefix: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
+          child: SvgWidget(svg: AppImages.userIcon),
+        ),
+        hint: LanguageProvider.translate('auth', 'full_name'),
+        title: Text(
+          LanguageProvider.translate('auth', 'name'),
+          style: Constants.globalContext().text.titleMedium!.copyWith(
+            color: Constants.globalContext().colors.secondary,
+          ),
+        ),
+      ),
+      TextFieldModel(
+        key: 'phone',
+        controller: TextEditingController(),
+        textInputType: TextInputType.phone,
+        validator: (value) => validatePhone(value),
+        prefix: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
+          child: SvgWidget(svg: AppImages.phoneIcon),
+        ),
+        hint: LanguageProvider.translate('auth', 'phone'),
+        title: Text(
+          LanguageProvider.translate('auth', 'phone'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
             color: Constants.globalContext().colors.secondary,
           ),

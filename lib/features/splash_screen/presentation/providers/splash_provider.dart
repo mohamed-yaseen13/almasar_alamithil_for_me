@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/constants.dart';
@@ -32,7 +33,7 @@ class SplashProvider extends ChangeNotifier {
     // }
     if (getIsFirstTime()) {
       // First time - go to onboarding
-      Provider.of<NavBarProvider>(
+      Provider.of<OnboardingProvider>(
         Constants.globalContext(),
         listen: false,
       ).goTo();

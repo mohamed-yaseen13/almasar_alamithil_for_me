@@ -152,9 +152,8 @@ class TextFieldWidget extends StatelessWidget {
           : LanguageProvider.translate('inputs', hintText!),
       fillColor: color ?? theme.inputDecorationTheme.fillColor ?? Colors.white,
       filled: true,
-      hintStyle: theme.textTheme.bodyMedium?.copyWith(
-        color: hintColor ?? Constants.globalContext().colors.secondary,
-        height: 1.2,
+      hintStyle: Constants.globalContext().text.bodyMedium!.copyWith(
+        color: Constants.globalContext().colors.secondary,
       ),
       labelStyle: theme.textTheme.bodySmall?.copyWith(
         color: const Color(0xff8F8C8C),

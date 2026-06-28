@@ -28,20 +28,9 @@ extension LoginOperations on LoginProvider {
         validator: (value) => validatePhone(value),
         prefix: Padding(
           padding: EdgeInsets.symmetric(horizontal: 8.w),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgWidget(svg: AppImages.phoneIcon),
-              SizedBox(width: 8.w),
-              Text(
-                LanguageProvider.translate('auth', 'phone'),
-                style: Constants.globalContext().text.bodyMedium!.copyWith(
-                  color: Constants.globalContext().colors.secondary,
-                ),
-              ),
-            ],
-          ),
+          child: SvgWidget(svg: AppImages.phoneIcon),
         ),
+        hint: LanguageProvider.translate('auth', 'phone'),
         title: Text(
           LanguageProvider.translate('auth', 'phone'),
           style: Constants.globalContext().text.titleMedium!.copyWith(

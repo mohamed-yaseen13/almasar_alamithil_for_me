@@ -1,8 +1,11 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+// import 'package:almasar_alamithil/core/models/provider_structure_model.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
 import 'package:flutter/material.dart';
 
-class StationProvider extends ChangeNotifier {
+class StationProvider extends ChangeNotifier
+// implements ProviderStructureModel<List<StationEntity>>
+{
   List<StationEntity> stationsList = [
     StationEntity(icon: AppImages.stationIcon, name: 'station1', id: 0),
     StationEntity(icon: AppImages.stationIcon, name: 'station2', id: 1),
@@ -19,16 +22,34 @@ class StationProvider extends ChangeNotifier {
 
   bool isAirport = false;
 
-  StationEntity? selectedEntity;
-
-  bool isSelected(StationEntity entity) => selectedEntity?.id == entity.id;
-
-  Future<dynamic> onSelect(StationEntity entity) async {
-    selectedEntity = entity;
-    notifyListeners();
-  }
-
   void rebuild() {
     notifyListeners();
   }
+
+  // @override
+  // List<StationEntity>? data;
+
+  // @override
+  // Map<dynamic, dynamic>? inputs;
+
+  // @override
+  // bool isError;
+
+  // @override
+  // void clear() {
+  // }
+
+  // @override
+  // Future<dynamic> getData() {
+  //   throw UnimplementedError();
+  // }
+
+  // @override
+  // void goToPage([Map<String, dynamic>? inputs]) {
+  // }
+
+  // @override
+  // Future<dynamic> refresh() {
+  //   throw UnimplementedError();
+  // }
 }
