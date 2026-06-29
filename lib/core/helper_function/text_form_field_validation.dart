@@ -57,6 +57,27 @@ String? validateName(String? value) {
   return null;
 }
 
+String? validateDeliveryDate(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "delivery_date_required");
+  }
+  return null;
+}
+
+String? validateRentPeriod(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "rent_period_required");
+  }
+  return null;
+}
+
+String? validateDeliveryTime(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "delivery_time_required");
+  }
+  return null;
+}
+
 String? validateEmail(String? value) {
   if (!emailValid.hasMatch(value!)) {
     if (value.isEmpty) {

@@ -5,6 +5,8 @@ import 'package:almasar_alamithil/core/dialog/pick_date_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/pick_time_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
+import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
@@ -14,7 +16,7 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/payment_methods_list_widget.dart';
@@ -52,6 +54,7 @@ extension CreateOrderOperations on CreateOrderProvider {
             rebuild();
           }
         },
+        validator: (value) => validateDeliveryDate(value),
       ),
       TextFieldModel(
         key: 'rent_period',
@@ -75,6 +78,7 @@ extension CreateOrderOperations on CreateOrderProvider {
               .displayedName();
           rebuild();
         },
+        validator: (value) => validateRentPeriod(value),
       ),
       TextFieldModel(
         key: 'delivery_time',
@@ -98,6 +102,7 @@ extension CreateOrderOperations on CreateOrderProvider {
               deliveryTime!;
           rebuild();
         },
+        validator: (value) => validateDeliveryTime(value),
       ),
     ];
   }
@@ -117,10 +122,8 @@ extension CreateOrderOperations on CreateOrderProvider {
     final otpProvider = Constants.globalContext().read<OtpProvider>();
     final paymentMethodProvider = Constants.globalContext()
         .read<PaymentMethodProvider>();
-    final orderDetailsProvider = Constants.globalContext()
-        .read<OrderDetailsProvider>();
-    final rentPeriodProvider = Constants.globalContext()
-        .read<RentPeriodProvider>();
+    final orderSummaryProvider = Constants.globalContext()
+        .read<OrderSummaryProvider>();
 
     String nameError = '';
     // delivery method
@@ -133,25 +136,16 @@ extension CreateOrderOperations on CreateOrderProvider {
           '${LanguageProvider.translate('validation', 'delivery_method_required')}\n';
     }
 
-    // delivery date
-    if (deliveryDate == null) {
-      nameError +=
-          '${LanguageProvider.translate('validation', "delivery_date_required")}\n';
+    for (var element in orderInputs) {
+      if (!formKey.currentState!.validate()) {
+        String? error = element.validator!(element.controller.text);
+        if (!error.isNullOrEmpty()) {
+          nameError = '$error\n';
+        }
+      }
     }
 
-    // rent period
-    if (rentPeriodProvider.selectedPeriod == null) {
-      nameError +=
-          '${LanguageProvider.translate('validation', 'rent_period_required')}\n';
-    }
-
-    // delivery time
-    if (deliveryTime == null) {
-      nameError +=
-          '${LanguageProvider.translate('validation', 'delivery_time_required')}\n';
-    }
-
-    // login in not logged in
+    // login if is not logged in
 
     if (profileProvider.userEntity == null) {
       for (var element in profileProvider.userInputs) {
@@ -189,7 +183,7 @@ extension CreateOrderOperations on CreateOrderProvider {
               .text,
         );
       } else {
-        orderDetailsProvider.goTo();
+        orderSummaryProvider.goTo();
       }
     }
     if (nameError.isNotEmpty) {

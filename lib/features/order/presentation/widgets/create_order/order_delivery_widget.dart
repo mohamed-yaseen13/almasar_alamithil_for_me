@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/features/address/presentation/widgets/addresse
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/delivery_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/widgets/station_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -27,6 +28,14 @@ class OrderDeliveryWidget extends StatelessWidget {
             isScrollControlled: true,
             builder: (bottomSheetContext) {
               return AddressesListWidget();
+            },
+          );
+        } else {
+          await showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            builder: (bottomSheetContext) {
+              return StationBottomSheetWidget();
             },
           );
         }

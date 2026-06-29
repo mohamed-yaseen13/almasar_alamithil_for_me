@@ -3,6 +3,7 @@ import 'package:almasar_alamithil/features/order/domain/entities/delivery_entity
 import 'package:flutter/material.dart';
 
 class DeliveryProvider extends ChangeNotifier {
+  final formKey = GlobalKey<FormState>();
   DeliveryEntity? selectedEntity;
 
   bool isSelected(DeliveryEntity entity) => selectedEntity?.id == entity.id;

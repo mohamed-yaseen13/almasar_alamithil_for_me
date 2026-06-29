@@ -6,13 +6,13 @@ import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_details_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_features_list_widget.dart';
+import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/order_delivery_form_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/small_login_form_widget.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/terms_widget.dart';
+import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/terms_form_widget.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/widgets/coupon_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_conditions_list_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/section_widget.dart';
-import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_delivery_list_widget.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/payment_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -61,24 +61,21 @@ class CarPage extends StatelessWidget {
                     child: OrderConditionsListWidget(),
                   ),
                   SizedBox(height: 24.h),
-                  OrderDeliveryListWidget(),
-                  // validation widget
+                  OrderDeliveryFormWidget(),
                   SizedBox(height: 24.h),
-                  ListTextFieldWidget(inputs: createOrderProvider.orderInputs),
-                  // validation widget
+                  Form(
+                    key: createOrderProvider.formKey,
+                    child: ListTextFieldWidget(
+                      inputs: createOrderProvider.orderInputs,
+                    ),
+                  ),
                   SizedBox(height: 24.h),
                   if (context.read<ProfileProvider>().userEntity == null)
                     SmallLoginFormWidget(),
                   SizedBox(height: 24.h),
                   CouponWidget(),
                   SizedBox(height: 24.h),
-                  SectionWidget(
-                    text: 'accept_terms',
-                    borderRedius: 12.r,
-                    height: 78.h,
-                    child: TermsWidget(),
-                  ),
-                  // validation widget
+                  TermsFormWidget(),
                   SizedBox(height: 24.h),
                   SectionWidget(
                     text: 'payment',
