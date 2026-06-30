@@ -20,6 +20,7 @@ class StationFilterProvider extends ChangeNotifier {
 
     Constants.globalContext().read<StationProvider>().isAirport =
         selectedEntity!.id == 2;
+    Constants.globalContext().read<StationProvider>().rebuild();
 
     notifyListeners();
   }

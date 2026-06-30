@@ -36,7 +36,9 @@
     "apply": "تطبيق",
     "pay_now": "ادفع الآن",
     "confirm_address": "تأكيد العنوان",
-    "save": "تأكيد"
+    "save": "تأكيد",
+    "show_details": "عرض التفاصيل",
+    "re_order": "إعادة طلب الخدمة"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -54,7 +56,8 @@
     "continue": "اكمل بياناتك",
     "search": "البحث",
     "car_details": "تفاصيل السيارة",
-    "order_summary": "ملخص الحجز"
+    "order_summary": "ملخص الحجز",
+    "orders": "الحجوزات"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -184,6 +187,12 @@
     "payment_method": "طريقة الدفع",
     "additions_cost": "تكلفة الإضافات",
     "tax": "ضريبة القيمة المضافة (15%)",
-    "total": "المبلغ الإجمالي"
+    "total": "المبلغ الإجمالي",
+    "now": "الحالية",
+    "past": "السابقة",
+    "on_going": "جاريه",
+    "revision": "تحت المراجعه",
+    "finished": "مكتمل",
+    "cancelled": "ملغي"
   }
 }

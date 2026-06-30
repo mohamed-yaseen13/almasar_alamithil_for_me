@@ -1,5 +1,5 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/delivery_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/delivery_entity.dart';
 import 'package:flutter/material.dart';
 
 class DeliveryProvider extends ChangeNotifier {

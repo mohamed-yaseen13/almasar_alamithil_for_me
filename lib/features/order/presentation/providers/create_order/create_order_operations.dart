@@ -14,11 +14,11 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_summary_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_summary_page/order_summary_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/rent_period_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order/create_order_payment_methods_list_widget.dart';

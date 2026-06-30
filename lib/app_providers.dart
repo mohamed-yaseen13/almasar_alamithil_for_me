@@ -6,11 +6,13 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_p
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/rent_period_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
@@ -55,6 +57,8 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
         ChangeNotifierProvider(create: (_) => AddressProvider()),
         ChangeNotifierProvider(create: (_) => AddressSelectorProvider()),
+        ChangeNotifierProvider(create: (_) => AllOrdersFilterProvider()),
+        ChangeNotifierProvider(create: (_) => AllOrdersProvider()),
       ],
       child: child,
     );

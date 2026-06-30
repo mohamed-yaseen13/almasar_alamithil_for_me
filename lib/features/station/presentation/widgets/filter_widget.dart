@@ -3,7 +3,6 @@ import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/filter_entity.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
-import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -21,7 +20,6 @@ class FilterWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         stationFilterProvider.onSelect(filter);
-        context.read<StationProvider>().rebuild();
       },
       child: Container(
         width: 162.w,

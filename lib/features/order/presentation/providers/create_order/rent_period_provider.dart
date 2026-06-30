@@ -2,7 +2,7 @@ import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/models/drop_down_class.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/rent_period_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/rent_period_entity.dart';
 import 'package:flutter/material.dart';
 
 class RentPeriodProvider extends ChangeNotifier

@@ -100,4 +100,12 @@ class AppImages {
   static const String selectedIcon = "assets/icons/order/selected_icon.svg";
   static const String applePayIcon2 = "assets/icons/order/apple_pay_icon.svg";
   static const String cashIcon = "assets/icons/order/cash_icon.svg";
+  static const String orderLocationIcon =
+      "assets/icons/order/order_location_icon.svg";
+  static const String orderDateIcon = "assets/icons/order/date_icon.svg";
+
+  static const String orderCar1 = 'assets/images/order/car1.png';
+  static const String orderCar2 = 'assets/images/order/car2.png';
+  static const String orderCar3 = 'assets/images/order/car3.png';
+  static const String orderCar4 = 'assets/images/order/car4.png';
 }

@@ -1,0 +1,66 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/all_orders_page/order_entity.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class OrderCarAndStatusRowWidget extends StatelessWidget {
+  final OrderEntity order;
+
+  const OrderCarAndStatusRowWidget({super.key, required this.order});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Image.asset(
+          order.carImage,
+          width: 60.w,
+          height: 80.h,
+          fit: BoxFit.cover,
+        ),
+        SizedBox(width: 8.w),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              order.carName,
+              style: context.text.bodyMedium!.copyWith(fontSize: 16.sp),
+            ),
+            Text(
+              order.carModel,
+              style: context.text.bodyMedium!.copyWith(
+                fontSize: 16.sp,
+                color: Color(0xFF3F4940),
+              ),
+            ),
+          ],
+        ),
+        Spacer(),
+        Container(
+          height: 27.h,
+          decoration: BoxDecoration(
+            color: order.color.withAlpha(25),
+            borderRadius: BorderRadius.circular(9999.r),
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  LanguageProvider.translate('order', order.status),
+                  style: context.text.headlineLarge!.copyWith(
+                    fontSize: 11.sp,
+                    color: order.color,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

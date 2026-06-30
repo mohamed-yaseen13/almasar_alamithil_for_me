@@ -2,7 +2,7 @@ import 'package:almasar_alamithil/core/widgets/see_all_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_operations.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/widgets/order_category_widget.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_category_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/home_page/order_category_entity.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/widgets/station_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';

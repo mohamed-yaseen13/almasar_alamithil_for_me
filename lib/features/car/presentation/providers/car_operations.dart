@@ -13,7 +13,7 @@ import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_operations.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/search/presentation/pages/search_page.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';

@@ -3,6 +3,7 @@ import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -45,7 +46,13 @@ class StationWidget extends StatelessWidget {
                   color: context.colors.primary.withAlpha(25),
                 ),
                 child: Center(
-                  child: SvgWidget(svg: entity.icon, width: 20.w, height: 20.h),
+                  child: SvgWidget(
+                    svg: context.read<StationProvider>().isAirport
+                        ? AppImages.planeIcon
+                        : AppImages.stationIcon,
+                    width: 20.w,
+                    height: 20.h,
+                  ),
                 ),
               ),
               SizedBox(width: 12.w),

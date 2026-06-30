@@ -108,6 +108,7 @@ flutter:
     - assets/images/onboarding/
     - assets/images/auth/
     - assets/images/home/
+    - assets/images/order/
 
     - assets/icons/auth/
     - assets/icons/nav/

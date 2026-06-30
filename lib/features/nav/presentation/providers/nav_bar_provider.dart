@@ -1,8 +1,12 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/home/presentation/pages/home_page.dart';
 import 'package:almasar_alamithil/features/nav/presentation/pages/nav_view.dart';
+import 'package:almasar_alamithil/features/order/presentation/pages/all_orders_page.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class NavItemEntity {
   final String title;
@@ -26,7 +30,7 @@ class NavBarProvider extends ChangeNotifier {
     NavItemEntity(
       title: "orders",
       icon: AppImages.navOrdersIcon,
-      page: Scaffold(),
+      page: AllOrdersPage(),
     ),
     NavItemEntity(
       title: "profile",
@@ -40,6 +44,9 @@ class NavBarProvider extends ChangeNotifier {
       return;
     }
     currentIndex = index;
+    if (index == 3) {
+      Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
+    }
     notifyListeners();
   }
 

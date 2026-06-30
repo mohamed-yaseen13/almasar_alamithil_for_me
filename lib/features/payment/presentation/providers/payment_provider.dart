@@ -1,7 +1,7 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/rent_period_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/rent_period_entity.dart';
 import 'package:almasar_alamithil/features/payment/domain/entities/payment_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
