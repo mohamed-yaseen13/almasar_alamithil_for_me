@@ -14,12 +14,14 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_summary_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
-import 'package:almasar_alamithil/features/payment/presentation/widgets/payment_methods_list_widget.dart';
+import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
+import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order/create_order_payment_methods_list_widget.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -93,8 +95,9 @@ extension CreateOrderOperations on CreateOrderProvider {
           child: SvgWidget(svg: AppImages.timeIcon),
         ),
         onTap: () async {
-          deliveryTime = await pickTime();
-          if (deliveryTime == null) return;
+          final result = await pickTime();
+          if (result == null) return;
+          deliveryTime = convertStringToTime(result);
           orderInputs
                   .firstWhere((e) => e.key == 'delivery_time')
                   .controller
@@ -124,6 +127,7 @@ extension CreateOrderOperations on CreateOrderProvider {
         .read<PaymentMethodProvider>();
     final orderSummaryProvider = Constants.globalContext()
         .read<OrderSummaryProvider>();
+    final paymentProvider = Constants.globalContext().read<PaymentProvider>();
 
     String nameError = '';
     // delivery method
@@ -170,10 +174,33 @@ extension CreateOrderOperations on CreateOrderProvider {
           context: Constants.globalContext(),
           isScrollControlled: true,
           builder: (bottomSheetContext) {
-            return PaymentMethodsListWidget();
+            return CreateOrderPaymentMethodsListWidget();
           },
         );
       }
+      // create order summary entity
+      orderSummaryProvider.order = OrderSummaryEntity(
+        car: car,
+        location: deliveryProvider.selectedEntity?.id == 0
+            ? LanguageProvider.translate(
+                'address',
+                addressSelectorProvider.selectedEntity!.subTitle,
+              )
+            : LanguageProvider.translate(
+                'home',
+                stationSelectorProvider.selectedEntity!.name,
+              ),
+        isAddress: deliveryProvider.selectedEntity?.id == 0,
+        deliveryTime: deliveryTime!,
+        rentDateFrom: convertDateToStringDMMMY(deliveryDate!),
+        rentDateTo: convertDateToStringDMMMY(deliveryDate!), // to be updated
+        rentPeriod: orderInputs
+            .firstWhere((e) => e.key == 'rent_period')
+            .controller
+            .text,
+        paymentMethod: paymentMethodProvider.selectedEntity!,
+        payment: paymentProvider.payment,
+      );
       if (profileProvider.userEntity == null) {
         otpProvider.isOrder = true;
         otpProvider.goTo(
@@ -181,9 +208,10 @@ extension CreateOrderOperations on CreateOrderProvider {
               .firstWhere((e) => e.key == 'phone')
               .controller
               .text,
+          car: car,
         );
       } else {
-        orderSummaryProvider.goTo();
+        orderSummaryProvider.goTo(car);
       }
     }
     if (nameError.isNotEmpty) {

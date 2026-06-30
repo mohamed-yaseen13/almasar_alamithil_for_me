@@ -3,13 +3,13 @@ import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
-import 'package:almasar_alamithil/features/payment/presentation/widgets/payment_method_widget.dart';
+import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order/create_order_payment_method_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-class PaymentMethodsListWidget extends StatelessWidget {
-  const PaymentMethodsListWidget({super.key});
+class CreateOrderPaymentMethodsListWidget extends StatelessWidget {
+  const CreateOrderPaymentMethodsListWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class PaymentMethodsListWidget extends StatelessWidget {
           ...List.generate(paymentMethodProvider.list.length, (index) {
             return Padding(
               padding: EdgeInsets.symmetric(vertical: 12.h),
-              child: PaymentMethodWidget(
+              child: CreateOrderPaymentMethodWidget(
                 entity: paymentMethodProvider.list[index],
               ),
             );

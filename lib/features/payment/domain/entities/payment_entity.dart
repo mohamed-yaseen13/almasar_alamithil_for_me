@@ -6,12 +6,14 @@ class PaymentEntity {
   double rentPrice;
   double discount;
   double tax;
+  double additionsCost;
 
   PaymentEntity({
     required this.rentPeriod,
     required this.rentPrice,
     required this.discount,
     required this.tax,
+    required this.additionsCost,
   });
 
   double get total {
@@ -32,5 +34,9 @@ class PaymentEntity {
 
   String getString(double value, {bool isDiscount = false}) {
     return "${isDiscount ? '-' : ''}$value $currencyString";
+  }
+
+  String get totalString {
+    return "${LanguageProvider.translate('order', 'total')} ${getString(total)}";
   }
 }

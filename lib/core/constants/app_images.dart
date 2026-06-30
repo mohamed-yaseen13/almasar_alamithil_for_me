@@ -91,4 +91,13 @@ class AppImages {
   static const String clubIcon = "assets/icons/address/club_icon.svg";
   static const String editIcon = "assets/icons/address/edit_icon.svg";
   static const String deleteIcon = "assets/icons/address/delete_icon.svg";
+
+  // Oder
+  static const String locationIcon = "assets/icons/order/location_icon.svg";
+  static const String orderTimeIcon = "assets/icons/order/time_icon.svg";
+  static const String dateFromIcon = "assets/icons/order/date_from_icon.svg";
+  static const String dateToIcon = "assets/icons/order/date_to_icon.svg";
+  static const String selectedIcon = "assets/icons/order/selected_icon.svg";
+  static const String applePayIcon2 = "assets/icons/order/apple_pay_icon.svg";
+  static const String cashIcon = "assets/icons/order/cash_icon.svg";
 }

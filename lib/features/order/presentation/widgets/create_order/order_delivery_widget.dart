@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/features/address/presentation/widgets/addresse
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/delivery_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/delivery_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/widgets/station_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,12 +17,12 @@ class OrderDeliveryWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final receiptMethodProvider = context.read<DeliveryProvider>();
-    final isSelected = receiptMethodProvider.isSelected(entity);
+    final deliveryProvider = context.read<DeliveryProvider>();
+    final isSelected = deliveryProvider.isSelected(entity);
 
     return GestureDetector(
       onTap: () async {
-        receiptMethodProvider.onSelect(entity);
+        deliveryProvider.onSelect(entity);
         if (entity.id == 0) {
           await showModalBottomSheet(
             context: context,
@@ -31,6 +32,9 @@ class OrderDeliveryWidget extends StatelessWidget {
             },
           );
         } else {
+          context.read<StationFilterProvider>().selectedEntity = context
+              .read<StationFilterProvider>()
+              .filters[0];
           await showModalBottomSheet(
             context: context,
             isScrollControlled: true,

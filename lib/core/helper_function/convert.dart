@@ -124,6 +124,23 @@ DateTime? convertStringToDateTime(String? dateString) {
   }
 }
 
+// "09:30" → "09:30 AM"
+String convertStringToTime(String? timeString) {
+  if (timeString == null || timeString.isEmpty) return '';
+  try {
+    final DateTime parsed = DateFormat('HH:mm', 'en').parse(timeString);
+    return DateFormat(
+      'hh:mm a',
+      Provider.of<LanguageProvider>(
+        Constants.globalContext(),
+        listen: false,
+      ).appLocal.languageCode,
+    ).format(parsed);
+  } catch (_) {
+    return timeString;
+  }
+}
+
 int convertStringToInt(dynamic value) {
   if (value == null) {
     return 0;

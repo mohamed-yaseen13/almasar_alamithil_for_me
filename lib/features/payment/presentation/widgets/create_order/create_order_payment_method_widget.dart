@@ -8,10 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-class PaymentMethodWidget extends StatelessWidget {
+class CreateOrderPaymentMethodWidget extends StatelessWidget {
   final PaymentMethodEntity entity;
 
-  const PaymentMethodWidget({super.key, required this.entity});
+  const CreateOrderPaymentMethodWidget({super.key, required this.entity});
 
   @override
   Widget build(BuildContext context) {

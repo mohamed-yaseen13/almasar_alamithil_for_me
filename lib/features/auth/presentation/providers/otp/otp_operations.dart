@@ -55,7 +55,7 @@ extension OtpOperations on OtpProvider {
     // final response = await authUseCases.checkCode(data);
     navPopLoading();
     if (isOrder) {
-      Constants.globalContext().read<OrderSummaryProvider>().goTo();
+      Constants.globalContext().read<OrderSummaryProvider>().goTo(car!);
     } else {
       Constants.globalContext().read<ProfileProvider>().goTo();
     }

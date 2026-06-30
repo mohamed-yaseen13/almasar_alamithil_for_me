@@ -79,6 +79,16 @@ class CarEntity {
       },
     ];
   }
+
+  List<Map<String, String>> get specs2 {
+    return [
+      {
+        'text': LanguageProvider.translate('car', transmissionType),
+        'icon': AppImages.transmissiomIcon,
+      },
+      {'text': passengersString, 'icon': AppImages.personIcon},
+    ];
+  }
 }
 
 class CarFeatureEntity {

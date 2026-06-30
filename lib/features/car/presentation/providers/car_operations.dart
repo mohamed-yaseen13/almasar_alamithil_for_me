@@ -49,6 +49,8 @@ extension CarOperations on CarProvider {
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
+
+    Constants.globalContext().read<CreateOrderProvider>().car = car;
     navP(CarPage(car: car));
   }
 }

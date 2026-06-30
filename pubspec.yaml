@@ -115,6 +115,7 @@ flutter:
     - assets/icons/car/
     - assets/icons/payment/
     - assets/icons/address/
+    - assets/icons/order/
 
     - assets/lotties/
 
