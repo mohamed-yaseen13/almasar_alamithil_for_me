@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PaymentRowWidget extends StatelessWidget {
   final Map<String, dynamic> entity;
+  final TextStyle? style;
 
-  const PaymentRowWidget({super.key, required this.entity});
+  const PaymentRowWidget({super.key, required this.entity, this.style});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class PaymentRowWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(entity['text'], style: entity['style']),
-          Text(entity['value'], style: entity['style']),
+          Text(entity['value'], style: style ?? entity['style']),
         ],
       ),
     );

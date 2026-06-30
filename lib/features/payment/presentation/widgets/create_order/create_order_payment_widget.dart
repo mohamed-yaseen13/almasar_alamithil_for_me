@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/payment_row_widget.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,12 @@ class CreateOrderPaymentWidget extends StatelessWidget {
           return Column(
             children: [
               Divider(color: Color(0xFFEDEDF3)),
-              PaymentRowWidget(entity: entity),
+              PaymentRowWidget(
+                entity: entity,
+                style: context.text.headlineLarge!.copyWith(
+                  color: context.colors.primary,
+                ),
+              ),
             ],
           );
         }

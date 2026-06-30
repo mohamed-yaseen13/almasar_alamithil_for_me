@@ -11,6 +11,7 @@ import 'package:almasar_alamithil/features/order/presentation/providers/all_orde
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_status_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
@@ -59,6 +60,7 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AddressSelectorProvider()),
         ChangeNotifierProvider(create: (_) => AllOrdersFilterProvider()),
         ChangeNotifierProvider(create: (_) => AllOrdersProvider()),
+        ChangeNotifierProvider(create: (_) => OrderStatusProvider()),
       ],
       child: child,
     );

@@ -103,9 +103,17 @@ class AppImages {
   static const String orderLocationIcon =
       "assets/icons/order/order_location_icon.svg";
   static const String orderDateIcon = "assets/icons/order/date_icon.svg";
+  static const String deliveryIcon2 = "assets/icons/order/delivery_icon2.svg";
+  static const String dateIcon2 = "assets/icons/order/date_icon2.svg";
+  static const String timeIcon2 = "assets/icons/order/time_icon2.svg";
+  static const String locationIcon2 = "assets/icons/order/location_icon2.svg";
+  static const String cashIcon2 = "assets/icons/order/cash_icon2.svg";
+  static const String couponIcon = "assets/icons/order/coupon_icon.svg";
+  static const String errorIcon = "assets/icons/order/error_icon.svg";
 
   static const String orderCar1 = 'assets/images/order/car1.png';
   static const String orderCar2 = 'assets/images/order/car2.png';
   static const String orderCar3 = 'assets/images/order/car3.png';
   static const String orderCar4 = 'assets/images/order/car4.png';
+  static const String orderCar5 = 'assets/images/order/car5.png';
 }

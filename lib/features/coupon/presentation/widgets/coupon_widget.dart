@@ -34,6 +34,7 @@ class CouponWidget extends StatelessWidget {
             ),
             ButtonWidget(
               onTap: () {
+                FocusScope.of(context).unfocus();
                 couponProvider.applyCoupon();
               },
               text: 'apply',

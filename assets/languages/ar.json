@@ -38,7 +38,9 @@
     "confirm_address": "تأكيد العنوان",
     "save": "تأكيد",
     "show_details": "عرض التفاصيل",
-    "re_order": "إعادة طلب الخدمة"
+    "re_order": "إعادة طلب الخدمة",
+    "review": "تقييم الحجز",
+    "add_time": "تمديد المدة"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -57,7 +59,8 @@
     "search": "البحث",
     "car_details": "تفاصيل السيارة",
     "order_summary": "ملخص الحجز",
-    "orders": "الحجوزات"
+    "orders": "الحجوزات",
+    "order_details": "تفاصيل الحجز"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -122,7 +125,7 @@
     "receipt_method": "طريقة الاستلام",
     "delivery_date": "تاريخ استلام السياره",
     "rent_period": "مدة الايجار",
-    "delivery_time": "وقت الاستلام",
+    "delivery_time": "موعد الاستلام",
     "coupon": "كوبون الخصم",
     "saved_money": "تم توفير num ريال بنجاح!",
     "accept_terms": "الموافقة علي الشروط",
@@ -193,6 +196,25 @@
     "on_going": "جاريه",
     "revision": "تحت المراجعه",
     "finished": "مكتمل",
-    "cancelled": "ملغي"
+    "cancelled": "ملغي",
+    "coupon": "(تم تطبيق خصم num ر.س) code",
+    "used_coupon": "الكوبون المستخدم",
+    "rent_cost": "سعر الإيجار",
+    "discount": "خصم الكوبون",
+    "delivery_fees": "رسوم التوصيل",
+    "payment_summary": "ملخص التكلفة",
+    "order_details": "تفاصيل الحجز",
+    "prepare_car": "يتم الآن تجهيز السيارة لتسليمها لك في الموعد المحدد.",
+    "requested": "تم الطلب",
+    "wait_approval": "بانتظار موافقة المكتب",
+    "10_march": "10 مارس",
+    "accepted": "تم القبول",
+    "car_is_ready": "تم تأكيد الحجز وتجهيز السيارة",
+    "11_march": "11 مارس",
+    "on_going_2": "جاري",
+    "the_car_with_you": "السيارة في حوزتك الآن",
+    "12_march": "12 مارس",
+    "wait_return": "بانتظار إعادة السيارة",
+    "order_status": "حالة الطلب"
   }
 }

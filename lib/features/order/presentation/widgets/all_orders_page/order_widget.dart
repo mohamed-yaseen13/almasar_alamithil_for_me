@@ -18,58 +18,54 @@ class OrderWidget extends StatelessWidget {
       fontSize: 16.sp,
       color: Color(0xFF3F4940),
     );
-    return Expanded(
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: order.color,
-          borderRadius: BorderRadius.circular(12.r),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0xFF000000).withAlpha(20),
-              blurRadius: 12.r,
-              spreadRadius: 0,
-              offset: Offset(0.w, 4.h),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(start: 4.w),
-          child: Expanded(
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: order.color,
+        borderRadius: BorderRadius.circular(12.r),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xFF000000).withAlpha(20),
+            blurRadius: 12.r,
+            spreadRadius: 0,
+            offset: Offset(0.w, 4.h),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(start: 4.w),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                OrderCarAndStatusRowWidget(order: order),
+                Row(
                   children: [
-                    OrderCarAndStatusRowWidget(order: order),
-                    Row(
-                      children: [
-                        SvgWidget(svg: AppImages.orderDateIcon),
-                        SizedBox(width: 8.w),
-                        Text(
-                          '${order.rentDateFrom} - ${order.rentDateTo}',
-                          style: style,
-                        ),
-                      ],
+                    SvgWidget(svg: AppImages.orderDateIcon),
+                    SizedBox(width: 8.w),
+                    Text(
+                      '${order.rentDateFrom} - ${order.rentDateTo}',
+                      style: style,
                     ),
-                    SizedBox(height: 12.h),
-                    Row(
-                      children: [
-                        SvgWidget(svg: AppImages.orderLocationIcon),
-                        SizedBox(width: 8.w),
-                        Text(order.location, style: style),
-                      ],
-                    ),
-                    SizedBox(height: 12.h),
-                    OrderDetailsButtonWidget(order: order),
                   ],
                 ),
-              ),
+                SizedBox(height: 12.h),
+                Row(
+                  children: [
+                    SvgWidget(svg: AppImages.orderLocationIcon),
+                    SizedBox(width: 8.w),
+                    Text(order.location, style: style),
+                  ],
+                ),
+                SizedBox(height: 12.h),
+                OrderDetailsButtonWidget(order: order),
+              ],
             ),
           ),
         ),
