@@ -111,6 +111,7 @@ flutter:
     - assets/images/auth/
     - assets/images/home/
     - assets/images/order/
+    - assets/images/wallet/
 
     - assets/icons/auth/
     - assets/icons/nav/
@@ -121,6 +122,7 @@ flutter:
     - assets/icons/order/
     - assets/icons/settings/
     - assets/icons/branch/
+    - assets/icons/wallet/
 
     - assets/lotties/
 

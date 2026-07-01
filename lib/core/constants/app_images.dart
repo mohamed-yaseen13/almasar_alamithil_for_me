@@ -145,4 +145,20 @@ class AppImages {
       "assets/icons/branch/branch_phone_icon.svg";
   static const String branchAddressIcon =
       "assets/icons/branch/branch_address_icon.svg";
+
+  // Wallet
+  static const String walletCarIcon = "assets/icons/wallet/wallet_car_icon.svg";
+  static const String walletWalletIcon =
+      "assets/icons/wallet/wallet_wallet_icon.svg";
+  static const String walletTimeIcon =
+      "assets/icons/wallet/wallet_time_icon.svg";
+  static const String walletWalletIcon2 =
+      "assets/icons/wallet/wallet_wallet_icon2.svg";
+  static const String walletCurrencyIcon =
+      "assets/icons/wallet/wallet_currency_icon.svg";
+  static const String walletSubtractIcon =
+      "assets/icons/wallet/wallet_subtract_icon.svg";
+  static const String walletAddIcon = "assets/icons/wallet/wallet_add_icon.svg";
+  static const String walletManImage =
+      "assets/images/wallet/wallet_man_image.svg";
 }

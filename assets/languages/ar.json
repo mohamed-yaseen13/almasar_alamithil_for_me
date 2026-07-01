@@ -43,7 +43,8 @@
     "add_time": "تمديد المدة",
     "send": "ارسال",
     "get_directions": "احصل على الاتجاهات",
-    "select_branch": "اختر هذا الفرع"
+    "select_branch": "اختر هذا الفرع",
+    "add_balance": "شحن الرصيد"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -54,7 +55,8 @@
     "delivery_method_required": "برجاء اختيار طريقة التوصيل",
     "delivery_date_required": "برجاء اختيار موعد الاستلام",
     "rent_period_required": "برجاء اختار مدة الايجار",
-    "delivery_time_required": "برجاء اختيار وقت الاستلام"
+    "delivery_time_required": "برجاء اختيار وقت الاستلام",
+    "balance": "الرصيد غير صالح"
   },
   "app_bar": {
     "otp": "كود التحقق",
@@ -68,7 +70,8 @@
     "favorites": "المفضله",
     "my_profile": "حسابي",
     "profile": "الملف الشخصي",
-    "branches": "فروعنا"
+    "branches": "فروعنا",
+    "wallet": "المحفظة"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -250,5 +253,10 @@
     "dammam": "الدمام",
     "opened_now": "مفتوح الآن",
     "crowded": "مزدحم قليلاً"
+  },
+  "wallet": {
+    "wallet_balance": "رصيد المحفظة",
+    "add_balance": "شحن المحفظه",
+    "add_balance2": "اضيف رصيد الي محفظتك"
   }
 }

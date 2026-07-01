@@ -1,3 +1,5 @@
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
+
 import '../../features/language/presentation/provider/language_provider.dart';
 
 final RegExp emailValid = RegExp(
@@ -198,6 +200,13 @@ String? validateDate(String? value) {
 String? validateAdTitle(String? value) {
   if (value!.isEmpty) {
     return LanguageProvider.translate("validation", "ad_title");
+  }
+  return null;
+}
+
+String? validateBalance(String? value) {
+  if (value.isNullOrEmpty() || double.parse(value!) <= 0) {
+    return LanguageProvider.translate("validation", "balance");
   }
   return null;
 }

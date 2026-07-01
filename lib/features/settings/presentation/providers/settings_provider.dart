@@ -3,6 +3,7 @@ import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
+import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -25,7 +26,9 @@ class SettingsProvider extends ChangeNotifier {
     SettingEntity(
       icon: AppImages.walletSettingsIcon,
       name: 'wallet',
-      onTap: () {},
+      onTap: () {
+        Constants.globalContext().read<WalletProvider>().goTo();
+      },
     ),
     SettingEntity(icon: AppImages.addressIcon, name: 'address', onTap: () {}),
     SettingEntity(icon: AppImages.privacyIcon, name: 'privacy', onTap: () {}),

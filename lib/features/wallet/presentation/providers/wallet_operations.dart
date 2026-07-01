@@ -1,0 +1,48 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
+import 'package:almasar_alamithil/core/models/text_field_model.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
+import 'package:flutter/material.dart';
+
+extension WalletOperations on WalletProvider {
+  void initWalletInputs() {
+    walletInputs = [
+      TextFieldModel(
+        key: 'balance',
+        controller: TextEditingController(),
+        validator: (value) => validateBalance(value),
+        title: Text(
+          LanguageProvider.translate('wallet', 'add_balance2'),
+          style: Constants.globalContext().text.bodyMedium,
+        ),
+        textInputType: TextInputType.numberWithOptions(),
+      ),
+    ];
+  }
+
+  void submit() {
+    String nameError = '';
+    for (var element in walletInputs) {
+      if (!formKey.currentState!.validate()) {
+        String? error = element.validator!(element.controller.text);
+        if (error != null && error.isNotEmpty) {
+          nameError += '$error\n';
+        }
+      }
+    }
+    if (nameError.isEmpty) {
+      navPop();
+    } else {
+      showToast(nameError.trim());
+    }
+  }
+
+  void reset() {
+    walletInputs = [];
+    rebuild();
+  }
+}
