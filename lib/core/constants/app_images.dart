@@ -18,6 +18,7 @@ class AppImages {
   static const String userIcon = 'assets/icons/auth/user_icon.svg';
   static const String emailIcon = 'assets/icons/auth/email_icon.svg';
   static const String licenseIcon = 'assets/icons/auth/license_icon.svg';
+  static const String logoutImage = 'assets/images/auth/logout_image.png';
 
   // Nav
   static const String navHomeIcon = "assets/icons/nav/nav_home_icon.svg";
@@ -50,6 +51,7 @@ class AppImages {
       'assets/icons/home/filter_station_icon.svg';
   static const String stationSelectedIcon =
       'assets/icons/home/station_selected_icon.svg';
+  static const String banner = 'assets/images/home/banner.png';
 
   // Car
   static const String personIcon = 'assets/icons/car/person_icon.svg';

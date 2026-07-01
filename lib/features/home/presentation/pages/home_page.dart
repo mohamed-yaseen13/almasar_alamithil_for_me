@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/cars_list_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/economy/economy_cars_list_widget.dart';
 import 'package:almasar_alamithil/features/home/presentation/widgets/ad_widget.dart';
+import 'package:almasar_alamithil/features/home/presentation/widgets/banner_widget.dart';
 import 'package:almasar_alamithil/features/home/presentation/widgets/home_header_widget.dart';
 import 'package:almasar_alamithil/features/home/presentation/widgets/home_search_bar_widget.dart';
 import 'package:almasar_alamithil/features/home/presentation/widgets/order_categories_list_widget.dart';
@@ -28,8 +29,8 @@ class HomePage extends StatelessWidget {
                   SizedBox(height: 24.h),
                   HomeSearchBarWidget(),
                   SizedBox(height: 24.h),
-                  // banner
-                  // SizedBox(height: 24.h,),
+                  BannerWidget(),
+                  SizedBox(height: 24.h),
                   OrderCategoriesListWidget(),
                   SizedBox(height: 24.h),
                   EconomyCarsListWidget(),

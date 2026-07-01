@@ -52,6 +52,10 @@ class CarEntity {
     return "($rateCounter ${LanguageProvider.translate('car', 'rate')}) ${LanguageProvider.translate('car', 'model')} $model";
   }
 
+  String get modelString {
+    return "${LanguageProvider.translate('car', 'model')} $model";
+  }
+
   List<Map<String, String>> get specs {
     return [
       {'text': passengersString, 'icon': AppImages.personIcon},

@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -24,6 +25,45 @@ class OrderSummaryCarWidget extends StatelessWidget {
             image: DecorationImage(
               image: AssetImage(car.image),
               fit: BoxFit.cover,
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Spacer(),
+                Container(
+                  height: 24.h,
+                  decoration: BoxDecoration(
+                    color: Color(0xFFFCC340),
+                    borderRadius: BorderRadius.circular(9999.r),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          car.modelString,
+                          style: context.text.bodyMedium!.copyWith(
+                            color: Color(0xFF6F5100),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Text(
+                  LanguageProvider.translate('car', car.name),
+                  style: context.text.titleMedium!.copyWith(
+                    fontSize: 24.sp,
+                    color: Colors.white,
+                  ),
+                ),
+                SizedBox(height: 12.h),
+              ],
             ),
           ),
         ),
