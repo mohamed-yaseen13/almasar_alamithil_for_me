@@ -10,8 +10,9 @@ import 'package:provider/provider.dart';
 
 class AddressWidget extends StatelessWidget {
   final AddressEntity entity;
+  final bool readOnly;
 
-  const AddressWidget({super.key, required this.entity});
+  const AddressWidget({super.key, required this.entity, this.readOnly = false});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class AddressWidget extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        addressSelectorProvider.onSelect(entity);
+        readOnly ? null : addressSelectorProvider.onSelect(entity);
       },
       child: Container(
         width: 342.w,

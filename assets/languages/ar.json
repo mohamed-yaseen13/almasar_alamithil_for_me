@@ -44,7 +44,9 @@
     "send": "ارسال",
     "get_directions": "احصل على الاتجاهات",
     "select_branch": "اختر هذا الفرع",
-    "add_balance": "شحن الرصيد"
+    "add_balance": "شحن الرصيد",
+    "add_address": "اضف عنوان جديد",
+    "save2": "حفظ"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -56,7 +58,13 @@
     "delivery_date_required": "برجاء اختيار موعد الاستلام",
     "rent_period_required": "برجاء اختار مدة الايجار",
     "delivery_time_required": "برجاء اختيار وقت الاستلام",
-    "balance": "الرصيد غير صالح"
+    "balance": "الرصيد غير صالح",
+    "address_name": "برجاء ادخال اسم المدينة",
+    "street_name": "برجاء ادخال اسم الشارع",
+    "building": "برجاء ادخال رقم المبنى",
+    "floor": "برجاء ادخال رقم الدور,",
+    "apartment": "برجاء ادخال رقم الشقة",
+    "address_type": "برجاء ادخال نوع العنوان"
   },
   "app_bar": {
     "otp": "كود التحقق",
@@ -71,7 +79,9 @@
     "my_profile": "حسابي",
     "profile": "الملف الشخصي",
     "branches": "فروعنا",
-    "wallet": "المحفظة"
+    "wallet": "المحفظة",
+    "address": "العناوين المحفوظه",
+    "address_details": "تفاصيل العنوان"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -186,7 +196,15 @@
     "work": "العمل",
     "club": "النادي",
     "address": "12 شارع السيده امنه ، مصطفي كامل",
-    "select_address": "اختار عنوان للتوصيل"
+    "select_address": "اختار عنوان للتوصيل",
+    "city": "المدينه",
+    "street_name": "اسم الشارع",
+    "building_number": "رقم المبنى",
+    "floor_number": "رقم الدور",
+    "apartment_number": "رقم الشقة",
+    "favorite_address_name": "اسم العنوان المفضل",
+    "address_type": "نوع العنوان",
+    "add": "+ اضف"
   },
   "order": {
     "trip_details": "تفاصيل الرحلة",

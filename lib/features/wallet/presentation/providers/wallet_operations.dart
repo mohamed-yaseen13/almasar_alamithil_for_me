@@ -20,6 +20,7 @@ extension WalletOperations on WalletProvider {
           style: Constants.globalContext().text.bodyMedium,
         ),
         textInputType: TextInputType.numberWithOptions(),
+        next: false,
       ),
     ];
   }

@@ -112,6 +112,7 @@ flutter:
     - assets/images/home/
     - assets/images/order/
     - assets/images/wallet/
+    - assets/images/address/
 
     - assets/icons/auth/
     - assets/icons/nav/

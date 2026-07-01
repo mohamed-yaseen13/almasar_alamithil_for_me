@@ -36,7 +36,14 @@ class OrderCategoriesListWidget extends StatelessWidget {
                         context: context,
                         isScrollControlled: true,
                         builder: (bottomSheetContext) {
-                          return StationBottomSheetWidget();
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              bottom: MediaQuery.of(
+                                bottomSheetContext,
+                              ).viewInsets.bottom,
+                            ),
+                            child: StationBottomSheetWidget(),
+                          );
                         },
                       );
                     } else {

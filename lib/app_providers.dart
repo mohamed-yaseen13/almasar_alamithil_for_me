@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_filter_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
@@ -71,6 +72,7 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => BranchProvider()),
         ChangeNotifierProvider(create: (_) => BranchFilterProvider()),
         ChangeNotifierProvider(create: (_) => WalletProvider()),
+        ChangeNotifierProvider(create: (_) => AddressTypeProvider()),
       ],
       child: child,
     );

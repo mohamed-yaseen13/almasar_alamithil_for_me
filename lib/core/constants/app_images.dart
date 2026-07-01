@@ -161,4 +161,8 @@ class AppImages {
   static const String walletAddIcon = "assets/icons/wallet/wallet_add_icon.svg";
   static const String walletManImage =
       "assets/images/wallet/wallet_man_image.svg";
+
+  // Address
+  static const String addressMapImage =
+      "assets/images/address/address_map_image.png";
 }

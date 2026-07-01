@@ -80,7 +80,14 @@ class WalletCardWidget extends StatelessWidget {
                       context: context,
                       isScrollControlled: true,
                       builder: (bottomSheetContext) {
-                        return AddBalanceBottomSheetWidget();
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(
+                              bottomSheetContext,
+                            ).viewInsets.bottom,
+                          ),
+                          child: AddBalanceBottomSheetWidget(),
+                        );
                       },
                     );
                   },

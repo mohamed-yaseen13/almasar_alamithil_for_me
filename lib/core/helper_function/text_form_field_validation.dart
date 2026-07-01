@@ -148,9 +148,23 @@ String? validateApartment(String? value) {
   return null;
 }
 
+String? validateAddressType(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "address_type");
+  }
+  return null;
+}
+
 String? validateBuilding(String? value) {
   if (value!.isEmpty) {
     return LanguageProvider.translate("validation", "building");
+  }
+  return null;
+}
+
+String? validateFloor(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "floor");
   }
   return null;
 }

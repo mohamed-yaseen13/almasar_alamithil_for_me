@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
@@ -30,7 +31,13 @@ class SettingsProvider extends ChangeNotifier {
         Constants.globalContext().read<WalletProvider>().goTo();
       },
     ),
-    SettingEntity(icon: AppImages.addressIcon, name: 'address', onTap: () {}),
+    SettingEntity(
+      icon: AppImages.addressIcon,
+      name: 'address',
+      onTap: () {
+        Constants.globalContext().read<AddressProvider>().goTo();
+      },
+    ),
     SettingEntity(icon: AppImages.privacyIcon, name: 'privacy', onTap: () {}),
     SettingEntity(icon: AppImages.usIcon, name: 'us', onTap: () {}),
     SettingEntity(

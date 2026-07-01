@@ -28,7 +28,12 @@ class OrderDeliveryWidget extends StatelessWidget {
             context: context,
             isScrollControlled: true,
             builder: (bottomSheetContext) {
-              return AddressesListWidget();
+              return Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
+                ),
+                child: AddressesListWidget(),
+              );
             },
           );
         } else {
