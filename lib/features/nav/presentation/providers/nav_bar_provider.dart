@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/features/favorite/presentation/pages/favorite_page.dart';
 import 'package:almasar_alamithil/features/home/presentation/pages/home_page.dart';
 import 'package:almasar_alamithil/features/nav/presentation/pages/nav_view.dart';
 import 'package:almasar_alamithil/features/order/presentation/pages/all_orders_page.dart';
@@ -24,7 +25,7 @@ class NavBarProvider extends ChangeNotifier {
     NavItemEntity(
       title: "favorite",
       icon: AppImages.navFavoriteIcon,
-      page: Scaffold(),
+      page: FavoritePage(),
     ),
     NavItemEntity(title: '', icon: "", page: SizedBox()),
     NavItemEntity(

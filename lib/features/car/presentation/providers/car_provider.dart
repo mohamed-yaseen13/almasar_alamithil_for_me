@@ -1,12 +1,9 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-// import 'package:almasar_alamithil/core/models/provider_structure_model.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:flutter/material.dart';
 
-class CarProvider extends ChangeNotifier
-// implements ProviderStructureModel<List<CarEntity>>
-{
+class CarProvider extends ChangeNotifier {
   List<CarEntity> list1 = [
     CarEntity(
       image: AppImages.car1,
@@ -134,31 +131,4 @@ class CarProvider extends ChangeNotifier
   ];
 
   List<TextFieldModel> search = [];
-
-  // @override
-  // List<CarEntity>? data;
-
-  // @override
-  // Map<dynamic, dynamic>? inputs;
-
-  // @override
-  // bool isError;
-
-  // @override
-  // void clear() {
-  // }
-
-  // @override
-  // Future<dynamic> getData() {
-  //   throw UnimplementedError();
-  // }
-
-  // @override
-  // void goToPage([Map<String, dynamic>? inputs]) {
-  // }
-
-  // @override
-  // Future<dynamic> refresh() {
-  //   throw UnimplementedError();
-  // }
 }

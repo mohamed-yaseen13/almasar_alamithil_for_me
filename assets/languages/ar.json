@@ -62,7 +62,8 @@
     "order_summary": "ملخص الحجز",
     "orders": "الحجوزات",
     "order_details": "تفاصيل الحجز",
-    "review": "تقييم التجربة"
+    "review": "تقييم التجربة",
+    "favorites": "المفضله"
   },
   "nav_bar": {
     "home": "الرئيسيه",
