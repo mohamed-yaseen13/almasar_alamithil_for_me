@@ -40,7 +40,8 @@
     "show_details": "عرض التفاصيل",
     "re_order": "إعادة طلب الخدمة",
     "review": "تقييم الحجز",
-    "add_time": "تمديد المدة"
+    "add_time": "تمديد المدة",
+    "send": "ارسال"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -60,7 +61,8 @@
     "car_details": "تفاصيل السيارة",
     "order_summary": "ملخص الحجز",
     "orders": "الحجوزات",
-    "order_details": "تفاصيل الحجز"
+    "order_details": "تفاصيل الحجز",
+    "review": "تقييم التجربة"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -158,7 +160,8 @@
     "enter_coupon": "أدخل رمز الخصم",
     "phone": "رقم الهاتف",
     "full_name": "الاسم بالكامل",
-    "email": "البريد الالكتروني"
+    "email": "البريد الالكتروني",
+    "share_your_opinion": "شاركنا رأيك..."
   },
   "payment": {
     "apple_pay": "ابل باي",
@@ -216,5 +219,12 @@
     "12_march": "12 مارس",
     "wait_return": "بانتظار إعادة السيارة",
     "order_status": "حالة الطلب"
+  },
+  "review": {
+    "click_to_rate": "اضغط للتقييم",
+    "experience": "كيف كانت تجربتك؟",
+    "car_clean": "نظافة السيارة",
+    "date": "الالتزام بالمواعيد",
+    "quality": "جودة الخدمة"
   }
 }

@@ -51,7 +51,7 @@ class OrderDetailsPage extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: CustomBottomNavBarWidget(
-        child: OrderDetailsBottomNavBarWidget(),
+        child: OrderDetailsBottomNavBarWidget(order: order),
       ),
     );
   }

@@ -110,6 +110,13 @@ class AppImages {
   static const String cashIcon2 = "assets/icons/order/cash_icon2.svg";
   static const String couponIcon = "assets/icons/order/coupon_icon.svg";
   static const String errorIcon = "assets/icons/order/error_icon.svg";
+  static const String reviewCarIcon = "assets/icons/order/review_car_icon.svg";
+  static const String reviewDateIcon =
+      "assets/icons/order/review_date_icon.svg";
+  static const String reviewStarIcon =
+      "assets/icons/order/review_star_icon.svg";
+  static const String reviewStarIcon2 =
+      "assets/icons/order/review_star_icon2.svg";
 
   static const String orderCar1 = 'assets/images/order/car1.png';
   static const String orderCar2 = 'assets/images/order/car2.png';

@@ -3,7 +3,6 @@ import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../../core/constants/constants.dart';
 
 class OrderDetailsEntity {
@@ -120,5 +119,12 @@ class OrderDetailsEntity {
 
   String getString(double value, {bool isDiscount = false}) {
     return "${isDiscount ? '-' : ''}$value $currencyString";
+  }
+
+  List<Map<String, String>> get reviewList {
+    return [
+      {"icon": AppImages.reviewCarIcon, "text": carName},
+      {"icon": AppImages.reviewDateIcon, "text": rentPeriod},
+    ];
   }
 }
