@@ -11,13 +11,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  final String? text;
+  const ProfilePage({super.key, this.text});
 
   @override
   Widget build(BuildContext context) {
     final profileProvider = context.watch<ProfileProvider>();
     return Scaffold(
-      appBar: AppBarWidget(title: 'continue'),
+      appBar: AppBarWidget(title: text ?? 'continue'),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 18.w),

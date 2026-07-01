@@ -1,5 +1,7 @@
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_filter_provider.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
@@ -17,6 +19,7 @@ import 'package:almasar_alamithil/features/order/presentation/providers/create_o
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/review/presentation/providers/review_provider.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
@@ -63,6 +66,9 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AllOrdersProvider()),
         ChangeNotifierProvider(create: (_) => OrderStatusProvider()),
         ChangeNotifierProvider(create: (_) => ReviewProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
+        ChangeNotifierProvider(create: (_) => BranchProvider()),
+        ChangeNotifierProvider(create: (_) => BranchFilterProvider()),
       ],
       child: child,
     );

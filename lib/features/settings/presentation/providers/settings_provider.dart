@@ -1,0 +1,40 @@
+import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class SettingsProvider extends ChangeNotifier {
+  List<SettingEntity> settings = [
+    SettingEntity(
+      icon: AppImages.profileIcon,
+      name: 'profile',
+      onTap: () {
+        Constants.globalContext().read<ProfileProvider>().goTo(text: 'profile');
+      },
+    ),
+    SettingEntity(
+      icon: AppImages.branchesIcon,
+      name: 'branches',
+      onTap: () {
+        Constants.globalContext().read<BranchProvider>().goTo();
+      },
+    ),
+    SettingEntity(
+      icon: AppImages.walletSettingsIcon,
+      name: 'wallet',
+      onTap: () {},
+    ),
+    SettingEntity(icon: AppImages.addressIcon, name: 'address', onTap: () {}),
+    SettingEntity(icon: AppImages.privacyIcon, name: 'privacy', onTap: () {}),
+    SettingEntity(icon: AppImages.usIcon, name: 'us', onTap: () {}),
+    SettingEntity(
+      icon: AppImages.questionsIcon,
+      name: 'questions',
+      onTap: () {},
+    ),
+    SettingEntity(icon: AppImages.logoutIcon, name: 'logout', onTap: () {}),
+  ];
+}

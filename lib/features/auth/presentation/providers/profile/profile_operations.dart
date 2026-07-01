@@ -54,7 +54,8 @@ extension ProfileOperations on ProfileProvider {
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: SvgWidget(svg: AppImages.userIcon),
         ),
-        hint: LanguageProvider.translate('auth', 'full_name'),
+        hint:
+            userEntity?.name ?? LanguageProvider.translate('auth', 'full_name'),
         title: Text(
           LanguageProvider.translate('auth', 'name'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -71,7 +72,7 @@ extension ProfileOperations on ProfileProvider {
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: SvgWidget(svg: AppImages.phoneIcon),
         ),
-        hint: LanguageProvider.translate('auth', 'phone'),
+        hint: userEntity?.phone ?? LanguageProvider.translate('auth', 'phone'),
         title: Text(
           LanguageProvider.translate('auth', 'phone'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -89,7 +90,7 @@ extension ProfileOperations on ProfileProvider {
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: SvgWidget(svg: AppImages.emailIcon),
         ),
-        hint: LanguageProvider.translate('auth', 'email'),
+        hint: userEntity?.email ?? LanguageProvider.translate('auth', 'email'),
         title: Text(
           LanguageProvider.translate('auth', 'email'),
           style: Constants.globalContext().text.titleMedium!.copyWith(

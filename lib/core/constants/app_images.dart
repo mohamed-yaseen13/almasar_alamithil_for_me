@@ -123,4 +123,26 @@ class AppImages {
   static const String orderCar3 = 'assets/images/order/car3.png';
   static const String orderCar4 = 'assets/images/order/car4.png';
   static const String orderCar5 = 'assets/images/order/car5.png';
+
+  // Settings
+  static const String profileIcon = "assets/icons/settings/profile_icon.svg";
+  static const String branchesIcon = "assets/icons/settings/branches_icon.svg";
+  static const String walletSettingsIcon =
+      "assets/icons/settings/wallet_icon.svg";
+  static const String addressIcon = "assets/icons/settings/address_icon.svg";
+  static const String privacyIcon = "assets/icons/settings/privacy_icon.svg";
+  static const String usIcon = "assets/icons/settings/us_icon.svg";
+  static const String questionsIcon =
+      "assets/icons/settings/questions_icon.svg";
+  static const String logoutIcon = "assets/icons/settings/logout_icon.svg";
+
+  // Branch
+  static const String branchLocationIcon =
+      "assets/icons/branch/branch_location_icon.svg";
+  static const String branchTimeIcon =
+      "assets/icons/branch/branch_time_icon.svg";
+  static const String branchPhoneIcon =
+      "assets/icons/branch/branch_phone_icon.svg";
+  static const String branchAddressIcon =
+      "assets/icons/branch/branch_address_icon.svg";
 }

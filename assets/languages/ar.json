@@ -41,7 +41,9 @@
     "re_order": "إعادة طلب الخدمة",
     "review": "تقييم الحجز",
     "add_time": "تمديد المدة",
-    "send": "ارسال"
+    "send": "ارسال",
+    "get_directions": "احصل على الاتجاهات",
+    "select_branch": "اختر هذا الفرع"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -63,7 +65,10 @@
     "orders": "الحجوزات",
     "order_details": "تفاصيل الحجز",
     "review": "تقييم التجربة",
-    "favorites": "المفضله"
+    "favorites": "المفضله",
+    "my_profile": "حسابي",
+    "profile": "الملف الشخصي",
+    "branches": "فروعنا"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -227,5 +232,23 @@
     "car_clean": "نظافة السيارة",
     "date": "الالتزام بالمواعيد",
     "quality": "جودة الخدمة"
+  },
+  "settings": {
+    "profile": "تعديل الحساب",
+    "branches": "فروعنا",
+    "wallet": "المحفظة",
+    "address": "العناوين المحفوظه",
+    "privacy": "سياية الخصوصية",
+    "us": "من نحن",
+    "questions": "الاسئله الشائعه",
+    "logout": "تسجيل الخروج"
+  },
+  "branch": {
+    "all": "الكل",
+    "riyadh": "الرياض",
+    "jeddah": "جدة",
+    "dammam": "الدمام",
+    "opened_now": "مفتوح الآن",
+    "crowded": "مزدحم قليلاً"
   }
 }

@@ -18,8 +18,8 @@ class ProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void goTo() {
+  void goTo({String? text}) {
     initInputs();
-    navP(ProfilePage());
+    navP(ProfilePage(text: text));
   }
 }
