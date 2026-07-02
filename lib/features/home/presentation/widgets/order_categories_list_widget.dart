@@ -20,43 +20,38 @@ class OrderCategoriesListWidget extends StatelessWidget {
       children: [
         SeeAllWidget(text: 'categories', seeAll: false),
         SizedBox(height: 12.h),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: List.generate(orderCategoriesList.length, (index) {
-              return Padding(
-                padding: EdgeInsetsDirectional.only(
-                  end: index != orderCategoriesList.length - 1 ? 12.w : 0,
+        Row(
+          spacing: 12.w,
+          children: List.generate(orderCategoriesList.length, (index) {
+            return Expanded(
+              child: GestureDetector(
+                onTap: () async {
+                  if (orderCategoriesList[index].name == 'airport') {
+                    context.read<StationProvider>().selectAirPort();
+                    await showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      builder: (bottomSheetContext) {
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(
+                              bottomSheetContext,
+                            ).viewInsets.bottom,
+                          ),
+                          child: StationBottomSheetWidget(),
+                        );
+                      },
+                    );
+                  } else {
+                    context.read<CarProvider>().goToSearchPage();
+                  }
+                },
+                child: OrderCategoryWidget(
+                  entity: orderCategoriesList[index],
                 ),
-                child: GestureDetector(
-                  onTap: () async {
-                    if (index == 2) {
-                      context.read<StationProvider>().selectAirPort();
-                      await showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        builder: (bottomSheetContext) {
-                          return Padding(
-                            padding: EdgeInsets.only(
-                              bottom: MediaQuery.of(
-                                bottomSheetContext,
-                              ).viewInsets.bottom,
-                            ),
-                            child: StationBottomSheetWidget(),
-                          );
-                        },
-                      );
-                    } else {
-                      context.read<CarProvider>().goToSearchPage();
-                    }
-                  },
-                  child: OrderCategoryWidget(
-                    entity: orderCategoriesList[index],
-                  ),
-                ),
-              );
-            }),
-          ),
+              ),
+            );
+          }),
         ),
       ],
     );

@@ -37,13 +37,13 @@ class OrderStatusWidget extends StatelessWidget {
                           : Color(0xFF1A1C1E),
                     ),
                   ),
-                  Text(
-                    LanguageProvider.translate('order', step.date),
-                    style: context.text.bodyMedium!.copyWith(
-                      fontSize: 12.sp,
-                      color: Color(0xFF747682),
-                    ),
-                  ),
+                  // Text(
+                  //   LanguageProvider.translate('order', step.date),
+                  //   style: context.text.bodyMedium!.copyWith(
+                  //     fontSize: 12.sp,
+                  //     color: Color(0xFF747682),
+                  //   ),
+                  // ),
                 ],
               ),
               SizedBox(height: 4.h),

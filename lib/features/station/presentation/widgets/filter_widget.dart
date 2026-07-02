@@ -29,7 +29,7 @@ class FilterWidget extends StatelessWidget {
           color: isSelected ? context.colors.primary : Colors.transparent,
         ),
         child: Row(
-          mainAxisAlignment: .center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgWidget(
               svg: filter.icon,

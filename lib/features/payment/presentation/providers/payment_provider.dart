@@ -18,7 +18,7 @@ class PaymentProvider extends ChangeNotifier {
   TextStyle get style {
     return Constants.globalContext().text.bodyMedium!;
   }
-
+  // TODO change tax name and make it union take better one delete additions and add discount in summary
   List<Map<String, dynamic>> get createOrderList {
     return [
       {

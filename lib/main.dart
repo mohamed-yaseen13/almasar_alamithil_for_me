@@ -32,6 +32,7 @@ Future<void> localMessagingBackgroundHandler(
 ) async {
   clickNoti(response.payload!);
 }
+// TODO test folder in assets
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

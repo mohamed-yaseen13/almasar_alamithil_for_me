@@ -16,7 +16,7 @@ class OrderConditionsListWidget extends StatelessWidget {
     return Column(
       children: List.generate(conditions.length, (index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 18.h),
+          padding: EdgeInsets.symmetric(vertical: 16.h),
           child: OrderConditionWidget(condition: conditions[index]),
         );
       }),

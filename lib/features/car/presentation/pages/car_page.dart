@@ -70,7 +70,7 @@ class CarPage extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 24.h),
-                  if (context.read<ProfileProvider>().userEntity == null)
+                  if (!ProfileProvider.isLogin)
                     SmallLoginFormWidget(),
                   SizedBox(height: 24.h),
                   CouponWidget(),

@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/auth/domain/entities/user_entity.dart';
 import 'package:almasar_alamithil/features/auth/presentation/pages/profile_page.dart';
@@ -13,6 +14,8 @@ class ProfileProvider extends ChangeNotifier {
   XFile? license;
 
   UserEntity? userEntity;
+
+  static bool get isLogin => sharedPreferences.getString('token')!=null;
 
   void rebuild() {
     notifyListeners();

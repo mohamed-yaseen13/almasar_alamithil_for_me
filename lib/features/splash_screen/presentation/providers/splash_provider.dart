@@ -8,6 +8,7 @@ import '../../../../core/helper_function/prefs.dart';
 
 class SplashProvider extends ChangeNotifier {
   void startApp() async {
+
     await Future.wait([
       // Provider.of<SettingsProvider>(Constants.globalContext(), listen: false).getSettings(),
       // Provider.of<CategoriesProvider>(Constants.globalContext(), listen: false).refresh(),

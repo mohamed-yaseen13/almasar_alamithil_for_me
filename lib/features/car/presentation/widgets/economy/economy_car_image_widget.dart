@@ -16,10 +16,7 @@ class EconomyCarImageWidget extends StatelessWidget {
       width: 164.w,
       height: 102.h,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(15.r),
-          topRight: Radius.circular(15.r),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(15.r)),
         image: DecorationImage(image: AssetImage(car.image), fit: BoxFit.cover),
       ),
       child: Stack(

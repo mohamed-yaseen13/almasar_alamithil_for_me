@@ -34,10 +34,11 @@ class LanguageProvider extends ChangeNotifier {
 
   Future fetchLocale() async {
     var prefs = await SharedPreferences.getInstance();
-    Locale locale = ui.PlatformDispatcher.instance.locale;
+
 
     String? language = prefs.getString('language_code');
     if (language == null) {
+      Locale locale = ui.PlatformDispatcher.instance.locale;
       if (!['ar', 'en'].contains(locale.languageCode)) {
         locale = Locale('ar');
       }

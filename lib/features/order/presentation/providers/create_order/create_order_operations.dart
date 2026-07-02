@@ -183,6 +183,9 @@ extension CreateOrderOperations on CreateOrderProvider {
           },
         );
       }
+      if (paymentMethodProvider.selectedEntity == null) {
+        return;
+      }
       // create order summary entity
       orderSummaryProvider.order = OrderSummaryEntity(
         car: car,

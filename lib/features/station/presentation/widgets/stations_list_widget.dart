@@ -16,7 +16,7 @@ class StationsListWidget extends StatelessWidget {
     return Column(
       children: List.generate(list.length, (index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 12.h),
+          padding: EdgeInsets.symmetric(vertical: 2.h),
           child: StationWidget(entity: list[index]),
         );
       }),

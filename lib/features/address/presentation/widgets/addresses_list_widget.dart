@@ -13,6 +13,7 @@ class AddressesListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // TODO make this statful and add var address entity? here the on tap set in provider
     final addressProvider = context.watch<AddressProvider>();
 
     return Padding(

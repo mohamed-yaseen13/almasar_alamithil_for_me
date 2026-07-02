@@ -70,7 +70,6 @@ class OnboardingProvider extends ChangeNotifier {
   }
 
   void goTo() {
-    setIsFirstTime(false);
     navPR(OnboardingPage());
   }
 }

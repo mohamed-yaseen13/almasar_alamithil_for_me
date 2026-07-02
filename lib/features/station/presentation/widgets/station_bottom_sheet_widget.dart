@@ -32,6 +32,7 @@ class StationBottomSheetWidget extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           FiltersListWidget(),
+          SizedBox(height: 12.h),
           StationsListWidget(),
           SizedBox(height: 24.h),
           ButtonWidget(

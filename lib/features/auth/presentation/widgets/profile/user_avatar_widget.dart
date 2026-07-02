@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 class UserAvatarWidget extends StatelessWidget {
   final double redius;
 
-  const UserAvatarWidget({super.key, required this.redius});
+  const UserAvatarWidget({super.key, this.redius = 30});
 
   @override
   Widget build(BuildContext context) {

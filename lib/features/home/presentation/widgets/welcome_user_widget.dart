@@ -14,7 +14,7 @@ class WelcomeUserWidget extends StatelessWidget {
     final profileProvider = context.read<ProfileProvider>();
     return Row(
       children: [
-        UserAvatarWidget(redius: 30),
+        UserAvatarWidget(),
         SizedBox(width: 8.w),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
