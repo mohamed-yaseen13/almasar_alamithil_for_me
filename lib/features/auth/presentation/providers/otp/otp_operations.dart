@@ -2,9 +2,10 @@ import 'dart:async';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -54,8 +55,9 @@ extension OtpOperations on OtpProvider {
     await delay(300);
     // final response = await authUseCases.checkCode(data);
     navPopLoading();
+    sharedPreferences.setString('token', '123');
     if (isOrder) {
-      Constants.globalContext().read<OrderSummaryProvider>().goTo(car!);
+      navPop();
     } else {
       Constants.globalContext().read<ProfileProvider>().goTo();
     }
@@ -92,5 +94,12 @@ extension OtpOperations on OtpProvider {
       startTimer();
       otpController.clear();
     }
+  }
+
+  void initOtp(String phone) {
+    reset();
+    setPhone(phone);
+    startTimer();
+    // sendOtpCode();
   }
 }

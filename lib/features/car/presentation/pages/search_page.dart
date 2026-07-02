@@ -15,18 +15,21 @@ class SearchPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBarWidget(title: 'search'),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 18.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 24.h),
-              ListTextFieldWidget(inputs: carProvider.search),
-              SizedBox(height: 24.h),
-              SearchedCarsListWidget(),
-            ],
-          ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 18.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: 24.h),
+            ListTextFieldWidget(inputs: carProvider.search),
+            SizedBox(height: 24.h),
+            SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [SearchedCarsListWidget()],
+              ),
+            ),
+          ],
         ),
       ),
     );

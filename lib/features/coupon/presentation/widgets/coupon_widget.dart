@@ -39,8 +39,6 @@ class CouponWidget extends StatelessWidget {
               },
               text: 'apply',
               width: 101.h,
-              height: 50.h,
-              borderRadius: 12.r,
             ),
           ],
         ),

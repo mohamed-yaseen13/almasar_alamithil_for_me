@@ -11,6 +11,12 @@ extension CouponOperations on CouponProvider {
         controller: TextEditingController(),
         next: false,
         hint: LanguageProvider.translate('car', 'enter_coupon'),
+        validator: (_) => null,
+        // onChange: (_) {
+        // couponIsApplied = false;
+        // savedMoney = 0;
+        // rebuild();
+        // },
       ),
     ];
   }

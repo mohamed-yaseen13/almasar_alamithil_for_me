@@ -13,33 +13,34 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: 32.h),
-            AdWidget(),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 24.h),
-                  HomeHeaderWidget(),
-                  SizedBox(height: 24.h),
-                  HomeSearchBarWidget(),
-                  SizedBox(height: 24.h),
-                  BannerWidget(),
-                  SizedBox(height: 24.h),
-                  OrderCategoriesListWidget(),
-                  SizedBox(height: 24.h),
-                  EconomyCarsListWidget(),
-                  SizedBox(height: 24.h),
-                  CarsListWidget(),
-                ],
+    return SafeArea(
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              AdWidget(),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 18.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 24.h),
+                    HomeHeaderWidget(),
+                    SizedBox(height: 24.h),
+                    HomeSearchBarWidget(),
+                    SizedBox(height: 24.h),
+                    BannerWidget(),
+                    SizedBox(height: 24.h),
+                    OrderCategoriesListWidget(),
+                    SizedBox(height: 24.h),
+                    EconomyCarsListWidget(),
+                    SizedBox(height: 24.h),
+                    CarsListWidget(),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

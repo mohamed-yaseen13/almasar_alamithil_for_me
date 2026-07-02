@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 class BranchProvider extends ChangeNotifier {
   List<BranchEntity> branches = [
     BranchEntity(
+      id: 0,
       name: 'فرع مطار الملك خالد',
       location: 'الرياض، الصالة الدولية',
       address: 'طريق المطار، الرياض، السعودية',
@@ -15,6 +16,7 @@ class BranchProvider extends ChangeNotifier {
       status: StatusEntity(name: 'opened_now', color: Color(0xFF10B981)),
     ),
     BranchEntity(
+      id: 1,
       name: 'فرع السليمانية',
       location: 'الرياض، شارع الأمير سلطان',
       address: 'شارع الأمير سلطان، السليمانية',

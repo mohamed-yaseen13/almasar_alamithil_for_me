@@ -1,8 +1,8 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/payment/domain/entities/payment_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/constants.dart';
 
 class OrderDetailsEntity {
@@ -15,11 +15,8 @@ class OrderDetailsEntity {
   String address;
   String paymentMethod;
   bool isCouponApplied;
-  double? discount;
   String? couponCode;
-  double rentCost;
-  String deliveryFees;
-  double totalCost;
+  PaymentEntity payment;
 
   OrderDetailsEntity({
     required this.carImage,
@@ -31,16 +28,13 @@ class OrderDetailsEntity {
     required this.address,
     required this.paymentMethod,
     required this.isCouponApplied,
-    this.discount,
+    required this.payment,
     this.couponCode,
-    required this.rentCost,
-    required this.deliveryFees,
-    required this.totalCost,
   });
 
   String get couponString {
     return LanguageProvider.translate('order', 'coupon')
-        .replaceAll('num', discount!.toString())
+        .replaceAll('num', payment.discount.toString())
         .replaceAll('code', couponCode!.toString());
   }
 
@@ -82,35 +76,6 @@ class OrderDetailsEntity {
 
   TextStyle get style {
     return Constants.globalContext().text.bodyMedium!;
-  }
-
-  List<Map<String, dynamic>> get paymentList {
-    return [
-      {
-        'text': LanguageProvider.translate('order', 'rent_cost'),
-        "value": getString(rentCost),
-        "style": style,
-      },
-      {
-        'text': LanguageProvider.translate('order', 'discount'),
-        "value": getString(discount ?? 0, isDiscount: true),
-        "style": style.copyWith(color: Color(0xFFBA1A1A)),
-      },
-      {
-        'text': LanguageProvider.translate('order', 'delivery_fees'),
-        "value": deliveryFees,
-        "style": style,
-      },
-      {
-        'text': LanguageProvider.translate('car', 'total'),
-        "value": getString(totalCost),
-        "style": style.copyWith(
-          fontSize: 20.sp,
-          color: Color(0xFF1A1C1E),
-          fontWeight: FontWeight.bold,
-        ),
-      },
-    ];
   }
 
   String get currencyString {

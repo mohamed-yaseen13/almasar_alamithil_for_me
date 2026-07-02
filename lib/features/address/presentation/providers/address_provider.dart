@@ -8,7 +8,6 @@ import 'package:almasar_alamithil/features/address/presentation/pages/address_pa
 import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
 class AddressProvider extends ChangeNotifier {
@@ -33,9 +32,6 @@ class AddressProvider extends ChangeNotifier {
     ),
   ];
 
-  LatLng? lat;
-  LatLng? lng;
-
   List<TextFieldModel> addressInputs1 = [];
   List<TextFieldModel> addressInputs2 = [];
   List<TextFieldModel> addressInputs3 = [];
@@ -54,8 +50,7 @@ class AddressProvider extends ChangeNotifier {
   }
 
   void goTo() {
-    Constants.globalContext().read<AddressSelectorProvider>().selectedEntity =
-        null;
+    Constants.globalContext().read<AddressSelectorProvider>().reset();
     navP(AddressPage());
   }
 }

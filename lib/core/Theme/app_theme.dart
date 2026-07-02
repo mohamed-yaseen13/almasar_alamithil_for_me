@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'app_bar_themes.dart';
@@ -19,7 +20,7 @@ class AppTheme {
     useMaterial3: true,
     brightness: Brightness.light,
 
-    fontFamily: "DIN",
+    fontFamily: Constants.fontFamily,
 
     colorScheme: ColorScheme.light(
       primary: AppColor.primaryColor,
@@ -63,7 +64,7 @@ class AppTheme {
     useMaterial3: true,
     brightness: Brightness.dark,
 
-    fontFamily: "DIN",
+    fontFamily: Constants.fontFamily,
 
     colorScheme: const ColorScheme.dark().copyWith(
       primary: AppColor.primaryColor,

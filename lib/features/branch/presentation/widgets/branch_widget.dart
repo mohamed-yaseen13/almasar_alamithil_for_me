@@ -30,7 +30,7 @@ class BranchWidget extends StatelessWidget {
             SizedBox(height: 12.h),
             BranchDetailsListWidget(branch: branch),
             SizedBox(height: 12.h),
-            BranchButtonsRowWidget(),
+            BranchButtonsRowWidget(entity: branch),
           ],
         ),
       ),

@@ -60,7 +60,15 @@ class OrderWidget extends StatelessWidget {
                   children: [
                     SvgWidget(svg: AppImages.orderLocationIcon),
                     SizedBox(width: 8.w),
-                    Text(order.location, style: style),
+                    Expanded(
+                      child: Text(
+                        order.location,
+                        style: style,
+                        softWrap: true,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ],
                 ),
                 SizedBox(height: 12.h),

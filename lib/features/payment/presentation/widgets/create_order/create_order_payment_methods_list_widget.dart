@@ -40,8 +40,6 @@ class CreateOrderPaymentMethodsListWidget extends StatelessWidget {
               navPop();
             },
             text: 'pay_now',
-            borderRadius: 16.r,
-            height: 56.h,
           ),
         ],
       ),

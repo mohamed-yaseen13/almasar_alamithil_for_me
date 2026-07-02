@@ -2,27 +2,26 @@ import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 
 class AddressWidget extends StatelessWidget {
   final AddressEntity entity;
-  final bool readOnly;
+  final VoidCallback? onTap;
+  final bool isSelected;
 
-  const AddressWidget({super.key, required this.entity, this.readOnly = false});
+  const AddressWidget({
+    super.key,
+    required this.entity,
+    this.onTap,
+    this.isSelected = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final addressSelectorProvider = context.watch<AddressSelectorProvider>();
-    final isSelected = addressSelectorProvider.isSelected(entity);
-
     return GestureDetector(
-      onTap: () {
-        readOnly ? null : addressSelectorProvider.onSelect(entity);
-      },
+      onTap: onTap,
       child: Container(
         width: 342.w,
         height: 60.h,

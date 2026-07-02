@@ -95,7 +95,6 @@ class WalletCardWidget extends StatelessWidget {
                   color: Colors.white.withAlpha(50),
                   width: 130.w,
                   widget: Icon(Icons.add, color: Colors.white, size: 20.sp),
-                  borderRadius: 14.r,
                   widgetAfterText: false,
                 ),
               ],

@@ -61,7 +61,6 @@ class ReviewPage extends StatelessWidget {
             reviewProvider.sumbit();
           },
           text: 'send',
-          borderRadius: 16.r,
         ),
       ),
     );

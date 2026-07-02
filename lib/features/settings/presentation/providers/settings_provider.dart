@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/questions/presentation/providers/question_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,9 @@ class SettingsProvider extends ChangeNotifier {
     SettingEntity(
       icon: AppImages.questionsIcon,
       name: 'questions',
-      onTap: () {},
+      onTap: () {
+        Constants.globalContext().read<QuestionProvider>().goTo();
+      },
     ),
     SettingEntity(
       icon: AppImages.logoutIcon,

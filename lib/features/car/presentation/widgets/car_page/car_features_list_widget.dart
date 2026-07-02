@@ -13,7 +13,7 @@ class CarFeaturesListWidget extends StatelessWidget {
     return Column(
       children: List.generate(car.features.length, (index) {
         return Padding(
-          padding: EdgeInsets.symmetric(vertical: 18.h),
+          padding: EdgeInsets.symmetric(vertical: 10.h),
           child: CarFeatureWidget(entity: car.features[index]),
         );
       }),

@@ -10,7 +10,7 @@ class CreateOrderPaymentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paymentProvider = context.watch<PaymentProvider>();
-    final list = paymentProvider.createOrderList;
+    final list = paymentProvider.payment.createOrderList;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

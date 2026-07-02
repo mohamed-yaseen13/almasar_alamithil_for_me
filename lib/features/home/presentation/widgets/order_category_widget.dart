@@ -13,7 +13,6 @@ class OrderCategoryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 105.w,
       height: 96.h,
       decoration: BoxDecoration(
         border: Border.all(color: Color(0xFFAAAAAA)),

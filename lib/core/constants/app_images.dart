@@ -167,4 +167,12 @@ class AppImages {
   // Address
   static const String addressMapImage =
       "assets/images/address/address_map_image.png";
+
+  // Question
+  static const String cancelOrderIcon =
+      "assets/icons/question/cancel_order_icon.svg";
+  static const String deliveryPeriodIcon =
+      "assets/icons/question/delivery_period_icon.svg";
+  static const String paymentMethodsIcon =
+      "assets/icons/question/payment_methods_icon.svg";
 }

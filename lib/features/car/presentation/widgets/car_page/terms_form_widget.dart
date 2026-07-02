@@ -13,27 +13,25 @@ class TermsFormWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final createOrderProvider = context.read<CreateOrderProvider>();
 
-    return Form(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SectionWidget(
-            text: 'accept_terms',
-            borderRedius: 12.r,
-            height: 78.h,
-            child: TermsWidget(),
-          ),
-          SizedBox(height: 8.h),
-          ValidationWidget(
-            conditions: [
-              {
-                'value': createOrderProvider.isAcceptTerms == false,
-                'text': "must_accept_terms",
-              },
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionWidget(
+          text: 'accept_terms',
+          borderRedius: 12.r,
+          height: 78.h,
+          child: TermsWidget(),
+        ),
+        SizedBox(height: 8.h),
+        ValidationWidget(
+          conditions: [
+            {
+              'value': createOrderProvider.isAcceptTerms == false,
+              'text': "must_accept_terms",
+            },
+          ],
+        ),
+      ],
     );
   }
 }

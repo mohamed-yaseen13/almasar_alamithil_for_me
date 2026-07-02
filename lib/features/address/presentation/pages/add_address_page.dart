@@ -47,7 +47,6 @@ class AddAddressPage extends StatelessWidget {
             addressProvider.submit();
           },
           text: 'save2',
-          borderRadius: 16.r,
         ),
       ),
     );

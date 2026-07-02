@@ -28,7 +28,6 @@ class HomeSearchBarWidget extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgWidget(svg: AppImages.searchIcon),
               SizedBox(width: 12.w),
@@ -38,8 +37,6 @@ class HomeSearchBarWidget extends StatelessWidget {
                   color: Color(0xFFAAAAAA),
                 ),
               ),
-              Spacer(),
-              SvgWidget(svg: AppImages.filterIcon),
             ],
           ),
         ),

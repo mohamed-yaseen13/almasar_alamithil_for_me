@@ -11,11 +11,9 @@ import 'package:almasar_alamithil/features/car/presentation/providers/car_provid
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_operations.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_operations.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_inputs_operations.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
-import 'package:almasar_alamithil/features/search/presentation/pages/search_page.dart';
-import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/pages/search_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -39,17 +37,9 @@ extension CarOperations on CarProvider {
   }
 
   void goToCarPage(CarEntity car) {
-    if (Constants.globalContext()
-            .read<StationSelectorProvider>()
-            .selectedEntity !=
-        null) {
-      Constants.globalContext().read<DeliveryProvider>().selectedEntity =
-          Constants.globalContext().read<DeliveryProvider>().list[1];
-    }
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
-
     Constants.globalContext().read<CreateOrderProvider>().car = car;
     navP(CarPage(car: car));
   }

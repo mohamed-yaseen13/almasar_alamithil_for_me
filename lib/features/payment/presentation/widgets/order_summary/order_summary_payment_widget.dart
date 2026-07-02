@@ -12,7 +12,7 @@ class OrderSummaryPaymentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paymentProvider = context.watch<PaymentProvider>();
-    final list = paymentProvider.orderSummaryList;
+    final list = paymentProvider.payment.createOrderList;
     final style = context.text.titleMedium!.copyWith(fontSize: 20.sp);
 
     return Container(
@@ -30,7 +30,7 @@ class OrderSummaryPaymentWidget extends StatelessWidget {
               style: style,
             ),
             SizedBox(height: 12.h),
-            ...List.generate(list.length, (index) {
+            ...List.generate(list.length - 1, (index) {
               final entity = list[index];
               return PaymentRowWidget(entity: entity);
             }),

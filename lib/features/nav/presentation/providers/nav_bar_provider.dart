@@ -28,7 +28,6 @@ class NavBarProvider extends ChangeNotifier {
       icon: AppImages.navFavoriteIcon,
       page: FavoritePage(),
     ),
-    NavItemEntity(title: '', icon: "", page: SizedBox()),
     NavItemEntity(
       title: "orders",
       icon: AppImages.navOrdersIcon,
@@ -46,7 +45,7 @@ class NavBarProvider extends ChangeNotifier {
       return;
     }
     currentIndex = index;
-    if (index == 3) {
+    if (index == 2) {
       Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
     }
     notifyListeners();

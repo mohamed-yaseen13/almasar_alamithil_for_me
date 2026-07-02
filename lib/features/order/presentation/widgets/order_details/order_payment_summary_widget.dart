@@ -39,9 +39,11 @@ class OrderPaymentSummaryWidget extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: List.generate(order.paymentList.length, (index) {
-                final entity = order.paymentList[index];
-                if (index == order.paymentList.length - 1) {
+              children: List.generate(order.payment.createOrderList.length, (
+                index,
+              ) {
+                final entity = order.payment.createOrderList[index];
+                if (index == order.payment.createOrderList.length - 1) {
                   return Column(
                     children: [
                       Divider(color: Color(0xFFEDEDF3)), // to de dotted
@@ -54,14 +56,7 @@ class OrderPaymentSummaryWidget extends StatelessWidget {
                     ],
                   );
                 }
-                return PaymentRowWidget(
-                  entity: entity,
-                  style: entity['value'] == order.deliveryFees
-                      ? context.text.bodyMedium!.copyWith(
-                          color: context.colors.primary,
-                        )
-                      : null,
-                );
+                return PaymentRowWidget(entity: entity);
               }),
             ),
           ),

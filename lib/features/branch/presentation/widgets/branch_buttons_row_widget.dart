@@ -1,10 +1,16 @@
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
+import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class BranchButtonsRowWidget extends StatelessWidget {
-  const BranchButtonsRowWidget({super.key});
+  final BranchEntity entity;
+
+  const BranchButtonsRowWidget({super.key, required this.entity});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +21,6 @@ class BranchButtonsRowWidget extends StatelessWidget {
           onTap: () {},
           text: 'get_directions',
           width: 142.w,
-          height: 50.h,
           color: Colors.white,
           borderRadius: 20.r,
           borderColor: context.colors.primary,
@@ -24,15 +29,22 @@ class BranchButtonsRowWidget extends StatelessWidget {
             color: context.colors.primary,
           ),
         ),
-        ButtonWidget(
-          onTap: () {},
-          text: 'select_branch',
-          width: 142.w,
-          height: 50.h,
-          borderRadius: 20.r,
-          textStyle: context.text.headlineLarge!.copyWith(
-            fontSize: 14.sp,
-            color: Colors.white,
+        Material(
+          elevation: 5,
+          shadowColor: context.colors.primary,
+          borderRadius: BorderRadius.circular(20.r),
+          child: ButtonWidget(
+            onTap: () {
+              context.read<BranchSelectorProvider>().onSelect(entity);
+              navPop();
+            },
+            text: 'select_branch',
+            width: 142.w,
+            borderRadius: 20.r,
+            textStyle: context.text.headlineLarge!.copyWith(
+              fontSize: 14.sp,
+              color: Colors.white,
+            ),
           ),
         ),
       ],
