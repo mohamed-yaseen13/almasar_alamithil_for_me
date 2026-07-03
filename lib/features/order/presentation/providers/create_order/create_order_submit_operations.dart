@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
@@ -16,7 +17,6 @@ import 'package:almasar_alamithil/features/payment/presentation/providers/paymen
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order/create_order_payment_methods_list_widget.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
 
@@ -89,34 +89,12 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
               .controller
               .text,
         );
-        await showModalBottomSheet(
-          context: Constants.globalContext(),
-          isScrollControlled: true,
-          builder: (bottomSheetContext) {
-            return Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
-              ),
-              child: OtpBottomSheetWidget(),
-            );
-          },
-        );
+        await bottomSheetDialog(OtpBottomSheetWidget());
       }
       if (!ProfileProvider.isLogin) {
         return;
       }
-      await showModalBottomSheet(
-        context: Constants.globalContext(),
-        isScrollControlled: true,
-        builder: (bottomSheetContext) {
-          return Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
-            ),
-            child: CreateOrderPaymentMethodsListWidget(),
-          );
-        },
-      );
+      await bottomSheetDialog(CreateOrderPaymentMethodsListWidget());
 
       if (paymentMethodProvider.selectedEntity == null) {
         return;

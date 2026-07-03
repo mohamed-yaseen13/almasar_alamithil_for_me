@@ -19,28 +19,30 @@ class AddBalanceBottomSheetWidget extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            LanguageProvider.translate('wallet', 'add_balance'),
-            style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
-          ),
-          SizedBox(height: 12.h),
-          SvgWidget(svg: AppImages.walletManImage),
-          SizedBox(height: 12.h),
-          Form(
-            key: walletProvider.formKey,
-            child: ListTextFieldWidget(inputs: walletProvider.walletInputs),
-          ),
-          SizedBox(height: 12.h),
-          ButtonWidget(
-            onTap: () {
-              walletProvider.submit();
-            },
-            text: 'confirm',
-          ),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              LanguageProvider.translate('wallet', 'add_balance'),
+              style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
+            ),
+            SizedBox(height: 12.h),
+            SvgWidget(svg: AppImages.walletManImage),
+            SizedBox(height: 12.h),
+            Form(
+              key: walletProvider.formKey,
+              child: ListTextFieldWidget(inputs: walletProvider.walletInputs),
+            ),
+            SizedBox(height: 12.h),
+            ButtonWidget(
+              onTap: () {
+                walletProvider.submit();
+              },
+              text: 'confirm',
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -76,20 +77,7 @@ class WalletCardWidget extends StatelessWidget {
                 Spacer(),
                 ButtonWidget(
                   onTap: () async {
-                    await showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (bottomSheetContext) {
-                        return Padding(
-                          padding: EdgeInsets.only(
-                            bottom: MediaQuery.of(
-                              bottomSheetContext,
-                            ).viewInsets.bottom,
-                          ),
-                          child: AddBalanceBottomSheetWidget(),
-                        );
-                      },
-                    );
+                    await bottomSheetDialog(AddBalanceBottomSheetWidget());
                   },
                   text: 'add_balance',
                   color: Colors.white.withAlpha(50),
