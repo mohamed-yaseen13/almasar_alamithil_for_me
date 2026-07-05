@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 extension CouponOperations on CouponProvider {
   void initInputs() {
-    // TODO onchange apply cancel function
     inputs = [
       TextFieldModel(
         key: 'coupon',

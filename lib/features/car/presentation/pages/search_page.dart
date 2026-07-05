@@ -12,7 +12,6 @@ class SearchPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final carProvider = context.watch<CarProvider>();
-    // TODO dont make search scroll just cars
     return Scaffold(
       appBar: AppBarWidget(title: 'search'),
       body: Padding(

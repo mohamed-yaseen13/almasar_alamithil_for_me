@@ -18,7 +18,6 @@ class OrderWidget extends StatelessWidget {
       fontSize: 16.sp,
       color: Color(0xFF3F4940),
     );
-    // TODO overflow in this section and order widget
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
