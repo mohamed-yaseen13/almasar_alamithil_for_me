@@ -28,7 +28,7 @@
     </queries> 
 
     <application
-        android:label="almasar_alamithil"
+        android:label="المسار الامثل"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- <meta-data

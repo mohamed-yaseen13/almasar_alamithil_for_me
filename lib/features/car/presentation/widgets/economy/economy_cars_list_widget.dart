@@ -19,11 +19,9 @@ class EconomyCarsListWidget extends StatelessWidget {
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
+            spacing: 10.w,
             children: List.generate(carProvider.list1.length, (index) {
-              return Padding(
-                padding: EdgeInsetsDirectional.only(end: 8.w),
-                child: EconomyCarWidget(car: carProvider.list1[index]),
-              );
+              return EconomyCarWidget(car: carProvider.list1[index]);
             }),
           ),
         ),

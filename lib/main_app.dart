@@ -28,7 +28,7 @@ class MainApp extends StatelessWidget {
               child: Consumer<ThemeProvider>(
                 builder: (context, themeProvider, _) {
                   return MaterialApp(
-                    title: 'المسار الأمثل - Almasar Alamithil',
+                    title: 'المسار الامثل',
                     debugShowCheckedModeBanner: false,
                     navigatorObservers: [routeObserver],
                     navigatorKey: Constants.navState,
@@ -52,18 +52,21 @@ class MainApp extends StatelessWidget {
                           child: SizedBox(
                             width: 1.sw,
                             height: 1.sh,
-                            child: Stack(
-                              children: [
-                                child!,
-                                Positioned(
-                                  bottom: 0,
-                                  child: Consumer<ProgressProvider>(
-                                    builder: (ctx, pro, _) {
-                                      return pro.showBottomSheetDialog();
-                                    },
+                            child: SafeArea(
+                              top: false,
+                              child: Stack(
+                                children: [
+                                  child!,
+                                  Positioned(
+                                    bottom: 0,
+                                    child: Consumer<ProgressProvider>(
+                                      builder: (ctx, pro, _) {
+                                        return pro.showBottomSheetDialog();
+                                      },
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
