@@ -28,7 +28,6 @@ class NavBarProvider extends ChangeNotifier {
       icon: AppImages.navFavoriteIcon,
       page: FavoritePage(),
     ),
-    // NavItemEntity(title: '', icon: "", page: SizedBox()),
     NavItemEntity(
       title: "orders",
       icon: AppImages.navOrdersIcon,

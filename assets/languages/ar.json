@@ -1,7 +1,6 @@
 {
   "global": {
-    "see_all": "عرض الكل",
-    "cancel": "الغاء"
+    "see_all": "عرض الكل"
   },
   "onboarding": {
     "title1": "اكتشف سيارتك المثاليه",
@@ -50,7 +49,8 @@
     "add_balance": "شحن الرصيد",
     "add_address": "اضف عنوان جديد",
     "save2": "حفظ",
-    "logout": "تسجيل الخروج"
+    "logout": "تسجيل الخروج",
+    "cancel": "الغاء"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -85,7 +85,8 @@
     "branches": "فروعنا",
     "wallet": "المحفظة",
     "address": "العناوين المحفوظه",
-    "address_details": "تفاصيل العنوان"
+    "address_details": "تفاصيل العنوان",
+    "questions": "الاسئله الشائعه"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -284,5 +285,18 @@
   "banner": {
     "title": "خصم 20%",
     "subtitle": "على حجزك الأول اليوم"
+  },
+  "question": {
+    "login_question": "كيفية إنشاء حساب؟",
+    "login_desc": "افتح التطبيق للبدء واتبع الخطوات. لا تفترض أي رسوم حتي تتمكن من إنشاء حسابك أو ادارته .",
+    "cancel_order_question": "كيفية الغاء الحجز من خلال التطبيق ؟",
+    "order_trace_question": "كيف يمكنني تتبع حاله الطلب من خلال المندوب",
+    "select_time_question": "هل يمكن تحديد موعد معين للاستلام؟",
+    "questions": "اهم الاسئله",
+    "cancel_order": "الغاء الحجز",
+    "delivery_period": "مده التوصيل",
+    "payment_methods": "طرق الدفع",
+    "about": "اسئله حول",
+    "help": "كيف يمكننا مساعدتك ؟"
   }
 }

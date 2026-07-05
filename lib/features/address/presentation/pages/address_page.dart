@@ -25,10 +25,7 @@ class AddressPage extends StatelessWidget {
               ...List.generate(addressProvider.list.length, (index) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: AddressWidget(
-                    entity: addressProvider.list[index],
-                    readOnly: true,
-                  ),
+                  child: AddressWidget(entity: addressProvider.list[index]),
                 );
               }),
             ],
@@ -41,7 +38,6 @@ class AddressPage extends StatelessWidget {
             addressProvider.goToAddAddressPage();
           },
           text: 'add_address',
-          borderRadius: 16.r,
         ),
       ),
     );

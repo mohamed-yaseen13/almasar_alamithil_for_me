@@ -12,6 +12,7 @@ class BranchesListWidget extends StatelessWidget {
     final branchProvider = context.read<BranchProvider>();
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: List.generate(branchProvider.branches.length, (index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h),

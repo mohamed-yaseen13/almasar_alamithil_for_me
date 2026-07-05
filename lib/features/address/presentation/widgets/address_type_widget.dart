@@ -1,7 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_type_entity.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
-import 'package:almasar_alamithil/features/address/presentation/widgets/address_type_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,20 +19,6 @@ class AddressTypeWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         addressTypeProvider.onSelect(entity);
-        if (entity.id == addressTypeProvider.list.length - 1) {
-          await showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            builder: (bottomSheetContext) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
-                ),
-                child: AddressTypeBottomSheetWidget(),
-              );
-            },
-          );
-        }
       },
       child: Container(
         height: 40.h,

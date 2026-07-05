@@ -41,7 +41,6 @@ class ProfilePage extends StatelessWidget {
             profileProvider.submit();
           },
           text: 'confirm',
-          borderRadius: 16.r,
         ),
       ),
     );

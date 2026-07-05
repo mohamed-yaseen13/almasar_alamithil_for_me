@@ -24,7 +24,6 @@ class NavView extends StatelessWidget {
           children: List.generate(items.length, (index) {
             final item = items[index];
             final isActive = navBarProvider.currentIndex == index;
-
             return InkWell(
               onTap: () => navBarProvider.setIndex(index),
               highlightColor: Colors.transparent,

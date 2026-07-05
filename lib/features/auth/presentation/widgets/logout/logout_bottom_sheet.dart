@@ -34,32 +34,33 @@ class LogoutBottomSheet extends StatelessWidget {
             LanguageProvider.translate('auth', 'logout2'),
             style: context.text.bodyMedium,
           ),
-          SizedBox(height: 12.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 18.w),
-            child: ButtonWidget(
-              onTap: () {
-                navPop();
-              },
-              text: 'logout',
-              color: Color(0xFFFE5E48),
-              textStyle: context.text.headlineLarge!.copyWith(
-                fontSize: 16.sp,
-                color: Colors.white,
-              ),
-              borderRadius: 16.r,
-            ),
-          ),
+
           SizedBox(height: 12.h),
           TextButton(
             onPressed: () {
               navPop();
             },
             child: Text(
-              LanguageProvider.translate('global', 'cancel'),
+              LanguageProvider.translate('buttons', 'logout'),
               style: context.text.titleMedium!.copyWith(
                 fontSize: 16.sp,
                 color: context.colors.primary,
+              ),
+            ),
+          ),
+          SizedBox(height: 12.h),
+
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18.w),
+            child: ButtonWidget(
+              onTap: () {
+                navPop();
+              },
+              text: 'cancel',
+              color: Color(0xFFFE5E48),
+              textStyle: context.text.headlineLarge!.copyWith(
+                fontSize: 16.sp,
+                color: Colors.white,
               ),
             ),
           ),

@@ -124,6 +124,7 @@ flutter:
     - assets/icons/settings/
     - assets/icons/branch/
     - assets/icons/wallet/
+    - assets/icons/question/
 
     - assets/lotties/
 

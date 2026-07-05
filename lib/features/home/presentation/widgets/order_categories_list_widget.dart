@@ -1,11 +1,7 @@
 import 'package:almasar_alamithil/core/widgets/see_all_widget.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_operations.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
+import 'package:almasar_alamithil/features/home/presentation/providers/home_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/widgets/order_category_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/home_page/order_category_entity.dart';
-import 'package:almasar_alamithil/features/station/presentation/providers/station_operations.dart';
-import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
-import 'package:almasar_alamithil/features/station/presentation/widgets/station_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -15,6 +11,8 @@ class OrderCategoriesListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final homeProvider = context.read<HomeProvider>();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -26,29 +24,9 @@ class OrderCategoriesListWidget extends StatelessWidget {
             return Expanded(
               child: GestureDetector(
                 onTap: () async {
-                  if (orderCategoriesList[index].name == 'airport') {
-                    context.read<StationProvider>().selectAirPort();
-                    await showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (bottomSheetContext) {
-                        return Padding(
-                          padding: EdgeInsets.only(
-                            bottom: MediaQuery.of(
-                              bottomSheetContext,
-                            ).viewInsets.bottom,
-                          ),
-                          child: StationBottomSheetWidget(),
-                        );
-                      },
-                    );
-                  } else {
-                    context.read<CarProvider>().goToSearchPage();
-                  }
+                  homeProvider.orderCategoriesOnTap(index);
                 },
-                child: OrderCategoryWidget(
-                  entity: orderCategoriesList[index],
-                ),
+                child: OrderCategoryWidget(entity: orderCategoriesList[index]),
               ),
             );
           }),

@@ -1,6 +1,4 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/helper_function/navigation.dart';
-import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/widgets/filters_list_widget.dart';
 import 'package:almasar_alamithil/features/station/presentation/widgets/stations_list_widget.dart';
@@ -34,15 +32,6 @@ class StationBottomSheetWidget extends StatelessWidget {
           FiltersListWidget(),
           SizedBox(height: 12.h),
           StationsListWidget(),
-          SizedBox(height: 24.h),
-          ButtonWidget(
-            onTap: () {
-              navPop();
-            },
-            text: 'confirm',
-            borderRadius: 16.r,
-            height: 56.h,
-          ),
         ],
       ),
     );

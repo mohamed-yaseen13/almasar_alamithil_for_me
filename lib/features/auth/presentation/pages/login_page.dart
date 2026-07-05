@@ -33,7 +33,6 @@ class LoginPage extends StatelessWidget {
               loginProvider.submit();
             },
             text: 'login',
-            borderRadius: 16.r,
             width: 278.w,
           ),
         ),

@@ -35,13 +35,15 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
                   children: [
                     SvgWidget(svg: AppImages.errorIcon),
                     SizedBox(width: 12.w),
-                    Text(
-                      LanguageProvider.translate('order', 'prepare_car'),
-                      style: context.text.bodyMedium!.copyWith(
-                        color: context.colors.primary,
+                    Expanded(
+                      child: Text(
+                        LanguageProvider.translate('order', 'prepare_car'),
+                        style: context.text.bodyMedium!.copyWith(
+                          color: context.colors.primary,
+                        ),
+                        maxLines: 2,
+                        softWrap: true,
                       ),
-                      maxLines: 2,
-                      softWrap: true,
                     ),
                   ],
                 ),
@@ -52,7 +54,6 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
         ? ButtonWidget(
             onTap: () {},
             text: 'add_time',
-            borderRadius: 12.r,
             borderColor: context.colors.primary,
             color: Colors.white,
             textStyle: context.text.bodyMedium!.copyWith(
@@ -66,7 +67,6 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
               context.read<ReviewProvider>().goTo(order);
             },
             text: 'review',
-            borderRadius: 16.r,
           )
         : SizedBox();
   }

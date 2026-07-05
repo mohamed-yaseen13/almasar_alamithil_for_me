@@ -1,8 +1,8 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_operations.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_submit_operations.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -55,9 +55,7 @@ class CarBottomNavBarWidget extends StatelessWidget {
                 context.read<CreateOrderProvider>().submitCreatingOrder();
               },
               text: 'order',
-              borderRadius: 16.r,
               width: 230.w,
-              height: 56.h,
             ),
           ],
         ),

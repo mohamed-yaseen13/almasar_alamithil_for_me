@@ -42,7 +42,6 @@ class OtpPage extends StatelessWidget {
         child: Column(
           children: [
             ButtonWidget(
-              borderRadius: 16.r,
               onTap: () {
                 otpProvider.submitOtpForm();
               },

@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:flutter/material.dart';
 import 'app_color.dart';
 import 'app_text_styles.dart';
@@ -10,7 +11,7 @@ final AppBarTheme lightAppBarTheme = AppBarTheme(
   iconTheme: IconThemeData(color: Colors.black), // or ColorScheme.onPrimary
   titleTextStyle: AppTextStyles.title.copyWith(
     color: Colors.black, // or context.colors.onPrimary
-    fontFamily: 'Cairo'
+    fontFamily: Constants.fontFamily,
   ),
   systemOverlayStyle: AppSystemUi.light(),
   surfaceTintColor: AppColor.scaffoldBackgroundColor,
@@ -22,8 +23,8 @@ final AppBarTheme darkAppBarTheme = AppBarTheme(
   centerTitle: true,
   iconTheme: IconThemeData(color: Colors.white), // or ColorScheme.onPrimary
   titleTextStyle: AppTextStyles.title.copyWith(
+    fontFamily: Constants.fontFamily,
     color: Colors.white, // or context.colors.onPrimary
-    fontFamily: 'Cairo',
   ),
   systemOverlayStyle: AppSystemUi.dark(),
 );

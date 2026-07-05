@@ -15,7 +15,7 @@ class ProfileProvider extends ChangeNotifier {
 
   UserEntity? userEntity;
 
-  static bool get isLogin => sharedPreferences.getString('token')!=null;
+  static bool get isLogin => sharedPreferences.getString('token') != null;
 
   void rebuild() {
     notifyListeners();

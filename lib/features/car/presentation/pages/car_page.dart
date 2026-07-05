@@ -7,7 +7,6 @@ import 'package:almasar_alamithil/features/car/presentation/widgets/car_bottom_n
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_details_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_features_list_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/order_delivery_form_widget.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/small_login_form_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/terms_form_widget.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/widgets/coupon_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
@@ -26,6 +25,7 @@ class CarPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final createOrderProvider = context.watch<CreateOrderProvider>();
+    final profileProvider = context.read<ProfileProvider>();
 
     return Scaffold(
       appBar: AppBarWidget(
@@ -46,45 +46,45 @@ class CarPage extends StatelessWidget {
             SizedBox(height: 24.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CarDetailsWidget(car: car),
-                  SizedBox(height: 24.h),
-                  SectionWidget(
-                    text: 'car_features',
-                    child: CarFeaturesListWidget(car: car),
-                  ),
-                  SizedBox(height: 24.h),
-                  SectionWidget(
-                    text: 'order_conditions',
-                    child: OrderConditionsListWidget(),
-                  ),
-                  SizedBox(height: 24.h),
-                  OrderDeliveryFormWidget(),
-                  SizedBox(height: 24.h),
-                  Form(
-                    key: createOrderProvider.formKey,
-                    child: ListTextFieldWidget(
+              child: Form(
+                key: createOrderProvider.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CarDetailsWidget(car: car),
+                    SizedBox(height: 24.h),
+                    SectionWidget(
+                      text: 'car_features',
+                      child: CarFeaturesListWidget(car: car),
+                    ),
+                    SizedBox(height: 24.h),
+                    SectionWidget(
+                      text: 'order_conditions',
+                      child: OrderConditionsListWidget(),
+                    ),
+                    SizedBox(height: 24.h),
+                    OrderDeliveryFormWidget(),
+                    SizedBox(height: 24.h),
+                    ListTextFieldWidget(
                       inputs: createOrderProvider.orderInputs,
                     ),
-                  ),
-                  SizedBox(height: 24.h),
-                  if (!ProfileProvider.isLogin)
-                    SmallLoginFormWidget(),
-                  SizedBox(height: 24.h),
-                  CouponWidget(),
-                  SizedBox(height: 24.h),
-                  TermsFormWidget(),
-                  SizedBox(height: 24.h),
-                  SectionWidget(
-                    text: 'payment',
-                    borderRedius: 12.r,
-                    height: 180.h,
-                    child: CreateOrderPaymentWidget(),
-                  ),
-                  SizedBox(height: 64.h),
-                ],
+                    SizedBox(height: 24.h),
+                    if (!ProfileProvider.isLogin)
+                      ListTextFieldWidget(inputs: profileProvider.userInputs),
+                    SizedBox(height: 24.h),
+                    CouponWidget(),
+                    SizedBox(height: 24.h),
+                    TermsFormWidget(),
+                    SizedBox(height: 24.h),
+                    SectionWidget(
+                      text: 'payment',
+                      borderRedius: 12.r,
+                      height: 180.h,
+                      child: CreateOrderPaymentWidget(),
+                    ),
+                    SizedBox(height: 64.h),
+                  ],
+                ),
               ),
             ),
           ],

@@ -1,9 +1,11 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/questions/presentation/providers/question_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
@@ -44,24 +46,15 @@ class SettingsProvider extends ChangeNotifier {
     SettingEntity(
       icon: AppImages.questionsIcon,
       name: 'questions',
-      onTap: () {},
+      onTap: () {
+        Constants.globalContext().read<QuestionProvider>().goTo();
+      },
     ),
     SettingEntity(
       icon: AppImages.logoutIcon,
       name: 'logout',
       onTap: () async {
-        await showModalBottomSheet(
-          context: Constants.globalContext(),
-          isScrollControlled: true,
-          builder: (bottomSheetContext) {
-            return Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
-              ),
-              child: LogoutBottomSheet(),
-            );
-          },
-        );
+        await bottomSheetDialog(LogoutBottomSheet());
       },
     ),
   ];

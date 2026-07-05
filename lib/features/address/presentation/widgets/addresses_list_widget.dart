@@ -1,20 +1,38 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
+import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/widgets/address_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/constants/constants.dart';
 
-class AddressesListWidget extends StatelessWidget {
+class AddressesListWidget extends StatefulWidget {
   const AddressesListWidget({super.key});
 
   @override
+  State<AddressesListWidget> createState() => _AddressesListWidgetState();
+}
+
+class _AddressesListWidgetState extends State<AddressesListWidget> {
+  AddressEntity? _addressEntity;
+
+  @override
+  void initState() {
+    super.initState();
+    _addressEntity = Constants.globalContext()
+        .read<AddressSelectorProvider>()
+        .selectedEntity;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // TODO make this statful and add var address entity? here the on tap set in provider
-    final addressProvider = context.watch<AddressProvider>();
+    final addressProvider = context.read<AddressProvider>();
+    final addressSelectorProvider = context.read<AddressSelectorProvider>();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
@@ -30,17 +48,27 @@ class AddressesListWidget extends StatelessWidget {
           ...List.generate(addressProvider.list.length, (index) {
             return Padding(
               padding: EdgeInsets.symmetric(vertical: 12.h),
-              child: AddressWidget(entity: addressProvider.list[index]),
+              child: AddressWidget(
+                entity: addressProvider.list[index],
+                onTap: () {
+                  setState(() {
+                    _addressEntity = addressProvider.list[index];
+                  });
+                },
+                isSelected:
+                    _addressEntity?.id == addressProvider.list[index].id,
+              ),
             );
           }),
           SizedBox(height: 24.h),
           ButtonWidget(
             onTap: () {
-              navPop();
+              if (_addressEntity != null) {
+                addressSelectorProvider.onSelect(_addressEntity!);
+                navPop();
+              }
             },
             text: 'confirm_address',
-            borderRadius: 16.r,
-            height: 56.h,
           ),
         ],
       ),

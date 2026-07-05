@@ -3,11 +3,13 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_filter_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
+import 'package:almasar_alamithil/features/home/presentation/providers/home_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_provider.dart';
@@ -19,6 +21,7 @@ import 'package:almasar_alamithil/features/order/presentation/providers/order_su
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
+import 'package:almasar_alamithil/features/questions/presentation/providers/question_provider.dart';
 import 'package:almasar_alamithil/features/review/presentation/providers/review_provider.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
@@ -73,6 +76,9 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => BranchFilterProvider()),
         ChangeNotifierProvider(create: (_) => WalletProvider()),
         ChangeNotifierProvider(create: (_) => AddressTypeProvider()),
+        ChangeNotifierProvider(create: (_) => HomeProvider()),
+        ChangeNotifierProvider(create: (_) => BranchSelectorProvider()),
+        ChangeNotifierProvider(create: (_) => QuestionProvider()),
       ],
       child: child,
     );

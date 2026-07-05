@@ -2,6 +2,7 @@ import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:flutter/material.dart';
 
 class BranchEntity {
+  int id;
   String name;
   String location;
   String address;
@@ -10,6 +11,7 @@ class BranchEntity {
   StatusEntity status;
 
   BranchEntity({
+    required this.id,
     required this.name,
     required this.location,
     required this.address,

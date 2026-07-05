@@ -24,7 +24,6 @@ class OnboardingButtonsRowWidget extends StatelessWidget {
                 onTap: onboardingProvider.finishOnboarding,
                 text: 'start_now',
                 width: 130.w,
-                borderRadius: 16.r,
               )
             : FloatingActionButton(
                 backgroundColor: context.colors.primary,
