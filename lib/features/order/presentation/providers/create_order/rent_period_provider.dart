@@ -10,20 +10,20 @@ class RentPeriodProvider extends ChangeNotifier
   RentPeriodEntity? selectedPeriod;
 
   List<RentPeriodEntity> periods = [
-    RentPeriodEntity(value: 1, id: 0, name: 'day'),
-    RentPeriodEntity(value: 2, id: 1, name: '2_day'),
-    RentPeriodEntity(value: 3, id: 2, name: '3_day'),
-    RentPeriodEntity(value: 4, id: 3, name: '4_day'),
-    RentPeriodEntity(value: 5, id: 4, name: '5_day'),
-    RentPeriodEntity(value: 7, id: 5, name: '7_day'),
-    RentPeriodEntity(value: 10, id: 6, name: '10_day'),
-    RentPeriodEntity(value: 13, id: 7, name: '13_day'),
-    RentPeriodEntity(value: 15, id: 8, name: '15_day'),
-    RentPeriodEntity(value: 20, id: 9, name: '20_day'),
-    RentPeriodEntity(value: 23, id: 10, name: '23_day'),
-    RentPeriodEntity(value: 25, id: 11, name: '25_day'),
-    RentPeriodEntity(value: 28, id: 12, name: '28_day'),
-    RentPeriodEntity(value: 30, id: 13, name: '30_day'),
+    RentPeriodEntity(value: 1, name: 'day'),
+    RentPeriodEntity(value: 2, name: '2_day'),
+    RentPeriodEntity(value: 3, name: '3_day'),
+    RentPeriodEntity(value: 4, name: '4_day'),
+    RentPeriodEntity(value: 5, name: '5_day'),
+    RentPeriodEntity(value: 7, name: '7_day'),
+    RentPeriodEntity(value: 10, name: '10_day'),
+    RentPeriodEntity(value: 13, name: '13_day'),
+    RentPeriodEntity(value: 15, name: '15_day'),
+    RentPeriodEntity(value: 20, name: '20_day'),
+    RentPeriodEntity(value: 23, name: '23_day'),
+    RentPeriodEntity(value: 25, name: '25_day'),
+    RentPeriodEntity(value: 28, name: '28_day'),
+    RentPeriodEntity(value: 30, name: '30_day'),
   ];
 
   @override
@@ -77,6 +77,6 @@ class RentPeriodProvider extends ChangeNotifier
 
   @override
   value() {
-    return selectedPeriod?.id;
+    return selectedPeriod?.value;
   }
 }

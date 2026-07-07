@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class PaymentProvider extends ChangeNotifier {
   PaymentEntity payment = PaymentEntity(
-    rentPeriod: RentPeriodEntity(value: 3, id: 2, name: '3_day'),
+    rentPeriod: RentPeriodEntity(value: 3, name: '3_day'),
     rentPrice: 2400,
     discount: 50,
     tax: 10,
