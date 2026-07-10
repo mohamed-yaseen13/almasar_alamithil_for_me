@@ -28,7 +28,7 @@
     </queries> 
 
     <application
-        android:label="المسار الامثل"
+        android:label="تأجير سيارات"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- <meta-data

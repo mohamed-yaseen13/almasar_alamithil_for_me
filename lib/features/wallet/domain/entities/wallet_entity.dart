@@ -1,5 +1,3 @@
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-
 class WalletEntity {
   double balance;
   List<Transaction> transactions;
@@ -11,7 +9,7 @@ class Transaction {
   String icon;
   String name;
   String date;
-  String price;
+  double price;
   bool isAdding;
 
   Transaction({
@@ -21,12 +19,4 @@ class Transaction {
     required this.price,
     required this.isAdding,
   });
-
-  String get currencyString {
-    return LanguageProvider.translate('car', 'currency');
-  }
-
-  String getString(String value) {
-    return "$value $currencyString";
-  }
 }

@@ -100,6 +100,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
         return;
       }
       // create order summary entity
+      // TODO check on select branch
       orderSummaryProvider.order = OrderSummaryEntity(
         car: car,
         location: deliveryProvider.selectedEntity?.id == 0

@@ -22,8 +22,8 @@ class EconomyCarImageWidget extends StatelessWidget {
       child: Stack(
         children: [
           FavoriteIconWidget(isFavorited: car.isFavorited),
-          OldPriceWidget(oldPrice: car.oldPriceString2),
-          NewPriceWidget(newPrice: car.newPriceString),
+          OldPriceWidget(car: car),
+          NewPriceWidget(car: car),
         ],
       ),
     );

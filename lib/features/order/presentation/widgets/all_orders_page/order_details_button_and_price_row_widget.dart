@@ -1,5 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/all_orders_page/order_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
@@ -47,11 +49,11 @@ class OrderDetailsButtonAndPriceRowWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 4.w),
-                Text(
-                  LanguageProvider.translate('car', 'currency'),
-                  style: context.text.bodyMedium!.copyWith(
-                    color: context.colors.primary,
-                  ),
+                SvgWidget(
+                  svg: AppImages.walletCurrencyIcon,
+                  width: 22.w,
+                  height: 16.h,
+                  color: context.colors.primary,
                 ),
               ],
             ),

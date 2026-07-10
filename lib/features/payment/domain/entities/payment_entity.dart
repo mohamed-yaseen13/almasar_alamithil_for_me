@@ -29,20 +29,16 @@ class PaymentEntity {
     return total / rentPeriod.value;
   }
 
-  String get currencyString {
-    return LanguageProvider.translate('car', 'currency');
-  }
-
   String get rentPriceString {
     return "${LanguageProvider.translate('car', 'rent_price')} (${LanguageProvider.translate('rent_periods', rentPeriod.name)})";
   }
 
   String getString(double value, {bool isDiscount = false}) {
-    return "${isDiscount ? '-' : ''}$value $currencyString";
+    return "${isDiscount ? '-' : ''}$value {currency}";
   }
 
   String get totalString {
-    return "${LanguageProvider.translate('order', 'total')} ${getString(total)}";
+    return "${LanguageProvider.translate('order', 'total')} $total";
   }
 
   TextStyle get style {

@@ -57,15 +57,43 @@ class CouponWidget extends StatelessWidget {
                 children: [
                   SvgWidget(svg: AppImages.successIcon),
                   SizedBox(width: 12.w),
-                  Text(
-                    LanguageProvider.translate(
-                      'car',
-                      'saved_money',
-                    ).replaceAll('num', couponProvider.savedMoney.toString()),
-                    style: context.text.bodyMedium!.copyWith(
-                      fontSize: 12.sp,
-                      color: Color(0xFF15803D),
-                    ),
+                  Builder(
+                    builder: (context) {
+                      final fullText = LanguageProvider.translate(
+                        'car',
+                        'saved_money',
+                      ).replaceAll('num', couponProvider.savedMoney.toString());
+
+                      final parts = fullText.split('ريال');
+                      final textStyle = context.text.bodyMedium!.copyWith(
+                        fontSize: 12.sp,
+                        color: Color(0xFF15803D),
+                      );
+
+                      return Text.rich(
+                        TextSpan(
+                          style: textStyle,
+                          children: [
+                            TextSpan(text: parts[0]),
+                            WidgetSpan(
+                              alignment: PlaceholderAlignment.middle,
+                              child: Padding(
+                                padding: EdgeInsetsDirectional.symmetric(
+                                  horizontal: 2.w,
+                                ),
+                                child: SvgWidget(
+                                  svg: AppImages.walletCurrencyIcon,
+                                  height: 12.h,
+                                  width: 20.w,
+                                  color: Color(0xFF15803D),
+                                ),
+                              ),
+                            ),
+                            if (parts.length > 1) TextSpan(text: parts[1]),
+                          ],
+                        ),
+                      );
+                    },
                   ),
                   Spacer(),
                   ButtonWidget(

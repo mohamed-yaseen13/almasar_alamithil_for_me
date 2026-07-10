@@ -1,5 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_submit_operations.dart';
@@ -34,6 +36,7 @@ class CarBottomNavBarWidget extends StatelessWidget {
                   style: style,
                 ),
                 Row(
+                  spacing: 4.w,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
@@ -42,9 +45,11 @@ class CarBottomNavBarWidget extends StatelessWidget {
                         color: context.colors.primary,
                       ),
                     ),
-                    Text(
-                      paymentProvider.payment.currencyString,
-                      style: style.copyWith(color: context.colors.primary),
+                    SvgWidget(
+                      svg: AppImages.walletCurrencyIcon,
+                      width: 22.w,
+                      height: 16.h,
+                      color: context.colors.primary,
                     ),
                   ],
                 ),

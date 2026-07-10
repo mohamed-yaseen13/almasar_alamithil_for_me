@@ -36,17 +36,7 @@ class CarEntity {
     return '$passengers ${LanguageProvider.translate('car', 'passengers')}';
   }
 
-  String get newPriceString {
-    return '${newPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ${LanguageProvider.translate('home', 'per_day')}';
-  }
-
-  String get oldPriceString1 {
-    return '${oldPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ';
-  }
-
-  String get oldPriceString2 {
-    return '${oldPrice.toStringAsFixed(0)} ${LanguageProvider.translate('home', 'riyal')} ${LanguageProvider.translate('home', 'per_day')}';
-  }
+  String get perDayText => LanguageProvider.translate('home', 'per_day');
 
   String get rateAndModelString {
     return "($rateCounter ${LanguageProvider.translate('car', 'rate')}) ${LanguageProvider.translate('car', 'model')} $model";

@@ -1,4 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/payment_row_widget.dart';
@@ -37,9 +39,19 @@ class OrderSummaryPaymentWidget extends StatelessWidget {
             SizedBox(height: 12.h),
             Divider(color: Color(0xFFC4C6D2)),
             SizedBox(height: 12.h),
-            Text(
-              paymentProvider.payment.totalString,
-              style: style.copyWith(color: context.colors.primary),
+            Row(
+              children: [
+                Text(
+                  paymentProvider.payment.totalString,
+                  style: style.copyWith(color: context.colors.primary),
+                ),
+                SizedBox(width: 4.w),
+                SvgWidget(
+                  svg: AppImages.walletCurrencyIcon,
+                  height: 24.h,
+                  color: context.colors.primary,
+                ),
+              ],
             ),
           ],
         ),

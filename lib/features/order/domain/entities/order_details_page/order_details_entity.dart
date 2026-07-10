@@ -78,14 +78,6 @@ class OrderDetailsEntity {
     return Constants.globalContext().text.bodyMedium!;
   }
 
-  String get currencyString {
-    return LanguageProvider.translate('car', 'currency');
-  }
-
-  String getString(double value, {bool isDiscount = false}) {
-    return "${isDiscount ? '-' : ''}$value $currencyString";
-  }
-
   List<Map<String, String>> get reviewList {
     return [
       {"icon": AppImages.reviewCarIcon, "text": carName},

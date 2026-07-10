@@ -50,12 +50,21 @@ class TransactionWidget extends StatelessWidget {
             ),
             SizedBox(width: 4.w),
             Text(
-              transaction.getString(transaction.price),
+              '${transaction.price.toStringAsFixed(0)}${transaction.isAdding ? "+" : "-"}',
               style: context.text.bodyMedium!.copyWith(
                 color: transaction.isAdding
                     ? Color(0xFF795900)
                     : Color(0xFFBA1A1A),
               ),
+            ),
+            SizedBox(width: 2.w),
+            SvgWidget(
+              svg: AppImages.walletCurrencyIcon,
+              width: 20.w,
+              height: 14.h,
+              color: transaction.isAdding
+                  ? Color(0xFF795900)
+                  : Color(0xFFBA1A1A),
             ),
           ],
         ),

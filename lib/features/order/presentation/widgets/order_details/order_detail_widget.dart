@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,6 +21,10 @@ class OrderDetailWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textStyle = context.text.bodyMedium!.copyWith(color: color);
+    final rawText = detail['text'] ?? "";
+    const currencyToken = 'ر.س';
+
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -49,10 +54,10 @@ class OrderDetailWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 4.h),
-                Text(
-                  detail['text'] ?? "",
-                  style: context.text.bodyMedium!.copyWith(color: color),
-                ),
+                if (rawText.contains(currencyToken))
+                  _buildCurrencyText(rawText, currencyToken, textStyle)
+                else
+                  Text(rawText, style: textStyle),
               ],
             ),
           ],
@@ -60,4 +65,29 @@ class OrderDetailWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildCurrencyText(String rawText, String token, TextStyle style) {
+  final parts = rawText.split(token);
+  return Text.rich(
+    TextSpan(
+      style: style,
+      children: [
+        TextSpan(text: parts[0]),
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Padding(
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 2.w),
+            child: SvgWidget(
+              svg: AppImages.walletCurrencyIcon,
+              height: 12.h,
+              width: 10.w,
+              color: Constants.globalContext().colors.primary,
+            ),
+          ),
+        ),
+        if (parts.length > 1) TextSpan(text: parts[1]),
+      ],
+    ),
+  );
 }

@@ -1,4 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -78,9 +80,22 @@ class OrderSummaryCarWidget extends StatelessWidget {
             }),
             Spacer(),
             Text(
-              car.newPriceString,
+              car.newPrice.toStringAsFixed(0),
               style: context.text.titleMedium!.copyWith(
                 color: context.colors.primary,
+              ),
+            ),
+            SizedBox(width: 2.w),
+            SvgWidget(
+              svg: AppImages.walletCurrencyIcon,
+              width: 20.w,
+              height: 14.h,
+              color: context.colors.primary,
+            ),
+            Text(
+              car.perDayText,
+              style: context.text.bodySmall!.copyWith(
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
