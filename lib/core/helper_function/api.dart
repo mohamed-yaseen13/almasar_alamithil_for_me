@@ -1,4 +1,6 @@
 import 'dart:developer';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -33,25 +35,21 @@ class ApiHandel {
       BaseOptions(
         baseUrl: Constants.domain,
         validateStatus: (status) => true,
-        headers: {
-          "lang": lang ?? "ar",
-          'Content-Type': 'application/json',
-          "Authorization": "Bearer $token",
-        },
+        headers: {"lang": lang ?? "ar", "Authorization": "Bearer $token"},
       ),
     );
-    await Future.wait([
-      for (var i in LanguageProvider.languages)
-        Dio().get(
-          '${Constants.baseUri}app_languages/user/${i.languageCode}.json',
-        ),
-    ]).then((value) {
-      Map data = {};
-      for (int i = 0; i < LanguageProvider.languages.length; i++) {
-        data[LanguageProvider.languages[i].languageCode] = value[i].data;
-      }
-      languages = data;
-    });
+    // await Future.wait([
+    //   for (var i in LanguageProvider.languages)
+    //     Dio().get(
+    //       '${Constants.baseUri}app_languages/user/${i.languageCode}.json',
+    //     ),
+    // ]).then((value) {
+    //   Map data = {};
+    //   for (int i = 0; i < LanguageProvider.languages.length; i++) {
+    //     data[LanguageProvider.languages[i].languageCode] = value[i].data;
+    //   }
+    //   languages = data;
+    // });
   }
 
   Map languages = {};
@@ -66,12 +64,7 @@ class ApiHandel {
     }
     dio.options = BaseOptions(
       baseUrl: Constants.domain,
-      // baseUrl: Constants.domain,
-      headers: {
-        "Authorization": "Bearer $token",
-        "lang": lang ?? "ar",
-        'Content-Type': 'application/json',
-      },
+      headers: {"Authorization": "Bearer $token", "lang": lang ?? "ar"},
     );
   }
 
@@ -123,6 +116,11 @@ class ApiHandel {
           listen: false,
         ).setData,
       );
+
+      log('STATUS: ${response.statusCode}');
+      log('DATA TYPE: ${response.data.runtimeType}');
+      log('DATA: ${response.data}');
+
       Provider.of<ProgressProvider>(
         Constants.globalContext(),
         listen: false,
@@ -212,10 +210,7 @@ class ApiHandel {
         token != null &&
         token.isNotEmpty &&
         Jwt.isExpired(token)) {
-      // await Provider.of<ProfileProvider>(
-      //   Constants.globalContext(),
-      //   listen: false,
-      // ).refreshToken();
+      await Constants.globalContext().read<ProfileProvider>().refreshToken();
     }
   }
 }

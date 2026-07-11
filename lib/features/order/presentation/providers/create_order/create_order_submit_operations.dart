@@ -63,7 +63,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
 
     // login if is not logged in
 
-    if (profileProvider.userEntity == null) {
+    if (!ProfileProvider.isLogin) {
       for (var element in profileProvider.userInputs) {
         if (!formKey.currentState!.validate()) {
           String? error = element.validator!(element.controller.text);
@@ -99,19 +99,25 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (paymentMethodProvider.selectedEntity == null) {
         return;
       }
-      // create order summary entity
-      // TODO check on select branch
-      orderSummaryProvider.order = OrderSummaryEntity(
-        car: car,
-        location: deliveryProvider.selectedEntity?.id == 0
+
+      String location = '';
+      if (deliveryProvider.selectedEntity != null) {
+        location = deliveryProvider.selectedEntity?.id == 0
             ? LanguageProvider.translate(
                 'address',
                 addressSelectorProvider.selectedEntity!.subTitle,
               )
             : LanguageProvider.translate(
                 'home',
-                stationSelectorProvider.selectedEntity!.name,
-              ),
+                branchSelectorProvider.selectedEntity!.name,
+              );
+      } else {
+        location = stationSelectorProvider.selectedEntity!.name;
+      }
+      // create order summary entity
+      orderSummaryProvider.order = OrderSummaryEntity(
+        car: car,
+        location: location,
         isAddress: deliveryProvider.selectedEntity?.id == 0,
         deliveryTime: deliveryTime!,
         rentDateFrom: convertDateToStringDMMMY(deliveryDate!),

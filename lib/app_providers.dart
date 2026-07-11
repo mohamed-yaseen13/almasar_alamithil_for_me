@@ -28,6 +28,7 @@ import 'package:almasar_alamithil/features/station/presentation/providers/statio
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
+import 'package:almasar_alamithil/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/Theme/theme_provider.dart';
@@ -50,8 +51,8 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => OnboardingProvider()),
         ChangeNotifierProvider(create: (_) => ProgressProvider()),
         ChangeNotifierProvider(create: (_) => LoginProvider()),
-        ChangeNotifierProvider(create: (_) => OtpProvider()),
-        ChangeNotifierProvider(create: (_) => ProfileProvider()),
+        ChangeNotifierProvider(create: (_) => OtpProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => ProfileProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => NavBarProvider()),
         ChangeNotifierProvider(create: (_) => CarProvider()),
         ChangeNotifierProvider(create: (_) => StationProvider()),

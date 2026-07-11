@@ -1,3 +1,6 @@
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +11,6 @@ import '../../../../core/helper_function/prefs.dart';
 
 class SplashProvider extends ChangeNotifier {
   void startApp() async {
-
     await Future.wait([
       // Provider.of<SettingsProvider>(Constants.globalContext(), listen: false).getSettings(),
       // Provider.of<CategoriesProvider>(Constants.globalContext(), listen: false).refresh(),
@@ -26,8 +28,10 @@ class SplashProvider extends ChangeNotifier {
     //   }
     // }
 
-    // String? login = sharedPreferences.getString('token');
-    // if(login !=null){
+    String? login = sharedPreferences.getString('token');
+    if (!login.isNullOrEmpty()) {
+      Constants.globalContext().read<ProfileProvider>().getProfile();
+    }
     //     Provider.of<AuthProvider>(Constants.globalContext(),listen: false).getProfile(fromSplash: true);
     // }else{
     //   Provider.of<AuthProvider>(Constants.globalContext(), listen: false).goToLoginPage();

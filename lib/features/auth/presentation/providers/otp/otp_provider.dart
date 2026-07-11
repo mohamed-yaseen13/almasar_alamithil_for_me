@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/features/auth/domain/usecases/auth_use_cases.dart';
 import 'package:almasar_alamithil/features/auth/presentation/pages/otp_page.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_operations.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,9 @@ class OtpProvider extends ChangeNotifier {
   TextEditingController otpController = TextEditingController();
 
   late String phone;
-  String? hashedCode;
+
+  final AuthUseCases authUseCases;
+  OtpProvider(this.authUseCases);
 
   bool isOrder = false;
 

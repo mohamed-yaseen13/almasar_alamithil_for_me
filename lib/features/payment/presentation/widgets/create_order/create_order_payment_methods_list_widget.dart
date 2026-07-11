@@ -17,31 +17,33 @@ class CreateOrderPaymentMethodsListWidget extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            LanguageProvider.translate('payment', 'select_payment_method'),
-            style: context.text.titleMedium,
-          ),
-          SizedBox(height: 12.h),
-          ...List.generate(paymentMethodProvider.list.length, (index) {
-            return Padding(
-              padding: EdgeInsets.symmetric(vertical: 12.h),
-              child: CreateOrderPaymentMethodWidget(
-                entity: paymentMethodProvider.list[index],
-              ),
-            );
-          }),
-          SizedBox(height: 24.h),
-          ButtonWidget(
-            onTap: () {
-              navPop();
-            },
-            text: 'pay_now',
-          ),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              LanguageProvider.translate('payment', 'select_payment_method'),
+              style: context.text.titleMedium,
+            ),
+            SizedBox(height: 12.h),
+            ...List.generate(paymentMethodProvider.list.length, (index) {
+              return Padding(
+                padding: EdgeInsets.symmetric(vertical: 12.h),
+                child: CreateOrderPaymentMethodWidget(
+                  entity: paymentMethodProvider.list[index],
+                ),
+              );
+            }),
+            SizedBox(height: 24.h),
+            ButtonWidget(
+              onTap: () {
+                navPop();
+              },
+              text: 'pay_now',
+            ),
+          ],
+        ),
       ),
     );
   }
