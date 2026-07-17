@@ -1,8 +1,9 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
-import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/review/domain/entities/review_tab_entity.dart';
 import 'package:almasar_alamithil/features/review/presentation/providers/review_provider.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +66,9 @@ extension ReviewOperations on ReviewProvider {
         showToast(l.message!);
       },
       (r) {
-        Constants.globalContext().read<NavBarProvider>().goTo();
+        Constants.globalContext().read<OrderDetailsProvider>().rate = 5;
+        Constants.globalContext().read<OrderDetailsProvider>().rebuild();
+        navPop();
       },
     );
   }

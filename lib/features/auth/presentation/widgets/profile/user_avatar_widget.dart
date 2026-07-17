@@ -6,14 +6,17 @@ import 'package:provider/provider.dart';
 
 class UserAvatarWidget extends StatelessWidget {
   final double redius;
+  final bool isUpdate;
 
-  const UserAvatarWidget({super.key, this.redius = 30});
+  const UserAvatarWidget({super.key, this.redius = 30, this.isUpdate = false});
 
   @override
   Widget build(BuildContext context) {
     final profileProvider = context.read<ProfileProvider>();
     return CircleAvatar(
-      foregroundImage: profileProvider.showAvataImage(),
+      foregroundImage: isUpdate
+          ? profileProvider.showUserImage()
+          : profileProvider.showAvataImage(),
       radius: redius.r,
       backgroundColor: Colors.white,
     );

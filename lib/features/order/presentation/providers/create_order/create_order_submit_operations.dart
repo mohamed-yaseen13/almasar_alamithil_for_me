@@ -2,6 +2,7 @@ import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
+import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
@@ -99,7 +100,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       data['branch_id'] = branchSelectorProvider.selectedEntity?.id;
       data['station_id'] = stationSelectorProvider.selectedEntity?.id;
       data['date'] = convertDateToStringYMD(deliveryDate!);
-      data['time'] = deliveryTimeRaw!;
+      data['time'] = deliveryTimeRaw;
       data['duration'] = rentPeriodProvider.value();
       data['user_id'] = profileProvider.userEntity!.id;
       data['coupon'] = couponProvider.data?.coupon;
@@ -108,7 +109,6 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       data['tax'] = tax;
       data['total'] = total;
       data['payment_method'] = paymentMethodProvider.selectedEntity?.name;
-
       await createOrder(data);
     }
 
@@ -118,7 +118,9 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
   }
 
   Future<void> createOrder(Map<String, dynamic> inputs) async {
+    loading();
     final result = await useCase.createOrder(inputs);
+    navPopLoading();
     result.fold(
       (l) {
         showToast(l.message!);

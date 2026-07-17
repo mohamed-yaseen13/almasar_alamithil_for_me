@@ -15,7 +15,7 @@ class OrderSummaryPaymentMethodsListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<PaymentMethodEntity> list = [
-      PaymentMethodEntity(id: 0, icon: AppImages.creditPayIcon, name: 'online'),
+      PaymentMethodEntity(id: 0, icon: AppImages.creditPayIcon, name: 'wallet'),
       PaymentMethodEntity(
         id: 1,
         icon: AppImages.applePayIcon2,

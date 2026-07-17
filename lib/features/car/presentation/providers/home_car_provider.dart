@@ -30,6 +30,7 @@ class HomeCarProvider extends ChangeNotifier {
         data!.addAll(r);
       },
     );
+    notifyListeners();
   }
 
   Future<dynamic> refresh() async {

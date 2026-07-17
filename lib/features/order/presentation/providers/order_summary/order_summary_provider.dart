@@ -31,6 +31,7 @@ class OrderSummaryProvider extends ChangeNotifier {
         data = r;
       },
     );
+    notifyListeners();
   }
 
   void goToPage([Map<String, dynamic>? inputs]) async {

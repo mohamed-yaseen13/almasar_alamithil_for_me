@@ -1,22 +1,27 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
+import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool isThereActions;
-  final bool isFavorited;
+  final CarEntity? car;
 
   const AppBarWidget({
     super.key,
     required this.title,
     this.isThereActions = false,
-    this.isFavorited = false,
+    this.car,
   });
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<FavoriteProvider>();
+
     return Padding(
       padding: EdgeInsetsDirectional.only(top: 24.h),
       child: AppBar(
@@ -28,13 +33,20 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         // for car app bar
         actions: isThereActions
             ? [
-                isFavorited
-                    ? Icon(Icons.favorite, color: Colors.red, size: 24.sp)
-                    : Icon(
-                        Icons.favorite_border,
-                        color: Colors.black,
-                        size: 24.sp,
-                      ),
+                InkWell(
+                  onTap: () {
+                    provider.toggleFavorite(car!);
+                  },
+                  child: Icon(
+                    provider.favoriteIds.contains(car!.id)
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    color: provider.favoriteIds.contains(car!.id)
+                        ? Colors.red
+                        : Colors.black,
+                    size: 24.sp,
+                  ),
+                ),
                 SizedBox(width: 24.w),
               ]
             : [],

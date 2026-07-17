@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -17,6 +18,7 @@ class CreateOrderProvider extends ChangeNotifier {
   String? deliveryTimeRaw;
   final formKey = GlobalKey<FormState>();
   List<TextFieldModel> orderInputs = [];
+  List<TextFieldModel> orderinputs2 = [];
   bool isAcceptTerms = false;
 
   late CarEntity car;
@@ -39,6 +41,12 @@ class CreateOrderProvider extends ChangeNotifier {
       subtotal = car.finalPrice.toDouble() * rentPeriodProvider.value();
       tax = subtotal! * 0.15;
       total = subtotal! + tax! - (discout ?? 0);
+      if (Constants.globalContext()
+              .read<BranchSelectorProvider>()
+              .selectedEntity ==
+          null) {
+        total = total! + 50;
+      }
       totalPerDay = total! / rentPeriodProvider.value();
     }
     if (couponProvider.data != null) {
@@ -89,6 +97,15 @@ class CreateOrderProvider extends ChangeNotifier {
         "value": getString(tax ?? 0),
         "style": style,
       },
+      if (Constants.globalContext()
+              .read<BranchSelectorProvider>()
+              .selectedEntity ==
+          null)
+        {
+          'text': LanguageProvider.translate('car', 'delivery_cost'),
+          'value': getString(50), // todo get tis from settings
+          'style': style,
+        },
       {
         'text': LanguageProvider.translate('car', 'total'),
         "value": getString(total ?? 0),

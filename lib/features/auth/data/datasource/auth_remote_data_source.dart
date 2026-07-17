@@ -58,6 +58,6 @@ class AuthRemoteDataSource {
     log(
       'refresh token api From AuthRemoteDataSourde File: ${response.toString()}',
     );
-    return response.fold((l) => Left(l), (r) => Right(r.data['token']));
+    return response.fold((l) => Left(l), (r) => Right(r.data['data']));
   }
 }

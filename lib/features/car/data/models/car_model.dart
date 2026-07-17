@@ -3,6 +3,10 @@ import 'package:almasar_alamithil/core/models/image_model.dart';
 import 'package:almasar_alamithil/features/car/data/models/brand_model_model.dart';
 import 'package:almasar_alamithil/features/car/data/models/feature_model.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
+import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/constants/constants.dart';
 
 class CarModel extends CarEntity {
   CarModel({
@@ -51,6 +55,17 @@ class CarModel extends CarEntity {
       }
     }
 
+    bool isFavorite = convertDataToBool(json['is_favorite']);
+    if (isFavorite) {
+      Constants.globalContext().read<FavoriteProvider>().favoriteIds.add(
+        json['id'],
+      );
+    } else {
+      Constants.globalContext().read<FavoriteProvider>().favoriteIds.remove(
+        json['id'],
+      );
+    }
+
     return CarModel(
       id: json['id'],
       year: json['year'],
@@ -59,7 +74,7 @@ class CarModel extends CarEntity {
       price: convertDataToNum(json['price']),
       offerPrice: convertDataToNum(json['offer_price']),
       rate: convertDataToNum(json['rate']),
-      isFavorited: convertDataToBool(json['is_favorited']),
+      isFavorited: isFavorite,
       finalPrice: convertDataToNum(json['final_price']),
       image: image,
       name: json['name'],

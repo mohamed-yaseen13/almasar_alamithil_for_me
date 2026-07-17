@@ -31,6 +31,7 @@ class SectionProvider extends ChangeNotifier {
         data!.addAll(r);
       },
     );
+    notifyListeners();
   }
 
   void goToPage([Map<String, dynamic>? inputs]) {}

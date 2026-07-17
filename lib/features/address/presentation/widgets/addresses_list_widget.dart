@@ -1,5 +1,4 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
@@ -32,51 +31,65 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.read<AddressProvider>();
+    final provider = context.watch<AddressProvider>();
     final addressSelectorProvider = context.read<AddressSelectorProvider>();
-
-    if (provider.data.isNullOrEmpty()) {
-      return const Center(child: SizedBox());
-    }
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              LanguageProvider.translate('address', 'select_address'),
-              style: context.text.titleMedium,
-            ),
-            SizedBox(height: 12.h),
-            ...List.generate(provider.data!.length, (index) {
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                child: AddressWidget(
-                  entity: provider.data![index],
-                  onTap: () {
-                    setState(() {
-                      _addressEntity = provider.data![index];
-                    });
-                  },
-                  isSelected: _addressEntity?.id == provider.data![index].id,
+      child: Builder(
+        builder: (context) {
+          if (provider.data == null) {
+            return Center(child: CircularProgressIndicator());
+          } else if (provider.data!.isEmpty) {
+            return Center(
+              child: Text(
+                LanguageProvider.translate('address', 'no_addresses'),
+                style: context.text.titleMedium!.copyWith(
+                  color: context.colors.primary,
                 ),
-              );
-            }),
-            SizedBox(height: 24.h),
-            ButtonWidget(
-              onTap: () {
-                if (_addressEntity != null) {
-                  addressSelectorProvider.onSelect(_addressEntity!);
-                  navPop();
-                }
-              },
-              text: 'confirm_address',
-            ),
-          ],
-        ),
+              ),
+            );
+          } else {
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    LanguageProvider.translate('address', 'select_address'),
+                    style: context.text.titleMedium,
+                  ),
+                  SizedBox(height: 12.h),
+                  ...List.generate(provider.data!.length, (index) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      child: AddressWidget(
+                        entity: provider.data![index],
+                        onTap: () {
+                          setState(() {
+                            _addressEntity = provider.data![index];
+                          });
+                        },
+                        isSelected:
+                            _addressEntity?.id == provider.data![index].id,
+                      ),
+                    );
+                  }),
+                  SizedBox(height: 24.h),
+                  ButtonWidget(
+                    onTap: () {
+                      if (_addressEntity != null) {
+                        addressSelectorProvider.onSelect(_addressEntity!);
+                        navPop();
+                      }
+                    },
+                    text: 'confirm_address',
+                  ),
+                ],
+              ),
+            );
+          }
+        },
       ),
     );
   }

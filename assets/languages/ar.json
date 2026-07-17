@@ -164,7 +164,10 @@
     "total": "الإجمالي",
     "total_per_day": "المجموع لليوم",
     "currency": "ر.س",
-    "payment": "الدفع"
+    "payment": "الدفع",
+    "delivery_cost": "تكلفة التوصيل",
+    "no_result": "لا توجد نتائج",
+    "no_favorite": "لا توجد سيارات مفضله"
   },
   "rent_periods": {
     "day": "يوم",
@@ -214,7 +217,8 @@
     "apartment_number": "رقم الشقة",
     "favorite_address_name": "اسم العنوان المفضل",
     "address_type": "نوع العنوان",
-    "add": "+ اضف"
+    "add": "+ اضف",
+    "no_addresses": "لا توجد عناوين محفوظة بعد"
   },
   "order": {
     "trip_details": "تفاصيل الرحلة",
@@ -224,7 +228,7 @@
     "date_from": "من",
     "date_to": "الي",
     "total_period": "إجمالي المدة",
-    "online": "بطاقة ائتمان",
+    "wallet": "بطاقة ائتمان",
     "apple_pay": "Apple Pay",
     "cash": "عند الاستلام",
     "payment_method": "طريقة الدفع",
@@ -259,7 +263,9 @@
     "12_march": "12 مارس",
     "wait_return": "بانتظار إعادة السيارة",
     "order_status": "حالة الطلب",
-    "location": "عنوان الاستلام والتسليم"
+    "location": "عنوان الاستلام والتسليم",
+    "order_done": "تم الحجز بنجاح",
+    "no_orders": "لا توجد حجوزات بعد"
   },
   "review": {
     "click_to_rate": "اضغط للتقييم",
@@ -287,7 +293,8 @@
     "jeddah": "جدة",
     "dammam": "الدمام",
     "opened_now": "مفتوح الآن",
-    "crowded": "مزدحم قليلاً"
+    "crowded": "مزدحم قليلاً",
+    "no_branches": "لا توجد فروع بعد"
   },
   "wallet": {
     "wallet_balance": "رصيد المحفظة",
@@ -310,5 +317,11 @@
     "payment_methods": "طرق الدفع",
     "about": "اسئله حول",
     "help": "كيف يمكننا مساعدتك ؟"
+  },
+  "delivery": {
+    "air_port": "استلام من المطار",
+    "station": "استلام من المحطة",
+    "address": "توصيل للعنوان",
+    "branch": "استلام من الفرع"
   }
 }

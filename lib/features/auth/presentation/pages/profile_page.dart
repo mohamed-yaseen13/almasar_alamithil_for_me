@@ -12,7 +12,9 @@ import 'package:provider/provider.dart';
 
 class ProfilePage extends StatelessWidget {
   final String? text;
-  const ProfilePage({super.key, this.text});
+  final bool isUpdate;
+
+  const ProfilePage({super.key, this.text, this.isUpdate = false});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 24.h),
-              ProfileUserAvatarWidget(),
+              ProfileUserAvatarWidget(isUpdate: isUpdate),
               SizedBox(height: 24.h),
               ProfileFormWidget(),
               SizedBox(height: 24.h),

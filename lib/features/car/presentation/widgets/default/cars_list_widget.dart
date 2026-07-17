@@ -1,4 +1,3 @@
-import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/widgets/see_all_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/home_car_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_widget.dart';
@@ -13,21 +12,29 @@ class CarsListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<HomeCarProvider>();
 
-    if (provider.data.isNullOrEmpty()) {
-      return const Center(child: SizedBox());
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SeeAllWidget(text: 'default_cars'),
-        Wrap(
-          spacing: 12.w,
-          children: List.generate(provider.data!.length, (index) {
-            return CarWidget(car: provider.data![index]);
-          }),
-        ),
-      ],
+    return Builder(
+      builder: (context) {
+        if (provider.data == null) {
+          return Center(child: CircularProgressIndicator());
+        } else if (provider.data!.isEmpty) {
+          return SizedBox();
+        } else {
+          return Column(
+            spacing: 12.h,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SeeAllWidget(text: 'default_cars'),
+              Wrap(
+                spacing: 12.w,
+                runSpacing: 16.h,
+                children: List.generate(provider.data!.length, (index) {
+                  return CarWidget(car: provider.data![index]);
+                }),
+              ),
+            ],
+          );
+        }
+      },
     );
   }
 }

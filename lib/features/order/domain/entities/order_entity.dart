@@ -21,7 +21,7 @@ class OrderEntity {
   String date;
   int duration;
   String type;
-  String time;
+  String? time;
   String? coupon;
   num price;
   num subTotal;
@@ -93,14 +93,14 @@ class OrderEntity {
   String get deliveryMethod {
     if (station != null) {
       if (station!.type == 'airport') {
-        return 'استلام من المطار';
+        return LanguageProvider.translate('delivery', 'air_port');
       } else {
-        return 'استلام من المحطة';
+        return LanguageProvider.translate('delivery', 'station');
       }
     } else if (address != null) {
-      return "توصيل للعنوان";
+      return LanguageProvider.translate('delivery', 'address');
     } else {
-      return "استلام من الفرع";
+      return LanguageProvider.translate('delivery', 'branch');
     }
   }
 
@@ -161,7 +161,7 @@ class OrderEntity {
   }
 
   String getString(double value, {bool isDiscount = false}) {
-    return "${isDiscount ? '-' : ''}$value {currency}";
+    return "${isDiscount ? '-' : ''}${value.toStringAsFixed(2)} {currency}";
   }
 
   List<Map<String, dynamic>> get createOrderList {
@@ -182,6 +182,12 @@ class OrderEntity {
         "value": getString(tax.toDouble()),
         "style": style,
       },
+      if (branch == null)
+        {
+          'text': LanguageProvider.translate('car', 'delivery_cost'),
+          'value': getString(50), // todo get tis from settings
+          'style': style,
+        },
       {
         'text': LanguageProvider.translate('car', 'total'),
         "value": total.toString(),
@@ -196,11 +202,12 @@ class OrderEntity {
       title: 'location',
       subTitle: location,
     ),
-    TripDetailsEntity(
-      icon: AppImages.orderTimeIcon,
-      title: 'delivery_time',
-      subTitle: convertStringToTime(time),
-    ),
+    if (time != null)
+      TripDetailsEntity(
+        icon: AppImages.orderTimeIcon,
+        title: 'delivery_time',
+        subTitle: convertStringToTime(time),
+      ),
     TripDetailsEntity(
       icon: AppImages.dateFromIcon,
       title: 'date_from',

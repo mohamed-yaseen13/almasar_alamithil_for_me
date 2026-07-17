@@ -1,7 +1,8 @@
-import 'package:almasar_alamithil/core/helper_function/extensions.dart';
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/search/searched_header_row_widget.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -13,23 +14,35 @@ class SearchedCarsListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<CarsProvider>();
 
-    if (provider.data.isNullOrEmpty()) {
-      return const Center(child: SizedBox());
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SearchedHeaderRowWidget(carsCount: provider.data!.length),
-        Wrap(
-          spacing: 12.w,
-          children: List.generate(provider.data!.length, (index) {
-            return CarWidget(car: provider.data![index]);
-          }),
-        ),
-      ],
+    return Builder(
+      builder: (context) {
+        if (provider.data == null) {
+          return Center(child: CircularProgressIndicator());
+        } else if (provider.data!.isEmpty) {
+          return Center(
+            child: Text(
+              LanguageProvider.translate('car', 'no_result'),
+              style: context.text.titleMedium!.copyWith(
+                color: context.colors.primary,
+              ),
+            ),
+          );
+        } else {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SearchedHeaderRowWidget(carsCount: provider.data!.length),
+              Wrap(
+                spacing: 12.w,
+                runSpacing: 16.h,
+                children: List.generate(provider.data!.length, (index) {
+                  return CarWidget(car: provider.data![index]);
+                }),
+              ),
+            ],
+          );
+        }
+      },
     );
   }
 }
-
-// TODO null => loading

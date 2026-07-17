@@ -330,5 +330,7 @@ extension ProfileOperations on ProfileProvider {
             userEntity!.phone;
       }
     }
+    image = null;
+    idCard = null;
   }
 }

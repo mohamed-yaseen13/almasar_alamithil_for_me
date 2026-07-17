@@ -19,12 +19,14 @@ class AddAddressPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBarWidget(title: 'address_details'),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 18.w),
+        padding: EdgeInsets.symmetric(
+          horizontal: 18.w,
+        ).add(EdgeInsets.only(top: 24.h)),
         child: SingleChildScrollView(
           child: Column(
+            spacing: 24.h,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 24.h),
               ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(16.r),
                 child: Image.asset(
@@ -34,9 +36,7 @@ class AddAddressPage extends StatelessWidget {
                   fit: BoxFit.cover,
                 ),
               ),
-              SizedBox(height: 24.h),
               AddAddressFormWidget(),
-              SizedBox(height: 24.h),
             ],
           ),
         ),

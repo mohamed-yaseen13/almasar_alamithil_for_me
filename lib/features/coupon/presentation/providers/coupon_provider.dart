@@ -33,6 +33,7 @@ class CouponProvider extends ChangeNotifier {
         data = r;
       },
     );
+    notifyListeners();
   }
 
   void goToPage([Map<String, dynamic>? inputs]) {}

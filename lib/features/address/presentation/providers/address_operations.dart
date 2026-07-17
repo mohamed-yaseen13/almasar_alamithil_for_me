@@ -5,11 +5,9 @@ import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 
 extension AddressOperations on AddressProvider {
   void initAddressInputs() {
@@ -66,9 +64,12 @@ extension AddressOperations on AddressProvider {
         textInputType: TextInputType.number,
       ),
     ];
+  }
+
+  void initInputs2() {
     addressInputs2 = [
       TextFieldModel(
-        key: 'address_name',
+        key: 'address_type',
         controller: TextEditingController(),
         validator: (value) => null,
         title: Text(
@@ -77,24 +78,11 @@ extension AddressOperations on AddressProvider {
         ),
       ),
     ];
-    addressInputs3 = [
-      TextFieldModel(
-        key: 'address_type',
-        controller: TextEditingController(),
-        validator: (value) => validateAddressType(value),
-        title: Text(
-          LanguageProvider.translate('address', 'address_type'),
-          style: Constants.globalContext().text.bodyMedium,
-        ),
-      ),
-    ];
-    Constants.globalContext().read<AddressTypeProvider>().initAddressType();
   }
 
   void reset() {
     addressInputs1 = [];
     addressInputs2 = [];
-    addressInputs3 = [];
     rebuild();
   }
 
@@ -119,23 +107,6 @@ extension AddressOperations on AddressProvider {
 
     if (nameError.isEmpty) {
       navPop(); // create address
-    } else {
-      showToast(nameError.trim());
-    }
-  }
-
-  void addAddressType() {
-    String nameError = '';
-    for (var element in addressInputs3) {
-      if (!formKey2.currentState!.validate()) {
-        String? error = element.validator!(element.controller.text);
-        if (error != null && error.isNotEmpty) {
-          nameError += '$error\n';
-        }
-      }
-    }
-    if (nameError.isEmpty) {
-      navPop();
     } else {
       showToast(nameError.trim());
     }

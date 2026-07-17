@@ -38,11 +38,11 @@ class AddressProvider extends ChangeNotifier {
         data!.addAll(r);
       },
     );
+    notifyListeners();
   }
 
-  void goToPage([Map<String, dynamic>? inputs]) async {
+  void goToPage([Map<String, dynamic>? inputs]) {
     Constants.globalContext().read<AddressSelectorProvider>().reset();
-    await refresh();
     navP(AddressPage());
   }
 
@@ -107,7 +107,6 @@ class AddressProvider extends ChangeNotifier {
 
   List<TextFieldModel> addressInputs1 = [];
   List<TextFieldModel> addressInputs2 = [];
-  List<TextFieldModel> addressInputs3 = [];
 
   final formKey = GlobalKey<FormState>();
   final formKey2 = GlobalKey<FormState>();

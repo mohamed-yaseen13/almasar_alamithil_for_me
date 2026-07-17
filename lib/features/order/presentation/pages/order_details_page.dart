@@ -1,5 +1,4 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
@@ -8,6 +7,7 @@ import 'package:almasar_alamithil/features/order/presentation/widgets/order_deta
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_details_list_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_payment_summary_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_status_list_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,9 +23,8 @@ class OrderDetailsPage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Image.asset(
-              // order.car.image!.image,
-              AppImages.car1,
+            CachedNetworkImage(
+              imageUrl: order.car.image!.image,
               width: double.infinity,
               height: 236.h,
               fit: BoxFit.cover,

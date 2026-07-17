@@ -7,6 +7,7 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/pages/favorite_page.dart';
+import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/pages/home_page.dart';
 import 'package:almasar_alamithil/features/nav/presentation/pages/nav_view.dart';
 import 'package:almasar_alamithil/features/order/presentation/pages/all_orders_page.dart';
@@ -51,13 +52,11 @@ class NavBarProvider extends ChangeNotifier {
       return;
     }
     currentIndex = index;
-    if (index == 0) {
-      String? login = sharedPreferences.getString('token');
-      if (!login.isNullOrEmpty()) {
-        Constants.globalContext().read<ProfileProvider>().getProfile();
-        Constants.globalContext().read<AddressProvider>().getData();
-      }
+
+    if (index == 1) {
+      Constants.globalContext().read<FavoriteProvider>().goToPage({'page': 1});
     }
+
     if (index == 2) {
       Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
       Constants.globalContext().read<OrdersProvider>().goToPage({'page': 1});
@@ -66,6 +65,11 @@ class NavBarProvider extends ChangeNotifier {
   }
 
   void goTo() {
+    String? login = sharedPreferences.getString('token');
+    if (!login.isNullOrEmpty()) {
+      Constants.globalContext().read<ProfileProvider>().getProfile();
+      Constants.globalContext().read<AddressProvider>().refresh();
+    }
     navPARU(NavView());
   }
 }

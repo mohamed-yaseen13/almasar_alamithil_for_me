@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class ProfileUserAvatarWidget extends StatelessWidget {
-  const ProfileUserAvatarWidget({super.key});
+  final bool isUpdate;
+  const ProfileUserAvatarWidget({super.key, this.isUpdate = false});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class ProfileUserAvatarWidget extends StatelessWidget {
       },
       child: Stack(
         children: [
-          UserAvatarWidget(redius: 50),
+          UserAvatarWidget(redius: 50, isUpdate: isUpdate),
           Positioned(
             bottom: 0,
             right: 0,

@@ -1,7 +1,9 @@
-import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_type_entity.dart';
-import 'package:almasar_alamithil/features/address/presentation/widgets/address_type_bottom_sheet_widget.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class AddressTypeProvider extends ChangeNotifier {
   List<AddressTypeEntity> list = [
@@ -19,7 +21,8 @@ class AddressTypeProvider extends ChangeNotifier {
     selectedEntity = entity;
     notifyListeners();
     if (entity.id == list.length - 1) {
-      await bottomSheetDialog(AddressTypeBottomSheetWidget());
+      // await bottomSheetDialog(AddressTypeBottomSheetWidget());
+      Constants.globalContext().read<AddressProvider>().initInputs2();
     }
   }
 

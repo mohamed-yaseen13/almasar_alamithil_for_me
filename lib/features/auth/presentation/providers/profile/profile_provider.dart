@@ -13,7 +13,6 @@ class ProfileProvider extends ChangeNotifier {
   final formKey = GlobalKey<FormState>();
   List<TextFieldModel> userInputs = [];
   XFile? idCard;
-
   UserEntity? userEntity;
 
   static bool get isLogin => sharedPreferences.getString('token') != null;
@@ -27,6 +26,6 @@ class ProfileProvider extends ChangeNotifier {
 
   void goTo({String? text}) {
     initInputs();
-    navP(ProfilePage(text: text));
+    navP(ProfilePage(text: text, isUpdate: true));
   }
 }

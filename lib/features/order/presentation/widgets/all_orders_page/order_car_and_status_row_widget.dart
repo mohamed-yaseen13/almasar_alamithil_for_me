@@ -1,7 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,9 +14,8 @@ class OrderCarAndStatusRowWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Image.asset(
-          // order.car.image!.image,
-          AppImages.car6,
+        CachedNetworkImage(
+          imageUrl: order.car.image!.image,
           width: 60.w,
           height: 80.h,
           fit: BoxFit.cover,

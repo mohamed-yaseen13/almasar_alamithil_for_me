@@ -1,10 +1,10 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_name_row_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_price_row_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_specs_row_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -57,13 +57,15 @@ class CarWidget extends StatelessWidget {
               top: 0,
               left: 0,
               right: 0,
-              child: SizedBox(
-                width: 130.w,
-                height: 120.h,
-                child: Image.asset(
-                  // car.image!.image
-                  AppImages.car3,
+              child: ClipRRect(
+                borderRadius: BorderRadiusGeometry.vertical(
+                  top: Radius.circular(15.r),
+                ),
+                child: CachedNetworkImage(
+                  imageUrl: car.image!.image,
                   fit: BoxFit.cover,
+                  width: 130.w,
+                  height: 90.h,
                 ),
               ),
             ),

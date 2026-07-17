@@ -1,12 +1,13 @@
-import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_details_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_features_list_widget.dart';
+import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/car_images_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/order_delivery_form_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/terms_form_widget.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/widgets/coupon_widget.dart';
@@ -27,23 +28,18 @@ class CarPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final createOrderProvider = context.watch<CreateOrderProvider>();
     final profileProvider = context.watch<ProfileProvider>();
+
     return Scaffold(
       appBar: AppBarWidget(
         title: 'car_details',
         isThereActions: true,
-        isFavorited: car.isFavorited,
+        car: car,
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
             SizedBox(height: 12.h),
-            Image.asset(
-              // car.image!.image,
-              AppImages.car1,
-              width: double.infinity,
-              height: 236.h,
-              fit: BoxFit.cover,
-            ),
+            CarImagesWidget(car: car),
             SizedBox(height: 24.h),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -66,6 +62,11 @@ class CarPage extends StatelessWidget {
                     ListTextFieldWidget(
                       inputs: createOrderProvider.orderInputs,
                     ),
+                    if (context.read<BranchSelectorProvider>().selectedEntity ==
+                        null)
+                      ListTextFieldWidget(
+                        inputs: createOrderProvider.orderinputs2,
+                      ),
                     if (!ProfileProvider.isLogin)
                       ListTextFieldWidget(inputs: profileProvider.userInputs),
                     if (ProfileProvider.isLogin) CouponWidget(),

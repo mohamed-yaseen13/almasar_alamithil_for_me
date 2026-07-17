@@ -23,6 +23,10 @@ import 'package:almasar_alamithil/features/coupon/data/datasource/coupon_data_so
 import 'package:almasar_alamithil/features/coupon/data/repositories/coupon_repo_imp.dart';
 import 'package:almasar_alamithil/features/coupon/domain/repositories/coupon_repo.dart';
 import 'package:almasar_alamithil/features/coupon/domain/usecases/coupon_use_cases.dart';
+import 'package:almasar_alamithil/features/favorite/data/datasource/favorite_data_source.dart';
+import 'package:almasar_alamithil/features/favorite/data/repositories/favorite_repo_imp.dart';
+import 'package:almasar_alamithil/features/favorite/domain/repositories/favorite_repo.dart';
+import 'package:almasar_alamithil/features/favorite/domain/usecases/favorite_use_cases.dart';
 import 'package:almasar_alamithil/features/order/data/datasource/order_data_source.dart';
 import 'package:almasar_alamithil/features/order/data/repositories/order_repo_imp.dart';
 import 'package:almasar_alamithil/features/order/domain/repositories/order_repo.dart';
@@ -96,4 +100,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<CouponDataSource>(CouponDataSource());
   sl.registerSingleton<CouponRepo>(CouponRepoImp(sl.get()));
   sl.registerSingleton<CouponUseCases>(CouponUseCases(sl.get()));
+
+  // Favorite
+  sl.registerSingleton<FavoriteDataSource>(FavoriteDataSource());
+  sl.registerSingleton<FavoriteRepo>(FavoriteRepoImp(sl.get()));
+  sl.registerSingleton<FavoriteUseCases>(FavoriteUseCases(sl.get()));
 }

@@ -33,10 +33,12 @@ class FaqCategoriesProvider extends ChangeNotifier {
         data!.addAll(r);
       },
     );
+    notifyListeners();
   }
 
-  void goToPage([Map<String, dynamic>? inputs]) async {
-    await refresh();
+  void goToPage([Map<String, dynamic>? inputs]) {
+    questions = [];
+    refresh();
     navP(QuestionsPage());
   }
 
@@ -47,6 +49,19 @@ class FaqCategoriesProvider extends ChangeNotifier {
 
   void showAnswer(FaqEntity question) {
     question.isExpanded = !question.isExpanded;
+    notifyListeners();
+  }
+
+  List<FaqEntity> questions = [];
+
+  FaqCategoryEntity? selectedEntity;
+
+  Future<dynamic> onSelect(FaqCategoryEntity entity) async {
+    selectedEntity = entity;
+    questions = entity.faq;
+    for (var q in questions) {
+      q.isExpanded = false;
+    }
     notifyListeners();
   }
 }

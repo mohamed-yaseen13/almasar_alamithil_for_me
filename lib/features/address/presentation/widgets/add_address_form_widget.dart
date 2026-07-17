@@ -14,6 +14,7 @@ class AddAddressFormWidget extends StatelessWidget {
     return Form(
       key: addressProvider.formKey,
       child: Column(
+        spacing: 24.h,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTextFieldWidget(
@@ -21,9 +22,7 @@ class AddAddressFormWidget extends StatelessWidget {
             color: Color(0xFFF9FAFB),
             borderColor: Color(0xFFF9FAFB),
           ),
-          SizedBox(height: 24.h),
           AddressTypeListWidget(),
-          SizedBox(height: 24.h),
           ListTextFieldWidget(inputs: addressProvider.addressInputs2),
         ],
       ),

@@ -1,5 +1,4 @@
 import 'package:almasar_alamithil/core/helper_function/contact.dart';
-import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/features/banners/presentation/providers/banners_provider.dart';
 import 'package:almasar_alamithil/features/banners/presentation/widgets/fake_banner_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
@@ -16,8 +15,12 @@ class BannerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<BannersProvider>();
 
-    if (provider.data.isNullOrEmpty()) {
-      return const Center(child: SizedBox());
+    if (provider.data == null) {
+      return Center(child: CircularProgressIndicator());
+    }
+
+    if (provider.data!.isEmpty) {
+      return SizedBox();
     }
 
     return Column(

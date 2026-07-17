@@ -11,6 +11,7 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/login/log
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
+import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/providers/home_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
@@ -84,6 +85,7 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CarsProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => CarDetailsProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => FaqCategoriesProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => FavoriteProvider(sl.get())),
       ],
       child: child,
     );

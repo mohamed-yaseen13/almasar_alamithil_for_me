@@ -31,6 +31,7 @@ class OrderDetailsProvider extends ChangeNotifier {
         data = r;
       },
     );
+    notifyListeners();
   }
 
   void goToPage([Map<String, dynamic>? inputs]) async {
@@ -42,5 +43,11 @@ class OrderDetailsProvider extends ChangeNotifier {
   Future<dynamic> refresh() async {
     clear();
     await getData();
+  }
+
+  int rate = 0;
+
+  void rebuild() {
+    notifyListeners();
   }
 }

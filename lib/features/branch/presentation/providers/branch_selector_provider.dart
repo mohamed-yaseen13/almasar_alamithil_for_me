@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +14,7 @@ class BranchSelectorProvider extends ChangeNotifier {
     selectedEntity = entity;
     Constants.globalContext().read<DeliveryProvider>().selectedEntity =
         Constants.globalContext().read<DeliveryProvider>().list[1];
+    Constants.globalContext().read<CreateOrderProvider>().rebuild();
     notifyListeners();
   }
 }

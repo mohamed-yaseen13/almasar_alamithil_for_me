@@ -69,6 +69,11 @@ extension CreateOrderOperations on CreateOrderProvider {
         },
         validator: (value) => validateRentPeriod(value),
       ),
+    ];
+  }
+
+  void initInputs2() {
+    orderinputs2 = [
       TextFieldModel(
         key: 'delivery_time',
         controller: TextEditingController(),
@@ -104,6 +109,11 @@ extension CreateOrderOperations on CreateOrderProvider {
     deliveryTime = null;
     deliveryTimeRaw = null;
     Constants.globalContext().read<RentPeriodProvider>().reset();
+    subtotal = 0;
+    discout = 0;
+    tax = 0;
+    total = 0;
+    totalPerDay = 0;
   }
 
   void toggleAcceptTerms() {
