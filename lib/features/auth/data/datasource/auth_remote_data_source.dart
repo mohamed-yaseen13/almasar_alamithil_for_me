@@ -54,7 +54,7 @@ class AuthRemoteDataSource {
   Future<Either<DioException, String>> refreshToken(
     Map<String, dynamic> data,
   ) async {
-    var response = await apiHandel.post('user/refresh_token', data);
+    var response = await apiHandel.post('refresh_token', data);
     log(
       'refresh token api From AuthRemoteDataSourde File: ${response.toString()}',
     );

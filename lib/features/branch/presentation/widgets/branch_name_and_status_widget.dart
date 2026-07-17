@@ -2,7 +2,6 @@ import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
-import 'package:almasar_alamithil/features/branch/presentation/widgets/branch_status_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -24,7 +23,7 @@ class BranchNameAndStatusWidget extends StatelessWidget {
                 color: context.colors.primary,
               ),
             ),
-            BranchStatusWidget(branch: branch),
+            // BranchStatusWidget(branch: branch),
           ],
         ),
         SizedBox(height: 8.h),
@@ -33,7 +32,7 @@ class BranchNameAndStatusWidget extends StatelessWidget {
             SvgWidget(svg: AppImages.branchLocationIcon),
             SizedBox(width: 4.w),
             Text(
-              branch.location,
+              branch.address,
               style: context.text.bodyMedium!.copyWith(
                 color: Color(0xFF6B7280),
               ),

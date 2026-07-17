@@ -3,36 +3,16 @@ import 'package:flutter/material.dart';
 
 class OrderStatusProvider extends ChangeNotifier {
   List<StepEntity> steps = [
-    StepEntity(
-      title: "requested",
-      subtitle: "wait_approval",
-      date: "10_march",
-      id: 1,
-    ),
+    StepEntity(title: "pending", subtitle: "wait_approval", id: 1),
 
-    StepEntity(
-      title: "accepted",
-      subtitle: "car_is_ready",
-      date: "11_march",
-      id: 2,
-    ),
+    StepEntity(title: "accepted", subtitle: "car_is_ready", id: 2),
 
-    StepEntity(
-      title: "on_going_2",
-      subtitle: "the_car_with_you",
-      date: "12_march",
-      id: 3,
-    ),
+    StepEntity(title: "way_to_user", subtitle: "car_is_ready", id: 3),
 
-    StepEntity(title: "finished", subtitle: "wait_return", date: "", id: 4),
+    StepEntity(title: "arrived", subtitle: "car_is_ready", id: 4),
+
+    StepEntity(title: "in_progress", subtitle: "the_car_with_you", id: 5),
+
+    StepEntity(title: "completed", subtitle: "wait_return", id: 6),
   ];
-
-  int activeStep = 1;
-
-  void nextStep() {
-    if (activeStep < steps.length) {
-      activeStep++;
-    }
-    notifyListeners();
-  }
 }

@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
-import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -47,10 +47,19 @@ extension OtpOperations on OtpProvider {
   Future<void> checkCode() async {
     Map<String, dynamic> data = {};
     data["otp"] = otpController.text.trim();
-    data["token"] = "123";
+    data["token"] = await FirebaseMessaging.instance.getToken() ?? '123';
     data["phone"] = phone;
+
+    // if (isOrder) {
+    //   data['name'] = Constants.globalContext()
+    //       .read<ProfileProvider>()
+    //       .userInputs
+    //       .firstWhere((e) => e.key == 'name')
+    //       .controller
+    //       .text;
+    // }
+
     loading();
-    await delay(300);
     final response = await authUseCases.checkCode(data);
     navPopLoading();
     response.fold(
@@ -69,6 +78,7 @@ extension OtpOperations on OtpProvider {
   void sendOtpCode() async {
     Map<String, dynamic> data = {};
     data['phone'] = phone;
+
     var response = await authUseCases.sendOtpCode(data);
     response.fold(
       (l) {

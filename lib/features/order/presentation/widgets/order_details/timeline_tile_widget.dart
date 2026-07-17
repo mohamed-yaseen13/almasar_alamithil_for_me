@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_details_page/step_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_status_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_status_widget.dart';
 import 'package:flutter/material.dart';
@@ -10,11 +11,13 @@ import 'package:timeline_tile/timeline_tile.dart';
 class TimelineTileWidget extends StatelessWidget {
   final StepEntity step;
   final int index;
+  final OrderEntity order;
 
   const TimelineTileWidget({
     super.key,
     required this.step,
     required this.index,
+    required this.order,
   });
 
   @override
@@ -25,13 +28,13 @@ class TimelineTileWidget extends StatelessWidget {
       isFirst: index == 0,
       isLast: index == orderStatusProvider.steps.length - 1,
       beforeLineStyle: LineStyle(
-        color: step.id <= orderStatusProvider.activeStep
+        color: step.id <= order.status.index + 1
             ? context.colors.primary
             : Color(0xffD9D9D9),
         thickness: 2.w,
       ),
       afterLineStyle: LineStyle(
-        color: index < orderStatusProvider.activeStep
+        color: index < order.status.index + 1
             ? context.colors.primary
             : Color(0xffD9D9D9),
         thickness: 2.w,
@@ -42,11 +45,11 @@ class TimelineTileWidget extends StatelessWidget {
         indicator: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: step.id <= orderStatusProvider.activeStep
+            color: step.id <= order.status.index + 1
                 ? context.colors.primary
                 : Color(0xffE8E8E8),
           ),
-          child: step.id <= orderStatusProvider.activeStep
+          child: step.id <= order.status.index + 1
               ? Icon(Icons.check, color: Colors.white, size: 14.sp)
               : Center(
                   child: Container(
@@ -60,7 +63,7 @@ class TimelineTileWidget extends StatelessWidget {
                 ),
         ),
       ),
-      endChild: OrderStatusWidget(step: step),
+      endChild: OrderStatusWidget(step: step, order: order),
     );
   }
 }

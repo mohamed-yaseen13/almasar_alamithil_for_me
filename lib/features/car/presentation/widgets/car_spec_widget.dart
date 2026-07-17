@@ -1,10 +1,12 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/features/car/domain/entities/feature_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CarSpecWidget extends StatelessWidget {
-  final Map<String, String> spec;
+  final FeatureEntity spec;
 
   const CarSpecWidget({super.key, required this.spec});
 
@@ -12,10 +14,14 @@ class CarSpecWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SvgWidget(svg: spec['icon']!),
+        SvgWidget(
+          svg:
+              // spec.icon
+              AppImages.engineIcon,
+        ),
         SizedBox(width: 4.w),
         Text(
-          spec['text']!,
+          spec.name,
           style: context.text.bodyMedium!.copyWith(
             fontSize: 11.sp,
             color: Color(0xFF444650),

@@ -24,7 +24,7 @@ class CarNameAndRateRowWidget extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              car.rateAndModelString,
+              car.modelString,
               style: context.text.bodyMedium!.copyWith(
                 fontSize: 12.sp,
                 color: Color(0xFF747878),

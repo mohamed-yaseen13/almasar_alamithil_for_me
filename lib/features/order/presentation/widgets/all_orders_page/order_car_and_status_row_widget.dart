@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/all_orders_page/order_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,7 +15,8 @@ class OrderCarAndStatusRowWidget extends StatelessWidget {
     return Row(
       children: [
         Image.asset(
-          order.carImage,
+          // order.car.image!.image,
+          AppImages.car6,
           width: 60.w,
           height: 80.h,
           fit: BoxFit.cover,
@@ -24,11 +26,11 @@ class OrderCarAndStatusRowWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              order.carName,
+              order.car.name,
               style: context.text.bodyMedium!.copyWith(fontSize: 16.sp),
             ),
             Text(
-              order.carModel,
+              order.car.year,
               style: context.text.bodyMedium!.copyWith(
                 fontSize: 16.sp,
                 color: Color(0xFF3F4940),
@@ -40,7 +42,7 @@ class OrderCarAndStatusRowWidget extends StatelessWidget {
         Container(
           height: 27.h,
           decoration: BoxDecoration(
-            color: order.color.withAlpha(25),
+            color: order.status.color.withAlpha(25),
             borderRadius: BorderRadius.circular(9999.r),
           ),
           child: Padding(
@@ -50,10 +52,10 @@ class OrderCarAndStatusRowWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  LanguageProvider.translate('order', order.status),
+                  LanguageProvider.translate('order', order.status.text),
                   style: context.text.headlineLarge!.copyWith(
                     fontSize: 11.sp,
-                    color: order.color,
+                    color: order.status.color,
                   ),
                 ),
               ],

@@ -1,7 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_summary_page/order_summary_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

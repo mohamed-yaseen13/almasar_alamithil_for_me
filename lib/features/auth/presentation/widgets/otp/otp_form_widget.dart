@@ -12,7 +12,7 @@ class OtpFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final otpProvider = context.read<OtpProvider>();
+    final otpProvider = context.watch<OtpProvider>();
 
     final defaultPinTheme = PinTheme(
       width: 56.w,

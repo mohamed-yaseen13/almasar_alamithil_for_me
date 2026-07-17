@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
@@ -12,7 +13,10 @@ class AddressPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final addressProvider = context.watch<AddressProvider>();
+    final provider = context.watch<AddressProvider>();
+    if (provider.data.isNullOrEmpty()) {
+      return const Center(child: SizedBox());
+    }
     return Scaffold(
       appBar: AppBarWidget(title: 'address'),
       body: Padding(
@@ -22,10 +26,10 @@ class AddressPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 24.h),
-              ...List.generate(addressProvider.list.length, (index) {
+              ...List.generate(provider.data!.length, (index) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: AddressWidget(entity: addressProvider.list[index]),
+                  child: AddressWidget(entity: provider.data![index]),
                 );
               }),
             ],
@@ -35,7 +39,7 @@ class AddressPage extends StatelessWidget {
       bottomNavigationBar: CustomBottomNavBarWidget(
         child: ButtonWidget(
           onTap: () {
-            addressProvider.goToAddAddressPage();
+            provider.goToAddAddressPage();
           },
           text: 'add_address',
         ),

@@ -1,6 +1,5 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_operations.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,7 +12,7 @@ class AdWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<CarProvider>().goToSearchPage();
+        context.read<CarsProvider>().goToPage({'type': 'day'});
       },
       child: Container(
         width: 1.sw,

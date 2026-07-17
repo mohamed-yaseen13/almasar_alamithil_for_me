@@ -1,8 +1,44 @@
 import 'package:almasar_alamithil/core/helper_function/api.dart';
+import 'package:almasar_alamithil/features/address/data/datasource/address_data_source.dart';
+import 'package:almasar_alamithil/features/address/data/repositories/address_repo_imp.dart';
+import 'package:almasar_alamithil/features/address/domain/repositories/address_repo.dart';
+import 'package:almasar_alamithil/features/address/domain/usecases/address_use_cases.dart';
 import 'package:almasar_alamithil/features/auth/data/datasource/auth_remote_data_source.dart';
 import 'package:almasar_alamithil/features/auth/data/repositories/auth_repo_imp.dart';
 import 'package:almasar_alamithil/features/auth/domain/repositories/auth_repo.dart';
 import 'package:almasar_alamithil/features/auth/domain/usecases/auth_use_cases.dart';
+import 'package:almasar_alamithil/features/banners/data/datasource/banner_data_source.dart';
+import 'package:almasar_alamithil/features/banners/data/repositories/banner_repo_imp.dart';
+import 'package:almasar_alamithil/features/banners/domain/repositories/banner_repo.dart';
+import 'package:almasar_alamithil/features/banners/domain/usecases/banner_use_cases.dart';
+import 'package:almasar_alamithil/features/branch/data/datasource/branch_data_source.dart';
+import 'package:almasar_alamithil/features/branch/data/repositories/branch_repo_imp.dart';
+import 'package:almasar_alamithil/features/branch/domain/repositories/branch_repo.dart';
+import 'package:almasar_alamithil/features/branch/domain/usecases/branch_use_cases.dart';
+import 'package:almasar_alamithil/features/car/data/datasource/car_data_source.dart';
+import 'package:almasar_alamithil/features/car/data/repositories/car_repo_imp.dart';
+import 'package:almasar_alamithil/features/car/domain/repositories/car_repo.dart';
+import 'package:almasar_alamithil/features/car/domain/usecases/car_use_cases.dart';
+import 'package:almasar_alamithil/features/coupon/data/datasource/coupon_data_source.dart';
+import 'package:almasar_alamithil/features/coupon/data/repositories/coupon_repo_imp.dart';
+import 'package:almasar_alamithil/features/coupon/domain/repositories/coupon_repo.dart';
+import 'package:almasar_alamithil/features/coupon/domain/usecases/coupon_use_cases.dart';
+import 'package:almasar_alamithil/features/order/data/datasource/order_data_source.dart';
+import 'package:almasar_alamithil/features/order/data/repositories/order_repo_imp.dart';
+import 'package:almasar_alamithil/features/order/domain/repositories/order_repo.dart';
+import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
+import 'package:almasar_alamithil/features/questions/data/datasource/faq_category_data_source.dart';
+import 'package:almasar_alamithil/features/questions/data/repositories/faq_category_repo_imp.dart';
+import 'package:almasar_alamithil/features/questions/domain/repositories/faq_category_repo.dart';
+import 'package:almasar_alamithil/features/questions/domain/usecases/faq_category_use_cases.dart';
+import 'package:almasar_alamithil/features/sections/data/datasource/section_data_source.dart';
+import 'package:almasar_alamithil/features/sections/data/repositories/section_repo_imp.dart';
+import 'package:almasar_alamithil/features/sections/domain/repositories/section_repo.dart';
+import 'package:almasar_alamithil/features/sections/domain/usecases/section_use_case.dart';
+import 'package:almasar_alamithil/features/station/data/datasource/station_data_source.dart';
+import 'package:almasar_alamithil/features/station/data/repositories/station_repo_imp.dart';
+import 'package:almasar_alamithil/features/station/domain/repositories/station_repo.dart';
+import 'package:almasar_alamithil/features/station/domain/usecases/station_use_cases.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
@@ -15,4 +51,49 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthRemoteDataSource>(AuthRemoteDataSource(sl.get()));
   sl.registerSingleton<AuthRepo>(AuthRepoImp(sl.get()));
   sl.registerSingleton<AuthUseCases>(AuthUseCases(sl.get()));
+
+  // Banner
+  sl.registerSingleton<BannerDataSource>(BannerDataSource());
+  sl.registerSingleton<BannerRepo>(BannerRepoImp(sl.get()));
+  sl.registerSingleton<BannerUseCases>(BannerUseCases(sl.get()));
+
+  // Station
+  sl.registerSingleton<StationDataSource>(StationDataSource());
+  sl.registerSingleton<StationRepo>(StationRepoImp(sl.get()));
+  sl.registerSingleton<StationUseCases>(StationUseCases(sl.get()));
+
+  // Car
+  sl.registerSingleton<CarDataSource>(CarDataSource());
+  sl.registerSingleton<CarRepo>(CarRepoImp(sl.get()));
+  sl.registerSingleton<CarUseCases>(CarUseCases(sl.get()));
+
+  // Section
+  sl.registerSingleton<SectionDataSource>(SectionDataSource());
+  sl.registerSingleton<SectionRepo>(SectionRepoImp(sl.get()));
+  sl.registerSingleton<SectionUseCases>(SectionUseCases(sl.get()));
+
+  // FaqCategory
+  sl.registerSingleton<FaqCategoryDataSource>(FaqCategoryDataSource());
+  sl.registerSingleton<FaqCategoryRepo>(FaqCategoryRepoImp(sl.get()));
+  sl.registerSingleton<FaqCategoryUseCases>(FaqCategoryUseCases(sl.get()));
+
+  // Address
+  sl.registerSingleton<AddressDataSource>(AddressDataSource());
+  sl.registerSingleton<AddressRepo>(AddressRepoImp(sl.get()));
+  sl.registerSingleton<AddressUseCases>(AddressUseCases(sl.get()));
+
+  // Branch
+  sl.registerSingleton<BranchDataSource>(BranchDataSource());
+  sl.registerSingleton<BranchRepo>(BranchRepoImp(sl.get()));
+  sl.registerSingleton<BranchUseCases>(BranchUseCases(sl.get()));
+
+  // Order
+  sl.registerSingleton<OrderDataSource>(OrderDataSource());
+  sl.registerSingleton<OrderRepo>(OrderRepoImp(sl.get()));
+  sl.registerSingleton<OrderUseCases>(OrderUseCases(sl.get()));
+
+  // Coupon
+  sl.registerSingleton<CouponDataSource>(CouponDataSource());
+  sl.registerSingleton<CouponRepo>(CouponRepoImp(sl.get()));
+  sl.registerSingleton<CouponUseCases>(CouponUseCases(sl.get()));
 }

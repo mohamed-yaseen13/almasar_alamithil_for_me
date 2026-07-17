@@ -10,11 +10,13 @@ class CarFeaturesListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final features = car.features.where((e) => e.isOption == true).toList();
+
     return Column(
-      children: List.generate(car.features.length, (index) {
+      children: List.generate(features.length, (index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 10.h),
-          child: CarFeatureWidget(entity: car.features[index]),
+          child: CarFeatureWidget(entity: features[index]),
         );
       }),
     );

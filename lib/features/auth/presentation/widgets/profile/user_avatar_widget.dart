@@ -13,8 +13,9 @@ class UserAvatarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final profileProvider = context.read<ProfileProvider>();
     return CircleAvatar(
-      foregroundImage: profileProvider.showUserImage(),
+      foregroundImage: profileProvider.showAvataImage(),
       radius: redius.r,
+      backgroundColor: Colors.white,
     );
   }
 }

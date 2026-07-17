@@ -1,19 +1,19 @@
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/questions/domain/entities/question_entity.dart';
-import 'package:almasar_alamithil/features/questions/presentation/providers/question_provider.dart';
+import 'package:almasar_alamithil/features/questions/domain/entities/faq_entity.dart';
+import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class QuestionWidget extends StatelessWidget {
-  final QuestionEntity question;
+  final FaqEntity question;
 
   const QuestionWidget({super.key, required this.question});
 
   @override
   Widget build(BuildContext context) {
-    final questoinProvider = context.read<QuestionProvider>();
+    final questoinProvider = context.read<FaqCategoriesProvider>();
 
     return GestureDetector(
       onTap: () {

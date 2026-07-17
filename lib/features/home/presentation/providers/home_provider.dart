@@ -1,7 +1,6 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_operations.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/home_page/order_category_entity.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_operations.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
@@ -15,7 +14,9 @@ class HomeProvider extends ChangeNotifier {
       Constants.globalContext().read<StationProvider>().selectAirPort();
       await bottomSheetDialog(StationBottomSheetWidget());
     } else {
-      Constants.globalContext().read<CarProvider>().goToSearchPage();
+      Constants.globalContext().read<CarsProvider>().goToPage({
+        'type': orderCategoriesList[index].name,
+      });
     }
   }
 }

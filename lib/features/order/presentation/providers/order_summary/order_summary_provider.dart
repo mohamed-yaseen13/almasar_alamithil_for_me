@@ -1,15 +1,46 @@
+import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_summary_page/order_summary_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
 import 'package:almasar_alamithil/features/order/presentation/pages/order_summary_page.dart';
 import 'package:flutter/material.dart';
 
 class OrderSummaryProvider extends ChangeNotifier {
-  late CarEntity car;
-  late OrderSummaryEntity order;
+  OrderEntity? data;
 
-  void goTo(CarEntity car) {
-    this.car = car;
-    navP(OrderSummaryPage(order: order));
+  Map<String, dynamic>? inputs;
+
+  bool isError = false;
+
+  final OrderUseCases useCase;
+  OrderSummaryProvider(this.useCase);
+
+  void clear() {
+    isError = false;
+    data = null;
+    notifyListeners();
+  }
+
+  Future<dynamic> getData() async {
+    final result = await useCase.getUserReservationDetails(inputs!);
+    result.fold(
+      (l) {
+        showToast(l.message!);
+      },
+      (r) {
+        data = r;
+      },
+    );
+  }
+
+  void goToPage([Map<String, dynamic>? inputs]) async {
+    this.inputs = inputs;
+    await refresh();
+    navP(OrderSummaryPage(order: data!));
+  }
+
+  Future<dynamic> refresh() async {
+    clear();
+    await getData();
   }
 }

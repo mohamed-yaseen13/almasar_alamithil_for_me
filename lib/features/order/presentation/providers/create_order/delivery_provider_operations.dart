@@ -19,4 +19,8 @@ extension DeliveryProviderOperations on DeliveryProvider {
       );
     }
   }
+
+  void reset() {
+    selectedEntity = null;
+  }
 }

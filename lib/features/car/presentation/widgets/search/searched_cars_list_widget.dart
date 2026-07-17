@@ -1,4 +1,5 @@
-import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/search/searched_header_row_widget.dart';
 import 'package:flutter/material.dart';
@@ -10,19 +11,25 @@ class SearchedCarsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final carProvider = context.watch<CarProvider>();
+    final provider = context.watch<CarsProvider>();
+
+    if (provider.data.isNullOrEmpty()) {
+      return const Center(child: SizedBox());
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SearchedHeaderRowWidget(carsCount: carProvider.list2.length),
+        SearchedHeaderRowWidget(carsCount: provider.data!.length),
         Wrap(
           spacing: 12.w,
-          children: List.generate(carProvider.list2.length, (index) {
-            return CarWidget(car: carProvider.list2[index]);
+          children: List.generate(provider.data!.length, (index) {
+            return CarWidget(car: provider.data![index]);
           }),
         ),
       ],
     );
   }
 }
+
+// TODO null => loading

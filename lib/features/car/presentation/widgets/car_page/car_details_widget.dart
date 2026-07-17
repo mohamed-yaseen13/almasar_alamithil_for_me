@@ -11,6 +11,7 @@ class CarDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final allSpecs = car.features.where((e) => e.isOption == false).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -19,8 +20,8 @@ class CarDetailsWidget extends StatelessWidget {
         SizedBox(height: 4.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: List.generate(car.allSpecs.length, (index) {
-            return CarSpecWidget(spec: car.allSpecs[index]);
+          children: List.generate(allSpecs.length, (index) {
+            return CarSpecWidget(spec: allSpecs[index]);
           }),
         ),
       ],

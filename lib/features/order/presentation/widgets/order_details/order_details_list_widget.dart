@@ -1,12 +1,12 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_details_page/order_details_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_detail_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OrderDetailsListWidget extends StatelessWidget {
-  final OrderDetailsEntity order;
+  final OrderEntity order;
 
   const OrderDetailsListWidget({super.key, required this.order});
 
@@ -41,7 +41,7 @@ class OrderDetailsListWidget extends StatelessWidget {
                 detail: order.orderDetailsList[index],
                 color:
                     index == order.orderDetailsList.length - 1 &&
-                        order.isCouponApplied
+                        order.coupon != null
                     ? context.colors.primary
                     : null,
                 radiusTop: index == 0 ? 12.r : null,

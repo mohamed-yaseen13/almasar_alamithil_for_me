@@ -1,13 +1,44 @@
+import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
+import 'package:almasar_alamithil/features/coupon/domain/entities/coupon_entity.dart';
+import 'package:almasar_alamithil/features/coupon/domain/usecases/coupon_use_cases.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 
 class CouponProvider extends ChangeNotifier {
-  bool couponIsApplied = false;
-  double savedMoney = 0;
-
   List<TextFieldModel> inputs = [];
 
-  void rebuild() {
+  CouponEntity? data;
+
+  Map<String, dynamic>? params;
+
+  bool isError = false;
+
+  final CouponUseCases useCase;
+  CouponProvider(this.useCase);
+
+  void clear() {
+    isError = false;
+    data = null;
     notifyListeners();
+  }
+
+  Future<dynamic> getData() async {
+    final result = await useCase.getCoupon(params!);
+    result.fold(
+      (l) {
+        showToast(LanguageProvider.translate('order', 'invalid_coupon'));
+      },
+      (r) {
+        data = r;
+      },
+    );
+  }
+
+  void goToPage([Map<String, dynamic>? inputs]) {}
+
+  Future<dynamic> refresh() async {
+    clear();
+    await getData();
   }
 }

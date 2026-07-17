@@ -1,8 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,7 +23,10 @@ class OrderSummaryCarWidget extends StatelessWidget {
               topRight: Radius.circular(12.r),
             ),
             image: DecorationImage(
-              image: AssetImage(car.image),
+              image: AssetImage(
+                // car.image!.image
+                AppImages.car1,
+              ),
               fit: BoxFit.cover,
             ),
           ),
@@ -70,36 +71,36 @@ class OrderSummaryCarWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: 18.h),
-        Row(
-          children: [
-            ...List.generate(car.specs2.length, (index) {
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8.w),
-                child: CarSpecWidget(spec: car.specs2[index]),
-              );
-            }),
-            Spacer(),
-            Text(
-              car.newPrice.toStringAsFixed(0),
-              style: context.text.titleMedium!.copyWith(
-                color: context.colors.primary,
-              ),
-            ),
-            SizedBox(width: 2.w),
-            SvgWidget(
-              svg: AppImages.walletCurrencyIcon,
-              width: 20.w,
-              height: 14.h,
-              color: context.colors.primary,
-            ),
-            Text(
-              car.perDayText,
-              style: context.text.bodySmall!.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
+        // Row(
+        //   children: [
+        //     ...List.generate(car.specs2.length, (index) {
+        //       return Padding(
+        //         padding: EdgeInsets.symmetric(horizontal: 8.w),
+        //         child: CarSpecWidget(spec: car.specs2[index]),
+        //       );
+        //     }),
+        //     Spacer(),
+        //     Text(
+        //       car.newPrice.toStringAsFixed(0),
+        //       style: context.text.titleMedium!.copyWith(
+        //         color: context.colors.primary,
+        //       ),
+        //     ),
+        //     SizedBox(width: 2.w),
+        //     SvgWidget(
+        //       svg: AppImages.walletCurrencyIcon,
+        //       width: 20.w,
+        //       height: 14.h,
+        //       color: context.colors.primary,
+        //     ),
+        //     Text(
+        //       car.perDayText,
+        //       style: context.text.bodySmall!.copyWith(
+        //         fontWeight: FontWeight.w500,
+        //       ),
+        //     ),
+        //   ],
+        // ),
       ],
     );
   }

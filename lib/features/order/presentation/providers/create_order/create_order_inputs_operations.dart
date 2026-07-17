@@ -17,6 +17,7 @@ import 'package:provider/provider.dart';
 
 extension CreateOrderOperations on CreateOrderProvider {
   void initInputs() {
+    reset();
     orderInputs = [
       TextFieldModel(
         key: 'delivery_date',
@@ -64,7 +65,7 @@ extension CreateOrderOperations on CreateOrderProvider {
               .controller
               .text = provider
               .displayedName();
-          rebuild();
+          calculatePrices();
         },
         validator: (value) => validateRentPeriod(value),
       ),
@@ -83,6 +84,7 @@ extension CreateOrderOperations on CreateOrderProvider {
         onTap: () async {
           final result = await pickTime();
           if (result == null) return;
+          deliveryTimeRaw = result;
           deliveryTime = convertStringToTime(result);
           orderInputs
                   .firstWhere((e) => e.key == 'delivery_time')
@@ -94,6 +96,14 @@ extension CreateOrderOperations on CreateOrderProvider {
         validator: (value) => validateDeliveryTime(value),
       ),
     ];
+  }
+
+  void reset() {
+    isAcceptTerms = false;
+    deliveryDate = null;
+    deliveryTime = null;
+    deliveryTimeRaw = null;
+    Constants.globalContext().read<RentPeriodProvider>().reset();
   }
 
   void toggleAcceptTerms() {

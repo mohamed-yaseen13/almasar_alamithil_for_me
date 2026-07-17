@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
@@ -55,6 +56,10 @@ class _StationsListWidgetState extends State<StationsListWidget> {
             if (_stationEntity != null) {
               stationSelectorProvider.onSelect(_stationEntity!);
               navPop();
+              context.read<CarsProvider>().goToPage({
+                'type': 'day',
+                "station": _stationEntity,
+              });
             }
           },
           text: 'confirm',

@@ -1,22 +1,51 @@
+import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
+import 'package:almasar_alamithil/features/station/domain/usecases/station_use_cases.dart';
 import 'package:flutter/material.dart';
 
 class StationProvider extends ChangeNotifier {
-  List<StationEntity> stationsList = [
-    StationEntity(name: 'station1', id: 0),
-    StationEntity(name: 'station2', id: 1),
-    StationEntity(name: 'station3', id: 2),
-    StationEntity(name: 'station4', id: 3),
-  ];
+  List<StationEntity>? data;
 
-  List<StationEntity> planesList = [
-    StationEntity(name: 'plane1', id: 4),
-    StationEntity(name: 'plane2', id: 5),
-    StationEntity(name: 'plane3', id: 6),
-    StationEntity(name: 'plane4', id: 7),
-  ];
+  Map<dynamic, dynamic>? inputs;
 
-  bool isAirport = false;
+  bool isError = false;
+
+  final StationUseCases useCase;
+  StationProvider(this.useCase);
+
+  void clear() {
+    isError = false;
+    data = null;
+    notifyListeners();
+  }
+
+  Future<dynamic> getData() async {
+    final result = await useCase.getStations();
+    result.fold(
+      (l) {
+        showToast(l.message!);
+      },
+      (r) {
+        data ??= [];
+        data!.addAll(r);
+      },
+    );
+  }
+
+  void goToPage([Map<String, dynamic>? inputs]) {}
+
+  Future<dynamic> refresh() async {
+    clear();
+    await getData();
+  }
+
+  bool isAirport = true;
+
+  List<StationEntity> get planesList =>
+      data?.where((e) => e.type == 'airport').toList() ?? [];
+
+  List<StationEntity> get stationsList =>
+      data?.where((e) => e.type == 'station').toList() ?? [];
 
   void rebuild() {
     notifyListeners();

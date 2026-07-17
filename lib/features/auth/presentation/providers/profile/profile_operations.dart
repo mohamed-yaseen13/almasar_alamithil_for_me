@@ -1,8 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/api.dart';
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/image.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
@@ -11,7 +14,10 @@ import 'package:almasar_alamithil/core/helper_function/text_form_field_validatio
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/auth/domain/entities/user_entity.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -48,6 +54,16 @@ extension ProfileOperations on ProfileProvider {
     }
   }
 
+  ImageProvider<Object> showAvataImage() {
+    if (userEntity != null &&
+        userEntity!.image != null &&
+        userEntity!.image!.isNotEmpty) {
+      return CachedNetworkImageProvider(userEntity!.image!);
+    } else {
+      return AssetImage(AppImages.logo);
+    }
+  }
+
   void initInputs() {
     userInputs = [
       TextFieldModel(
@@ -58,8 +74,7 @@ extension ProfileOperations on ProfileProvider {
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: SvgWidget(svg: AppImages.userIcon),
         ),
-        hint:
-            userEntity?.name ?? LanguageProvider.translate('auth', 'full_name'),
+        hint: LanguageProvider.translate('auth', 'full_name'),
         title: Text(
           LanguageProvider.translate('auth', 'name'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -76,7 +91,7 @@ extension ProfileOperations on ProfileProvider {
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: SvgWidget(svg: AppImages.phoneIcon),
         ),
-        hint: userEntity?.phone ?? LanguageProvider.translate('auth', 'phone'),
+        hint: LanguageProvider.translate('auth', 'phone'),
         title: Text(
           LanguageProvider.translate('auth', 'phone'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -94,7 +109,7 @@ extension ProfileOperations on ProfileProvider {
           padding: EdgeInsets.symmetric(horizontal: 8.w),
           child: SvgWidget(svg: AppImages.emailIcon),
         ),
-        hint: userEntity?.email ?? LanguageProvider.translate('auth', 'email'),
+        hint: LanguageProvider.translate('auth', 'email'),
         title: Text(
           LanguageProvider.translate('auth', 'email'),
           style: Constants.globalContext().text.titleMedium!.copyWith(
@@ -103,6 +118,7 @@ extension ProfileOperations on ProfileProvider {
         ),
       ),
     ];
+    setData();
   }
 
   void initInputsForCarPage() {
@@ -228,16 +244,24 @@ extension ProfileOperations on ProfileProvider {
     if (image != null) {
       data['image'] = await MultipartFile.fromFile(image!.path);
     }
-    // if (idCard != null) {
-    //   data['id_card'] = await MultipartFile.fromFile(idCard!.path);
-    // }
+    if (idCard != null) {
+      data['id_card'] = await MultipartFile.fromFile(idCard!.path);
+    }
+    String? token = sharedPreferences.getString('token') ?? '123';
+    data['token'] = token;
     loading();
     var response = await authUseCases.updateProfile(data);
     response.fold(
       (l) {
         showToast(l.message ?? "");
       },
-      (r) {
+      (r) async {
+        if (!ProfileProvider.isLogin) {
+          Constants.globalContext().read<OtpProvider>().initOtp(
+            userInputs.firstWhere((e) => e.key == 'phone').controller.text,
+          );
+          await bottomSheetDialog(OtpBottomSheetWidget());
+        }
         successLogin(userEntity: r);
       },
     );
@@ -248,14 +272,13 @@ extension ProfileOperations on ProfileProvider {
     bool isOrder = false,
   }) async {
     this.userEntity = userEntity;
+    rebuild();
     if (userEntity.token != null) {
       ApiHandel.getInstance.updateHeader(userEntity.token!);
       sharedPreferences.setString('token', userEntity.token!);
     }
     if (isOrder) {
       navPop();
-    } else if (userEntity.name == null || userEntity.email == null) {
-      goTo();
     } else {
       Constants.globalContext().read<NavBarProvider>().goTo();
     }
@@ -281,12 +304,31 @@ extension ProfileOperations on ProfileProvider {
     var response = await authUseCases.refreshToken(data);
     response.fold(
       (l) {
+        log('REFRESH TOKEN FAILED: ${l.message}');
         showToast(l.message ?? "");
+        sharedPreferences.remove('token');
       },
       (r) {
         ApiHandel.getInstance.updateHeader(r);
         sharedPreferences.setString('token', r);
       },
     );
+  }
+
+  void setData() {
+    if (userEntity != null) {
+      if (!userEntity!.name.isNullOrEmpty()) {
+        userInputs.firstWhere((e) => e.key == 'name').controller.text =
+            userEntity!.name!;
+      }
+      if (!userEntity!.email.isNullOrEmpty()) {
+        userInputs.firstWhere((e) => e.key == 'email').controller.text =
+            userEntity!.email!;
+      }
+      if (!userEntity!.phone.isNullOrEmpty()) {
+        userInputs.firstWhere((e) => e.key == 'phone').controller.text =
+            userEntity!.phone;
+      }
+    }
   }
 }

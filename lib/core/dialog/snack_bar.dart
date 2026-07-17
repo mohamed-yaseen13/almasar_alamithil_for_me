@@ -40,7 +40,7 @@ void showToast(
       ),
       child: AwesomeSnackbarContent(
         inMaterialBanner: true,
-        title: LanguageProvider.translate('error', title ?? 'error'),
+        title: LanguageProvider.translate('global', title ?? 'error'),
         message: text.replaceAll(
           '\n',
           "\n----------------------------------------------\n",

@@ -1,6 +1,7 @@
 {
   "global": {
-    "see_all": "عرض الكل"
+    "see_all": "عرض الكل",
+    "error": "خطأ"
   },
   "onboarding": {
     "title1": "اكتشف سيارتك المثاليه",
@@ -106,6 +107,7 @@
     "airport": "المطار",
     "riyal": "ريال",
     "per_day": "/ يوم",
+    "per_month": "/ شهر",
     "station1": "محطة قطار خشم العان",
     "station2": "محطة قطار الخليج",
     "station3": "محطة قطار السلام",
@@ -178,7 +180,10 @@
     "23_day": "23 يوم",
     "25_day": "25 يوم",
     "28_day": "28 يوم",
-    "30_day": "30 يوم"
+    "30_day": "30 يوم",
+    "month": "شهر",
+    "2_month": "شهران",
+    "3_month": "3 أشهر"
   },
   "inputs": {
     "enter_coupon": "أدخل رمز الخصم",
@@ -190,7 +195,7 @@
   "payment": {
     "apple_pay": "ابل باي",
     "samsung_pay": "سامسونج باي",
-    "credit": "بطاقة ائتمانية",
+    "online": "بطاقة ائتمانية",
     "tabi_pay": "تابي",
     "tamara": "تمارا",
     "wallet": "المحفظة",
@@ -219,20 +224,24 @@
     "date_from": "من",
     "date_to": "الي",
     "total_period": "إجمالي المدة",
-    "credit": "بطاقة ائتمان",
+    "online": "بطاقة ائتمان",
     "apple_pay": "Apple Pay",
-    "Cash": "عند الاستلام",
+    "cash": "عند الاستلام",
     "payment_method": "طريقة الدفع",
     "additions_cost": "تكلفة الإضافات",
     "tax": "ضريبة القيمة المضافة (15%)",
     "total": "المبلغ الإجمالي: ",
     "now": "الحالية",
     "past": "السابقة",
-    "on_going": "جاريه",
+    "pending": "تم الطلب",
+    "way_to_user": "في الطريق إليك",
+    "arrived": "تم الاستلام",
+    "in_progress": "جاريه",
     "revision": "تحت المراجعه",
-    "finished": "مكتمل",
+    "completed": "مكتمل",
     "cancelled": "ملغي",
     "coupon": "(تم تطبيق خصم num ر.س) code",
+    "invalid_coupon": "كوبون غير صالح",
     "used_coupon": "الكوبون المستخدم",
     "rent_cost": "سعر الإيجار",
     "discount": "خصم الكوبون",
@@ -240,7 +249,6 @@
     "payment_summary": "ملخص التكلفة",
     "order_details": "تفاصيل الحجز",
     "prepare_car": "يتم الآن تجهيز السيارة لتسليمها لك في الموعد المحدد.",
-    "requested": "تم الطلب",
     "wait_approval": "بانتظار موافقة المكتب",
     "10_march": "10 مارس",
     "accepted": "تم القبول",
@@ -250,14 +258,18 @@
     "the_car_with_you": "السيارة في حوزتك الآن",
     "12_march": "12 مارس",
     "wait_return": "بانتظار إعادة السيارة",
-    "order_status": "حالة الطلب"
+    "order_status": "حالة الطلب",
+    "location": "عنوان الاستلام والتسليم"
   },
   "review": {
     "click_to_rate": "اضغط للتقييم",
     "experience": "كيف كانت تجربتك؟",
     "car_clean": "نظافة السيارة",
     "date": "الالتزام بالمواعيد",
-    "quality": "جودة الخدمة"
+    "quality": "جودة الخدمة",
+    "perfect": "ممتاز",
+    "clean": "نظيف",
+    "fast": "سريع الاستجابة"
   },
   "settings": {
     "profile": "تعديل الحساب",

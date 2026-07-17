@@ -3,23 +3,20 @@ import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_details_page/order_details_entity.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_status_provider.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/review/presentation/providers/review_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class OrderDetailsBottomNavBarWidget extends StatelessWidget {
-  final OrderDetailsEntity order;
+  final OrderEntity order;
 
   const OrderDetailsBottomNavBarWidget({super.key, required this.order});
 
   @override
   Widget build(BuildContext context) {
-    final orderStatusProvider = context.watch<OrderStatusProvider>();
-
-    return orderStatusProvider.activeStep == 2
+    return order.status.index == 1 || order.status.index == 2
         ? Padding(
             padding: EdgeInsets.symmetric(horizontal: 18.w),
             child: Container(
@@ -50,9 +47,11 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
               ),
             ),
           )
-        : orderStatusProvider.activeStep == 3
+        : order.status.index == 3 || order.status.index == 4
         ? ButtonWidget(
-            onTap: () {},
+            onTap: () {
+              // extend
+            },
             text: 'add_time',
             borderColor: context.colors.primary,
             color: Colors.white,
@@ -61,7 +60,8 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
             ),
             widget: SvgWidget(svg: AppImages.dateToIcon),
           )
-        : orderStatusProvider.activeStep == 4
+        // 5
+        : order.status.index == 5 && order.rate != null
         ? ButtonWidget(
             onTap: () {
               context.read<ReviewProvider>().goTo(order);

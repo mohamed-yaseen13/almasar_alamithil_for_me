@@ -1,22 +1,28 @@
-import 'package:almasar_alamithil/core/helper_function/extensions.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/banners/presentation/providers/banners_provider.dart';
+import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/home_car_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'package:almasar_alamithil/features/sections/presentation/providers/section_provider.dart';
+import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/constants.dart';
-import '../../../../core/helper_function/helper_function.dart';
 import '../../../../core/helper_function/prefs.dart';
 
 class SplashProvider extends ChangeNotifier {
   void startApp() async {
     await Future.wait([
-      // Provider.of<SettingsProvider>(Constants.globalContext(), listen: false).getSettings(),
-      // Provider.of<CategoriesProvider>(Constants.globalContext(), listen: false).refresh(),
-      // Provider.of<CityProvider>(Constants.globalContext(), listen: false).getCities(),
+      Constants.globalContext().read<BannersProvider>().refresh(),
+      Constants.globalContext().read<HomeCarProvider>().refresh(),
+      Constants.globalContext().read<SectionProvider>().refresh(),
     ]);
-    await delay(1000);
+
+    Constants.globalContext().read<StationProvider>().refresh();
+
+    Constants.globalContext().read<BranchProvider>().refresh();
+
+    // await delay(1000);
     // isEndAnimation= true;
     // var settingsProvider = Provider.of<SettingsProvider>(Constants.globalContext(),listen: false);
     // SettingsEntity? settings = settingsProvider.settingsEntity;
@@ -27,11 +33,6 @@ class SplashProvider extends ChangeNotifier {
     //     return;
     //   }
     // }
-
-    String? login = sharedPreferences.getString('token');
-    if (!login.isNullOrEmpty()) {
-      Constants.globalContext().read<ProfileProvider>().getProfile();
-    }
     //     Provider.of<AuthProvider>(Constants.globalContext(),listen: false).getProfile(fromSplash: true);
     // }else{
     //   Provider.of<AuthProvider>(Constants.globalContext(), listen: false).goToLoginPage();

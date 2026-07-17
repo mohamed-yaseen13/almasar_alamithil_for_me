@@ -105,6 +105,7 @@ class ListTextFieldWidget extends StatelessWidget {
             width: input.width,
             height: input.height,
             contentPadding: input.contentPadding,
+            onChange: input.onChange,
           );
         }),
       ),

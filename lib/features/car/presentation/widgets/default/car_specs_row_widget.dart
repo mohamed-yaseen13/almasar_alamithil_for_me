@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
 import 'package:flutter/material.dart';
@@ -10,19 +12,18 @@ class CarSpecsRowWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final specs = car.features.where((e) => e.isOption == false).toList();
     return Row(
       children: [
-        Row(
-          children: List.generate(car.specs.length, (index) {
-            return Padding(
-              padding: EdgeInsetsDirectional.only(
-                end: index == car.specs.length - 1 ? 0 : 24.w,
-              ),
-              child: CarSpecWidget(spec: car.specs[index]),
-            );
-          }),
+        Expanded(
+          child: Wrap(
+            spacing: 4.w,
+            runSpacing: 4.h,
+            children: List.generate(min(specs.length, 2), (index) {
+              return CarSpecWidget(spec: specs[index]);
+            }),
+          ),
         ),
-        Spacer(),
         Icon(
           car.isFavorited ? Icons.favorite : Icons.favorite_border,
           color: car.isFavorited ? Colors.red : Colors.black,

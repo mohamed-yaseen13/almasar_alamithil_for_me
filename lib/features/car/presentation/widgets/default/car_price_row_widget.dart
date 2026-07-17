@@ -30,35 +30,36 @@ class CarPriceRowWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Stack(
-                alignment: AlignmentDirectional.center,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(car.oldPrice.toStringAsFixed(0), style: style),
-                      SizedBox(width: 2.w),
-                      SvgWidget(
-                        svg: AppImages.walletCurrencyIcon,
-                        height: 8.h,
-                        width: 20.w,
-                        fit: BoxFit.cover,
-                      ),
-                    ],
-                  ),
-                  Positioned.directional(
-                    textDirection: TextDirection.rtl,
-                    start: 0,
-                    end: 0,
-                    child: Transform.rotate(
-                      angle: -0.4,
-                      child: Container(height: 0.9.h, color: Colors.white),
+              if (car.price != car.finalPrice)
+                Stack(
+                  alignment: AlignmentDirectional.center,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(car.price.toStringAsFixed(0), style: style),
+                        SizedBox(width: 2.w),
+                        SvgWidget(
+                          svg: AppImages.walletCurrencyIcon,
+                          height: 8.h,
+                          width: 20.w,
+                          fit: BoxFit.cover,
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
+                    Positioned.directional(
+                      textDirection: TextDirection.rtl,
+                      start: 0,
+                      end: 0,
+                      child: Transform.rotate(
+                        angle: -0.4,
+                        child: Container(height: 0.9.h, color: Colors.white),
+                      ),
+                    ),
+                  ],
+                ),
               SizedBox(width: 8.w),
-              Text(car.newPrice.toStringAsFixed(0), style: style),
+              Text(car.finalPrice.toStringAsFixed(0), style: style),
               SizedBox(width: 2.w),
               SvgWidget(
                 svg: AppImages.walletCurrencyIcon,
@@ -66,7 +67,7 @@ class CarPriceRowWidget extends StatelessWidget {
                 width: 20.w,
                 fit: BoxFit.cover,
               ),
-              Text(car.perDayText, style: style),
+              Text(car.perText, style: style),
             ],
           ),
         ),

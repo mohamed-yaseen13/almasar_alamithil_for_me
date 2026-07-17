@@ -1,12 +1,13 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
+import 'package:almasar_alamithil/features/car/domain/entities/feature_entity.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CarFeatureWidget extends StatelessWidget {
-  final CarFeatureEntity entity;
+  final FeatureEntity entity;
 
   const CarFeatureWidget({super.key, required this.entity});
 
@@ -14,7 +15,11 @@ class CarFeatureWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SvgWidget(svg: entity.icon),
+        SvgWidget(
+          svg:
+              // entity.icon
+              AppImages.engineIcon,
+        ),
         SizedBox(width: 12.w),
         Text(
           LanguageProvider.translate('car', entity.name),

@@ -5,7 +5,7 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
-import 'package:almasar_alamithil/features/questions/presentation/providers/question_provider.dart';
+import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +24,7 @@ class SettingsProvider extends ChangeNotifier {
       icon: AppImages.branchesIcon,
       name: 'branches',
       onTap: () {
-        Constants.globalContext().read<BranchProvider>().goTo();
+        Constants.globalContext().read<BranchProvider>().goToPage();
       },
     ),
     SettingEntity(
@@ -38,7 +38,7 @@ class SettingsProvider extends ChangeNotifier {
       icon: AppImages.addressIcon,
       name: 'address',
       onTap: () {
-        Constants.globalContext().read<AddressProvider>().goTo();
+        Constants.globalContext().read<AddressProvider>().goToPage();
       },
     ),
     SettingEntity(icon: AppImages.privacyIcon, name: 'privacy', onTap: () {}),
@@ -47,7 +47,7 @@ class SettingsProvider extends ChangeNotifier {
       icon: AppImages.questionsIcon,
       name: 'questions',
       onTap: () {
-        Constants.globalContext().read<QuestionProvider>().goTo();
+        Constants.globalContext().read<FaqCategoriesProvider>().goToPage();
       },
     ),
     SettingEntity(

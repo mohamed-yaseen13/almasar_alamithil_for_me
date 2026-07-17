@@ -36,18 +36,16 @@ class AddressWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgWidget(svg: entity.icon),
-              SizedBox(width: 8.w),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    LanguageProvider.translate('address', entity.title),
+                    LanguageProvider.translate('address', entity.addressName),
                     style: context.text.bodyMedium,
                   ),
                   Text(
-                    LanguageProvider.translate('address', entity.subTitle),
+                    LanguageProvider.translate('address', entity.streetName),
                     style: context.text.bodySmall,
                   ),
                 ],

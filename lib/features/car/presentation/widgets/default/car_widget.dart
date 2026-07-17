@@ -1,7 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_operations.dart';
-import 'package:almasar_alamithil/features/car/presentation/providers/car_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_name_row_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_price_row_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_specs_row_widget.dart';
@@ -18,18 +18,17 @@ class CarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<CarProvider>().goToCarPage(car);
+        context.read<CarDetailsProvider>().goToPage({'car_id': car.id});
       },
       child: SizedBox(
         width: 163.w,
-        height: 200.h,
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
-            Positioned(
-              top: 52.h,
+            Padding(
+              padding: EdgeInsets.only(top: 52.h),
               child: Container(
                 width: 163.w,
-                height: 140.h,
                 decoration: BoxDecoration(
                   border: Border.all(color: context.colors.primary),
                   borderRadius: BorderRadius.circular(15.r),
@@ -41,12 +40,13 @@ class CarWidget extends StatelessWidget {
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       SizedBox(height: 42.h),
                       CarPriceRowWidget(car: car),
                       SizedBox(height: 12.h),
                       CarNameRowWidget(car: car),
-                      Spacer(),
+                      SizedBox(height: 8.h),
                       CarSpecsRowWidget(car: car),
                     ],
                   ),
@@ -60,7 +60,11 @@ class CarWidget extends StatelessWidget {
               child: SizedBox(
                 width: 130.w,
                 height: 120.h,
-                child: Image.asset(car.image, fit: BoxFit.cover),
+                child: Image.asset(
+                  // car.image!.image
+                  AppImages.car3,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ],

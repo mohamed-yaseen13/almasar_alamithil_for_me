@@ -43,7 +43,7 @@ class CouponWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: 12.h),
-        if (couponProvider.couponIsApplied)
+        if (couponProvider.data != null)
           Container(
             width: double.infinity,
             height: 50.h,
@@ -59,10 +59,14 @@ class CouponWidget extends StatelessWidget {
                   SizedBox(width: 12.w),
                   Builder(
                     builder: (context) {
-                      final fullText = LanguageProvider.translate(
-                        'car',
-                        'saved_money',
-                      ).replaceAll('num', couponProvider.savedMoney.toString());
+                      final fullText =
+                          LanguageProvider.translate(
+                            'car',
+                            'saved_money',
+                          ).replaceAll(
+                            'num',
+                            couponProvider.data!.discount.toString(),
+                          );
 
                       final parts = fullText.split('ريال');
                       final textStyle = context.text.bodyMedium!.copyWith(

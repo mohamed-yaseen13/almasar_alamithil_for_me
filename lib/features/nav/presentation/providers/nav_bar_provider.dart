@@ -1,11 +1,17 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/helper_function/prefs.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/pages/favorite_page.dart';
 import 'package:almasar_alamithil/features/home/presentation/pages/home_page.dart';
 import 'package:almasar_alamithil/features/nav/presentation/pages/nav_view.dart';
 import 'package:almasar_alamithil/features/order/presentation/pages/all_orders_page.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/orders_provider.dart';
 import 'package:almasar_alamithil/features/settings/presentation/pages/settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -45,8 +51,16 @@ class NavBarProvider extends ChangeNotifier {
       return;
     }
     currentIndex = index;
+    if (index == 0) {
+      String? login = sharedPreferences.getString('token');
+      if (!login.isNullOrEmpty()) {
+        Constants.globalContext().read<ProfileProvider>().getProfile();
+        Constants.globalContext().read<AddressProvider>().getData();
+      }
+    }
     if (index == 2) {
       Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
+      Constants.globalContext().read<OrdersProvider>().goToPage({'page': 1});
     }
     notifyListeners();
   }

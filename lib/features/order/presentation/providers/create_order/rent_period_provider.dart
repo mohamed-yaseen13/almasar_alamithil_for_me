@@ -1,9 +1,12 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/models/drop_down_class.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/rent_period_entity.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class RentPeriodProvider extends ChangeNotifier
     implements DropDownClass<RentPeriodEntity> {
@@ -24,6 +27,12 @@ class RentPeriodProvider extends ChangeNotifier
     RentPeriodEntity(value: 25, name: '25_day'),
     RentPeriodEntity(value: 28, name: '28_day'),
     RentPeriodEntity(value: 30, name: '30_day'),
+  ];
+
+  List<RentPeriodEntity> periods2 = [
+    RentPeriodEntity(value: 1, name: 'month'),
+    RentPeriodEntity(value: 2, name: '2_month'),
+    RentPeriodEntity(value: 3, name: '3_month'),
   ];
 
   @override
@@ -51,7 +60,10 @@ class RentPeriodProvider extends ChangeNotifier
 
   @override
   List<RentPeriodEntity>? list() {
-    return periods;
+    return Constants.globalContext().read<CreateOrderProvider>().car.type ==
+            'day'
+        ? periods
+        : periods2;
   }
 
   @override
@@ -78,5 +90,9 @@ class RentPeriodProvider extends ChangeNotifier
   @override
   value() {
     return selectedPeriod?.value;
+  }
+
+  void reset() {
+    selectedPeriod = null;
   }
 }

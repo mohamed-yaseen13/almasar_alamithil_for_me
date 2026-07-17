@@ -3,21 +3,23 @@ import 'package:flutter/material.dart';
 
 class BranchEntity {
   int id;
-  String name;
-  String location;
-  String address;
-  String workHours;
+  double lat;
+  double lng;
+  String googleLink;
   String phone;
-  StatusEntity status;
+  String workHours;
+  String name;
+  String address;
 
   BranchEntity({
     required this.id,
-    required this.name,
-    required this.location,
-    required this.address,
-    required this.workHours,
+    required this.lat,
+    required this.lng,
+    required this.googleLink,
     required this.phone,
-    required this.status,
+    required this.workHours,
+    required this.name,
+    required this.address,
   });
 
   List<Map<String, String>> get branchDetails {

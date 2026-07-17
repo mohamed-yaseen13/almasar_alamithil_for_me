@@ -9,21 +9,17 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/domain/entities/order_summary_page/order_summary_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
-import 'package:almasar_alamithil/features/payment/presentation/providers/payment_provider.dart';
-import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order/create_order_payment_methods_list_widget.dart';
+import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_methods_list_widget.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
 
 extension CreateOrderSubmitOperations on CreateOrderProvider {
   void submitCreatingOrder() async {
-    final deliveryProvider = Constants.globalContext().read<DeliveryProvider>();
-
     final addressSelectorProvider = Constants.globalContext()
         .read<AddressSelectorProvider>();
     final stationSelectorProvider = Constants.globalContext()
@@ -38,12 +34,8 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     final paymentMethodProvider = Constants.globalContext()
         .read<PaymentMethodProvider>();
 
-    final orderSummaryProvider = Constants.globalContext()
-        .read<OrderSummaryProvider>();
-
-    final paymentProvider = Constants.globalContext().read<PaymentProvider>();
-
     String nameError = '';
+
     // delivery method
     if (addressSelectorProvider.selectedEntity == null &&
         branchSelectorProvider.selectedEntity == null &&
@@ -52,6 +44,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
           '${LanguageProvider.translate('validation', 'delivery_method_required')}\n';
     }
 
+    // order inputs (data, duration, time)
     for (var element in orderInputs) {
       if (!formKey.currentState!.validate()) {
         String? error = element.validator!(element.controller.text);
@@ -62,7 +55,6 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     }
 
     // login if is not logged in
-
     if (!ProfileProvider.isLogin) {
       for (var element in profileProvider.userInputs) {
         if (!formKey.currentState!.validate()) {
@@ -90,6 +82,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
               .text,
         );
         await bottomSheetDialog(OtpBottomSheetWidget());
+        return;
       }
       if (!ProfileProvider.isLogin) {
         return;
@@ -99,41 +92,42 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (paymentMethodProvider.selectedEntity == null) {
         return;
       }
+      // create order
+      Map<String, dynamic> data = {};
+      data['car_id'] = car.id;
+      data['address_id'] = addressSelectorProvider.selectedEntity?.id;
+      data['branch_id'] = branchSelectorProvider.selectedEntity?.id;
+      data['station_id'] = stationSelectorProvider.selectedEntity?.id;
+      data['date'] = convertDateToStringYMD(deliveryDate!);
+      data['time'] = deliveryTimeRaw!;
+      data['duration'] = rentPeriodProvider.value();
+      data['user_id'] = profileProvider.userEntity!.id;
+      data['coupon'] = couponProvider.data?.coupon;
+      data['discount'] = couponProvider.data?.discount ?? 0;
+      data['sub_total'] = subtotal;
+      data['tax'] = tax;
+      data['total'] = total;
+      data['payment_method'] = paymentMethodProvider.selectedEntity?.name;
 
-      String location = '';
-      if (deliveryProvider.selectedEntity != null) {
-        location = deliveryProvider.selectedEntity?.id == 0
-            ? LanguageProvider.translate(
-                'address',
-                addressSelectorProvider.selectedEntity!.subTitle,
-              )
-            : LanguageProvider.translate(
-                'home',
-                branchSelectorProvider.selectedEntity!.name,
-              );
-      } else {
-        location = stationSelectorProvider.selectedEntity!.name;
-      }
-      // create order summary entity
-      orderSummaryProvider.order = OrderSummaryEntity(
-        car: car,
-        location: location,
-        isAddress: deliveryProvider.selectedEntity?.id == 0,
-        deliveryTime: deliveryTime!,
-        rentDateFrom: convertDateToStringDMMMY(deliveryDate!),
-        rentDateTo: convertDateToStringDMMMY(deliveryDate!), // to be updated
-        rentPeriod: orderInputs
-            .firstWhere((e) => e.key == 'rent_period')
-            .controller
-            .text,
-        paymentMethod: paymentMethodProvider.selectedEntity!,
-        payment: paymentProvider.payment,
-      );
-      orderSummaryProvider.goTo(car);
+      await createOrder(data);
     }
 
     if (nameError.isNotEmpty) {
       showToast(nameError.trim());
     }
+  }
+
+  Future<void> createOrder(Map<String, dynamic> inputs) async {
+    final result = await useCase.createOrder(inputs);
+    result.fold(
+      (l) {
+        showToast(l.message!);
+      },
+      (r) {
+        Constants.globalContext().read<OrderSummaryProvider>().goToPage({
+          "reservation_id": r,
+        });
+      },
+    );
   }
 }

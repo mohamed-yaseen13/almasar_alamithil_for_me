@@ -80,6 +80,12 @@ class ApiHandel {
         queryParameters: data,
         cancelToken: cancelToken,
       );
+
+      log('GET STATUS: ${response.statusCode}');
+      log('GET DATA TYPE: ${response.data.runtimeType}');
+      log('GET DATA: ${response.data}');
+      log('FULL URL: ${response.requestOptions.uri}');
+
       if (response.statusCode == 200 && response.data['code'] == 200) {
         return Right(response);
       }
