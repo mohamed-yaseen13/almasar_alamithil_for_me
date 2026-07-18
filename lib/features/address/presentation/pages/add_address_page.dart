@@ -1,4 +1,3 @@
-import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
@@ -26,18 +25,7 @@ class AddAddressPage extends StatelessWidget {
           child: Column(
             spacing: 24.h,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(16.r),
-                child: Image.asset(
-                  AppImages.addressMapImage,
-                  width: double.infinity,
-                  height: 125,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              AddAddressFormWidget(),
-            ],
+            children: [AddAddressFormWidget()],
           ),
         ),
       ),

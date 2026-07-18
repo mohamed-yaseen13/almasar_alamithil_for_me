@@ -7,9 +7,9 @@ import 'package:provider/provider.dart';
 
 class AddressTypeProvider extends ChangeNotifier {
   List<AddressTypeEntity> list = [
-    AddressTypeEntity(id: 0, name: 'المنزل'),
-    AddressTypeEntity(id: 1, name: 'العمل'),
-    AddressTypeEntity(id: 2, name: 'النادي'),
+    AddressTypeEntity(id: 0, name: 'home'),
+    AddressTypeEntity(id: 1, name: 'work'),
+    AddressTypeEntity(id: 2, name: 'club'),
     AddressTypeEntity(id: 3, name: 'add'),
   ];
 
@@ -21,12 +21,15 @@ class AddressTypeProvider extends ChangeNotifier {
     selectedEntity = entity;
     notifyListeners();
     if (entity.id == list.length - 1) {
-      // await bottomSheetDialog(AddressTypeBottomSheetWidget());
-      Constants.globalContext().read<AddressProvider>().initInputs2();
+      Constants.globalContext().read<AddressProvider>()
+        ..initInputs2()
+        ..rebuild();
+    } else {
+      Constants.globalContext().read<AddressProvider>().resetInputs2();
     }
   }
 
-  void initAddressType() {
-    selectedEntity = list[list.length - 1];
+  void reset() {
+    selectedEntity = null;
   }
 }

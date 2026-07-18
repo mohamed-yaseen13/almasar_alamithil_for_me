@@ -7,7 +7,9 @@ import 'package:almasar_alamithil/features/address/presentation/pages/add_addres
 import 'package:almasar_alamithil/features/address/presentation/pages/address_page.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/dialog/snack_bar.dart';
 
@@ -51,21 +53,12 @@ class AddressProvider extends ChangeNotifier {
     await getData();
   }
 
-  Future<bool> createAddress(Map<String, dynamic> inputs) async {
-    bool success = false;
+  Future<dynamic> createAddress(Map<String, dynamic> inputs) async {
     final result = await useCase.createAddress(inputs);
-    result.fold(
-      (l) {
-        showToast(l.message!);
-      },
-      (r) {
-        data ??= [];
-        data!.add(r);
-        success = true;
-        notifyListeners();
-      },
-    );
-    return success;
+    result.fold((l) {
+      showToast(l.message!);
+    }, (r) {});
+    notifyListeners();
   }
 
   Future<bool> editAddress(Map<String, dynamic> inputs) async {
@@ -116,8 +109,13 @@ class AddressProvider extends ChangeNotifier {
   }
 
   void goToAddAddressPage() {
+    Constants.globalContext().read<AddressTypeProvider>().reset();
     reset();
     initAddressInputs();
     navP(AddAddressPage());
   }
+
+  LatLng? selectedLocation;
+  // String? selectedLocationAddress;
+  GoogleMapController? googleMapController;
 }

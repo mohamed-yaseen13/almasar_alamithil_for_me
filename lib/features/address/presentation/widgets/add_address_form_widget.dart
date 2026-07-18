@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
+import 'package:almasar_alamithil/features/address/presentation/widgets/address_map_widget.dart';
 import 'package:almasar_alamithil/features/address/presentation/widgets/address_type_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,6 +18,7 @@ class AddAddressFormWidget extends StatelessWidget {
         spacing: 24.h,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          AddressMapWidget(),
           ListTextFieldWidget(
             inputs: addressProvider.addressInputs1,
             color: Color(0xFFF9FAFB),

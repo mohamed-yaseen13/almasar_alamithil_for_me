@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'dart:math' show atan2, cos, pi, pow, sin, sqrt;
@@ -6,6 +8,23 @@ import '../dialog/snack_bar.dart';
 
 String? currentLocationAddress;
 LatLng? muCurrentLocation;
+
+Future<String> getAddressFromLatLng(LatLng position) async {
+  try {
+    List<Placemark> placemarks = await placemarkFromCoordinates(
+      position.latitude,
+      position.longitude,
+    );
+    if (placemarks.isNotEmpty) {
+      Placemark place = placemarks[0];
+      return "${place.street}, ${place.subLocality}, ${place.locality}, ${place.country}";
+    }
+  } catch (e) {
+    debugPrint("Error getting address: $e");
+  }
+  return LanguageProvider.translate('address', 'Unknown Location');
+}
+
 Future<LatLng> determinePosition({
   bool showMessage = true,
   bool fromHome = false,

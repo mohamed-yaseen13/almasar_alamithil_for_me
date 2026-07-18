@@ -36,9 +36,7 @@ class AddressTypeWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                entity.id == addressTypeProvider.list.length - 1
-                    ? LanguageProvider.translate('address', entity.name)
-                    : entity.name,
+                LanguageProvider.translate('address', entity.name),
                 style: context.text.bodyMedium!.copyWith(
                   color: isSelected ? Colors.white : Color(0xFFC7C7C7),
                 ),
