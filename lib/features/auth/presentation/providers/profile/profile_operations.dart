@@ -20,6 +20,7 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -242,15 +243,22 @@ extension ProfileOperations on ProfileProvider {
       data[element.key] = element.controller.text;
     }
     if (image != null) {
-      data['image'] = await MultipartFile.fromFile(image!.path);
+      data['image'] = await MultipartFile.fromFile(
+        image!.path,
+        filename: image!.name,
+      );
     }
     if (idCard != null) {
-      data['id_card'] = await MultipartFile.fromFile(idCard!.path);
+      data['id_card'] = await MultipartFile.fromFile(
+        idCard!.path,
+        filename: idCard!.name,
+      );
     }
     String? token = sharedPreferences.getString('token') ?? '123';
     data['token'] = token;
     loading();
     var response = await authUseCases.updateProfile(data);
+    navPopLoading();
     response.fold(
       (l) {
         showToast(l.message ?? "");
@@ -332,5 +340,26 @@ extension ProfileOperations on ProfileProvider {
     }
     image = null;
     idCard = null;
+  }
+
+  Future<void> logout() async {
+    String? token = sharedPreferences.getString('token');
+    Map<String, dynamic> data = {};
+    data['token'] = token;
+    loading();
+    var response = await authUseCases.logout(data);
+    navPopLoading();
+    response.fold(
+      (l) {
+        showToast(l.message!);
+      },
+      (r) {
+        userEntity = null;
+        sharedPreferences.remove('token');
+        rebuild();
+        Constants.globalContext().read<OnboardingProvider>().goTo();
+        Constants.globalContext().read<NavBarProvider>().setIndex(0);
+      },
+    );
   }
 }

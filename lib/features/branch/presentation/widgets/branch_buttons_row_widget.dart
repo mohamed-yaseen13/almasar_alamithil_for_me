@@ -1,7 +1,9 @@
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +38,11 @@ class BranchButtonsRowWidget extends StatelessWidget {
           child: ButtonWidget(
             onTap: () {
               context.read<BranchSelectorProvider>().onSelect(entity);
-              context.read<CarsProvider>().goToPage({'type': 'day'});
+              if (context.read<CarDetailsProvider>().amIInCarPage == false) {
+                context.read<CarsProvider>().goToPage({'type': 'day'});
+              } else {
+                navPop();
+              }
             },
             text: 'select_branch',
             width: 142.w,

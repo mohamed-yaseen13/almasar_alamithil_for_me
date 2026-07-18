@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
@@ -25,6 +26,10 @@ class ProfileProvider extends ChangeNotifier {
   }
 
   void goTo({String? text}) {
+    if (!isLogin) {
+      showGuestDialog();
+      return;
+    }
     initInputs();
     navP(ProfilePage(text: text, isUpdate: true));
   }

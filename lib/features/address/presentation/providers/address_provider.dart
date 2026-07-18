@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
@@ -8,6 +9,7 @@ import 'package:almasar_alamithil/features/address/presentation/pages/address_pa
 import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
@@ -44,6 +46,10 @@ class AddressProvider extends ChangeNotifier {
   }
 
   void goToPage([Map<String, dynamic>? inputs]) {
+    if (!ProfileProvider.isLogin) {
+      showGuestDialog();
+      return;
+    }
     Constants.globalContext().read<AddressSelectorProvider>().reset();
     navP(AddressPage());
   }

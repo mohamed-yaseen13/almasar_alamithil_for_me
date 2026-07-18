@@ -1,6 +1,8 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/wallet/domain/entities/wallet_entity.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/pages/wallet_page.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_operations.dart';
@@ -42,6 +44,10 @@ class WalletProvider extends ChangeNotifier {
   }
 
   void goTo() {
+    if (!ProfileProvider.isLogin) {
+      showGuestDialog();
+      return;
+    }
     reset();
     initWalletInputs();
     navP(WalletPage());

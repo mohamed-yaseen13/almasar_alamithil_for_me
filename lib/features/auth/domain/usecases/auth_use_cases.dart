@@ -35,4 +35,8 @@ class AuthUseCases {
   ) async {
     return authRepo.refreshToekn(data);
   }
+
+  Future<Either<DioException, String>> logout(Map<String, dynamic> data) async {
+    return authRepo.logout(data);
+  }
 }

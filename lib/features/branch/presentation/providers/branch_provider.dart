@@ -1,9 +1,12 @@
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
 import 'package:almasar_alamithil/features/branch/domain/usecases/branch_use_cases.dart';
 import 'package:almasar_alamithil/features/branch/presentation/pages/branches_page.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class BranchProvider extends ChangeNotifier {
   List<BranchEntity>? data;
@@ -36,6 +39,7 @@ class BranchProvider extends ChangeNotifier {
   }
 
   void goToPage([Map<String, dynamic>? inputs]) {
+    Constants.globalContext().read<CarDetailsProvider>().amIInCarPage = false;
     navP(BranchesPage());
   }
 

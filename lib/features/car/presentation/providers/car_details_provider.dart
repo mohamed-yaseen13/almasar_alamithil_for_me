@@ -43,6 +43,7 @@ class CarDetailsProvider extends ChangeNotifier {
   }
 
   void goToPage([Map<String, dynamic>? inputs]) async {
+    amIInCarPage = true;
     this.inputs = inputs;
     await refresh();
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
@@ -64,4 +65,6 @@ class CarDetailsProvider extends ChangeNotifier {
     currentIndex = index;
     notifyListeners();
   }
+
+  bool amIInCarPage = true;
 }

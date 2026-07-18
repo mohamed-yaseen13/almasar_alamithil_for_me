@@ -54,6 +54,9 @@ class SettingsProvider extends ChangeNotifier {
       icon: AppImages.logoutIcon,
       name: 'logout',
       onTap: () async {
+        if (!ProfileProvider.isLogin) {
+          return;
+        }
         await bottomSheetDialog(LogoutBottomSheet());
       },
     ),

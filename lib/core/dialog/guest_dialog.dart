@@ -1,13 +1,11 @@
-// import 'package:provider/provider.dart';
-
-// import '../constants/app_images.dart';
-// import '../constants/constants.dart';
+import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
+import 'package:provider/provider.dart';
 import '../helper_function/navigation.dart';
 import 'custom_alert_dialog.dart';
 
 void showGuestDialog() {
   customAlertDialog(
-    // image: AppImages.guestDiaolg,
     title: 'must_login',
     content: 'must_login_first',
     cancel: 'cancel',
@@ -16,8 +14,7 @@ void showGuestDialog() {
       navPop();
     },
     confirmTap: () {
-      // Provider.of<LoginProvider>(Constants.globalContext(), listen: false,).goToLoginPage();
-      // navPARU(const UserTypeView());
+      Constants.globalContext().read<LoginProvider>().goTo();
     },
   );
 }

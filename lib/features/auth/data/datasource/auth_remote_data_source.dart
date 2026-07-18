@@ -60,4 +60,12 @@ class AuthRemoteDataSource {
     );
     return response.fold((l) => Left(l), (r) => Right(r.data['data']));
   }
+
+  Future<Either<DioException, String>> logout(Map<String, dynamic> data) async {
+    var response = await apiHandel.post('user/logout', data);
+    log(
+      'refresh token api From AuthRemoteDataSourde File: ${response.toString()}',
+    );
+    return response.fold((l) => Left(l), (r) => Right(r.data['data']));
+  }
 }
