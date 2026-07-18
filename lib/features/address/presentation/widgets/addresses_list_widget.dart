@@ -72,6 +72,7 @@ class _AddressesListWidgetState extends State<AddressesListWidget> {
                         },
                         isSelected:
                             _addressEntity?.id == provider.data![index].id,
+                        readOnly: true,
                       ),
                     );
                   }),

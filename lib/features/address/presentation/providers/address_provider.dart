@@ -6,7 +6,7 @@ import 'package:almasar_alamithil/features/address/domain/entities/address_entit
 import 'package:almasar_alamithil/features/address/domain/usecases/address_use_cases.dart';
 import 'package:almasar_alamithil/features/address/presentation/pages/add_address_page.dart';
 import 'package:almasar_alamithil/features/address/presentation/pages/address_page.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_inputs_operations.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
@@ -18,7 +18,7 @@ import '../../../../core/dialog/snack_bar.dart';
 class AddressProvider extends ChangeNotifier {
   List<AddressEntity>? data;
 
-  Map<dynamic, dynamic>? inputs;
+  Map<String, dynamic>? inputs;
 
   bool isError = false;
 
@@ -35,6 +35,7 @@ class AddressProvider extends ChangeNotifier {
     final result = await useCase.getAddresses();
     result.fold(
       (l) {
+        isError = true;
         showToast(l.message!);
       },
       (r) {
@@ -59,65 +60,63 @@ class AddressProvider extends ChangeNotifier {
     await getData();
   }
 
-  Future<dynamic> createAddress(Map<String, dynamic> inputs) async {
-    final result = await useCase.createAddress(inputs);
-    result.fold((l) {
-      showToast(l.message!);
-    }, (r) {});
-    notifyListeners();
-  }
+  // Future<bool> editAddress(Map<String, dynamic> inputs) async {
+  //   bool success = false;
+  //   final result = await useCase.editAddress(inputs);
+  //   result.fold(
+  //     (l) {
+  //       showToast(l.message!);
+  //     },
+  //     (r) {
+  //       final index = data?.indexWhere((e) => e.id == r.id) ?? -1;
+  //       if (index != -1) {
+  //         data![index] = r;
+  //       }
+  //       success = true;
+  //       notifyListeners();
+  //     },
+  //   );
+  //   return success;
+  // }
 
-  Future<bool> editAddress(Map<String, dynamic> inputs) async {
-    bool success = false;
-    final result = await useCase.editAddress(inputs);
-    result.fold(
-      (l) {
-        showToast(l.message!);
-      },
-      (r) {
-        final index = data?.indexWhere((e) => e.id == r.id) ?? -1;
-        if (index != -1) {
-          data![index] = r;
-        }
-        success = true;
-        notifyListeners();
-      },
-    );
-    return success;
-  }
-
-  Future<bool> deleteAddress(Map<String, dynamic> inputs) async {
-    bool success = false;
-    final result = await useCase.deleteAddress(inputs);
-    result.fold(
-      (l) {
-        showToast(l.message!);
-      },
-      (r) {
-        if (r == true) {
-          data?.removeWhere((e) => e.id == inputs['id']);
-          success = true;
-          notifyListeners();
-        }
-      },
-    );
-    return success;
-  }
+  // Future<bool> deleteAddress(Map<String, dynamic> inputs) async {
+  //   bool success = false;
+  //   final result = await useCase.deleteAddress(inputs);
+  //   result.fold(
+  //     (l) {
+  //       showToast(l.message!);
+  //     },
+  //     (r) {
+  //       if (r == true) {
+  //         data?.removeWhere((e) => e.id == inputs['id']);
+  //         success = true;
+  //         notifyListeners();
+  //       }
+  //     },
+  //   );
+  //   return success;
+  // }
 
   List<TextFieldModel> addressInputs1 = [];
   List<TextFieldModel> addressInputs2 = [];
 
   final formKey = GlobalKey<FormState>();
-  final formKey2 = GlobalKey<FormState>();
 
   void rebuild() {
     notifyListeners();
   }
 
-  void goToAddAddressPage() {
-    Constants.globalContext().read<AddressTypeProvider>().reset();
-    reset();
-    initAddressInputs();
+  bool isEdit = false;
+
+  void goToAddAddressPage({AddressEntity? address}) {
+    if (isEdit) {
+      setAddress(address!);
+    } else {
+      isEdit = false;
+      Constants.globalContext().read<AddressTypeProvider>().reset();
+      reset();
+      initAddressInputs();
+    }
     navP(AddAddressPage());
   }
 

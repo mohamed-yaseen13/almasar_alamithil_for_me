@@ -12,10 +12,12 @@ class SettingsListWidget extends StatelessWidget {
     final settingsProvider = context.read<SettingsProvider>();
 
     return Column(
-      children: List.generate(settingsProvider.settings.length, (index) {
+      children: List.generate(settingsProvider.profileSettings.length, (index) {
         return Padding(
           padding: EdgeInsets.symmetric(vertical: 8.h),
-          child: SettingWidget(setting: settingsProvider.settings[index]),
+          child: SettingWidget(
+            setting: settingsProvider.profileSettings[index],
+          ),
         );
       }),
     );

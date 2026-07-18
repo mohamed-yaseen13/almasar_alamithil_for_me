@@ -1,7 +1,8 @@
 {
   "global": {
     "see_all": "عرض الكل",
-    "error": "خطأ"
+    "error": "خطأ",
+    "payment_page": "صفحة الدفع"
   },
   "onboarding": {
     "title1": "اكتشف سيارتك المثاليه",
@@ -27,7 +28,9 @@
     "license": "رخصه القياده",
     "pick_license": "اختر صورة أو التقط صورة",
     "logout": "تسجيل الخروج",
-    "logout2": "هل أنت متأكد من تسجيل الخروج؟"
+    "logout2": "هل أنت متأكد من تسجيل الخروج؟",
+    "delete_account_title": "حذف الحساب كليا!!",
+    "delete_account": "حذف السحاب"
   },
   "buttons": {
     "start_now": "ابدأ الان",
@@ -52,7 +55,8 @@
     "save2": "حفظ",
     "logout": "تسجيل الخروج",
     "cancel": "الغاء",
-    "select_your_location": "اختر موقعك"
+    "select_your_location": "اختر موقعك",
+    "edit": "تعديل"
   },
   "validation": {
     "phone_required": "من فضلك ادخل رقم الهاتف",
@@ -65,13 +69,14 @@
     "rent_period_required": "برجاء اختار مدة الايجار",
     "delivery_time_required": "برجاء اختيار وقت الاستلام",
     "balance": "الرصيد غير صالح",
-    "address_name": "برجاء ادخال اسم المدينة",
+    "city_name": "برجاء ادخال اسم المدينة",
     "street_name": "برجاء ادخال اسم الشارع",
     "building": "برجاء ادخال رقم المبنى",
     "floor": "برجاء ادخال رقم الدور,",
     "apartment": "برجاء ادخال رقم الشقة",
     "address_type": "برجاء ادخال نوع العنوان",
-    "address_required": "برجاء اختيار الموقع"
+    "address_required": "برجاء اختيار الموقع",
+    "address_name": "برجاء ادخال اسم العنوان"
   },
   "app_bar": {
     "otp": "كود التحقق",
@@ -165,6 +170,7 @@
     "tax": "الضريبة",
     "total": "الإجمالي",
     "total_per_day": "المجموع لليوم",
+    "total_per_month": "المجموع للشهر",
     "currency": "ر.س",
     "payment": "الدفع",
     "delivery_cost": "تكلفة التوصيل",
@@ -222,7 +228,9 @@
     "add": "+ اضف",
     "no_addresses": "لا توجد عناوين محفوظة بعد",
     "tap_to_select_location": "اضغط لاختيار موقع",
-    "location_details": "تفاصيل العنوان"
+    "location_details": "تفاصيل العنوان",
+    "delete_address": "حذف عنوان",
+    "confirm_delete_address": "هل تريد حقا حذف هذا العنوان"
   },
   "order": {
     "trip_details": "تفاصيل الرحلة",
@@ -289,7 +297,8 @@
     "privacy": "سياية الخصوصية",
     "us": "من نحن",
     "questions": "الاسئله الشائعه",
-    "logout": "تسجيل الخروج"
+    "logout": "تسجيل الخروج",
+    "delete_account": "حذف الحساب"
   },
   "branch": {
     "all": "الكل",
@@ -303,7 +312,13 @@
   "wallet": {
     "wallet_balance": "رصيد المحفظة",
     "add_balance": "شحن المحفظه",
-    "add_balance2": "اضيف رصيد الي محفظتك"
+    "add_balance2": "اضيف رصيد الي محفظتك",
+    "charge": "إضافة رصيد",
+    "buy": "حجز",
+    "refund": "استرداد",
+    "withdraw": "سحب",
+    "earn": "مكسب",
+    "for_admin": "مصاريف إدارية"
   },
   "banner": {
     "title": "خصم 20%",
@@ -331,5 +346,10 @@
   "warning": {
     "must_login": "لابد من تسجيل الدخول",
     "must_login_first": "سجل الدخول اولا"
+  },
+  "success": {
+    "success_reservation": "تم الحجز بنجاح",
+    "success_transaction": "تم الدفع بنجاح",
+    "success_reservation_extend": "تم تمديد مدة الحجز بنجاح"
   }
 }

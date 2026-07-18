@@ -44,7 +44,6 @@ extension ReviewOperations on ReviewProvider {
   }
 
   void sumbit() async {
-    loading();
     Map<String, dynamic> data = {};
     data['reservation_id'] = order!.id;
     data['rate'] = overAllRate;
@@ -58,6 +57,7 @@ extension ReviewOperations on ReviewProvider {
     for (var i in tabs) {
       data[i.name] = i.isSelected;
     }
+    loading();
     final result = await useCase.rateReservation(data);
     navPopLoading();
 

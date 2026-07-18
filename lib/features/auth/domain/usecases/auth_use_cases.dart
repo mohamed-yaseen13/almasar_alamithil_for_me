@@ -39,4 +39,8 @@ class AuthUseCases {
   Future<Either<DioException, String>> logout(Map<String, dynamic> data) async {
     return authRepo.logout(data);
   }
+
+  Future<Either<DioException, String>> deleteAccount() async {
+    return authRepo.deleteAccount();
+  }
 }

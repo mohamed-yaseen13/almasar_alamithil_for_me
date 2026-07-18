@@ -65,7 +65,7 @@ class CarPage extends StatelessWidget {
                     if (context.read<BranchSelectorProvider>().selectedEntity ==
                         null)
                       ListTextFieldWidget(
-                        inputs: createOrderProvider.orderinputs2,
+                        inputs: createOrderProvider.orderInputs2,
                       ),
                     if (!ProfileProvider.isLogin)
                       ListTextFieldWidget(inputs: profileProvider.userInputs),

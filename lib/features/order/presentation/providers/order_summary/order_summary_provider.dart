@@ -25,6 +25,7 @@ class OrderSummaryProvider extends ChangeNotifier {
     final result = await useCase.getUserReservationDetails(inputs!);
     result.fold(
       (l) {
+        isError = true;
         showToast(l.message!);
       },
       (r) {

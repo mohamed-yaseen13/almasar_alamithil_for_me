@@ -137,6 +137,8 @@ class AppImages {
   static const String questionsIcon =
       "assets/icons/settings/questions_icon.svg";
   static const String logoutIcon = "assets/icons/settings/logout_icon.svg";
+  static const String deleteAccountIcon =
+      "assets/icons/settings/delete_icon.svg";
 
   // Branch
   static const String branchLocationIcon =

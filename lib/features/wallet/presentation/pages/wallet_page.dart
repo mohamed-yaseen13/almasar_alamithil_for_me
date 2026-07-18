@@ -1,5 +1,5 @@
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
-import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/widgets/transactions_list_widget.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/widgets/wallet_card_widget.dart';
 import 'package:flutter/material.dart';
@@ -11,24 +11,25 @@ class WalletPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final walletProvider = context.watch<WalletProvider>();
+    final String balance = context
+        .watch<ProfileProvider>()
+        .userEntity!
+        .wallet
+        .toString();
 
     return Scaffold(
       appBar: AppBarWidget(title: 'wallet'),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 18.w),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 24.h),
-              WalletCardWidget(
-                balance: walletProvider.wallet.balance.toString(),
-              ),
-              SizedBox(height: 24.h),
-              TransactionsListWidget(wallet: walletProvider.wallet),
-            ],
-          ),
+        padding: EdgeInsets.symmetric(
+          horizontal: 18.w,
+        ).add(EdgeInsets.only(top: 24.h)),
+        child: Column(
+          spacing: 24.h,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            WalletCardWidget(balance: balance),
+            Expanded(child: TransactionsListWidget()),
+          ],
         ),
       ),
     );

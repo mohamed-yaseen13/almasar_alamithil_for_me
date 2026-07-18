@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
+import 'package:almasar_alamithil/core/dialog/confirm_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/api.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
@@ -14,16 +14,13 @@ import 'package:almasar_alamithil/core/helper_function/text_form_field_validatio
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/auth/domain/entities/user_entity.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_operations.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
-import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
-import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -84,6 +81,7 @@ extension ProfileOperations on ProfileProvider {
         ),
       ),
       TextFieldModel(
+        readOnly: true,
         key: 'phone',
         controller: TextEditingController(),
         textInputType: TextInputType.phone,
@@ -254,8 +252,6 @@ extension ProfileOperations on ProfileProvider {
         filename: idCard!.name,
       );
     }
-    String? token = sharedPreferences.getString('token') ?? '123';
-    data['token'] = token;
     loading();
     var response = await authUseCases.updateProfile(data);
     navPopLoading();
@@ -264,12 +260,6 @@ extension ProfileOperations on ProfileProvider {
         showToast(l.message ?? "");
       },
       (r) async {
-        if (!ProfileProvider.isLogin) {
-          Constants.globalContext().read<OtpProvider>().initOtp(
-            userInputs.firstWhere((e) => e.key == 'phone').controller.text,
-          );
-          await bottomSheetDialog(OtpBottomSheetWidget());
-        }
         successLogin(userEntity: r);
       },
     );
@@ -325,17 +315,17 @@ extension ProfileOperations on ProfileProvider {
 
   void setData() {
     if (userEntity != null) {
-      if (!userEntity!.name.isNullOrEmpty()) {
-        userInputs.firstWhere((e) => e.key == 'name').controller.text =
-            userEntity!.name!;
-      }
-      if (!userEntity!.email.isNullOrEmpty()) {
-        userInputs.firstWhere((e) => e.key == 'email').controller.text =
-            userEntity!.email!;
-      }
-      if (!userEntity!.phone.isNullOrEmpty()) {
-        userInputs.firstWhere((e) => e.key == 'phone').controller.text =
-            userEntity!.phone;
+      final values = {
+        'name': userEntity!.name,
+        'email': userEntity!.email,
+        'phone': userEntity!.phone,
+      };
+
+      for (final entry in values.entries) {
+        if (!entry.value.isNullOrEmpty()) {
+          userInputs.firstWhere((e) => e.key == entry.key).controller.text =
+              entry.value!;
+        }
       }
     }
     image = null;
@@ -343,23 +333,30 @@ extension ProfileOperations on ProfileProvider {
   }
 
   Future<void> logout() async {
-    String? token = sharedPreferences.getString('token');
+    String? token = await FirebaseMessaging.instance.getToken();
     Map<String, dynamic> data = {};
     data['token'] = token;
-    loading();
-    var response = await authUseCases.logout(data);
-    navPopLoading();
-    response.fold(
-      (l) {
-        showToast(l.message!);
-      },
-      (r) {
-        userEntity = null;
-        sharedPreferences.remove('token');
-        rebuild();
-        Constants.globalContext().read<OnboardingProvider>().goTo();
-        Constants.globalContext().read<NavBarProvider>().setIndex(0);
-      },
+    authUseCases.logout(data);
+    successLogout();
+  }
+
+  void successLogout() {
+    userEntity = null;
+    sharedPreferences.remove('token');
+    rebuild();
+    Constants.globalContext().read<NavBarProvider>().setIndex(0);
+  }
+
+  void deleteAccount() async {
+    final result = await authUseCases.deleteAccount();
+    result.fold((l) => showToast(l.message!), (r) => successLogout());
+  }
+
+  void confirmDeleteAccount() {
+    confirmDialog(
+      title: LanguageProvider.translate('auth', 'delete_account_title'),
+      confirm: LanguageProvider.translate('auth', 'delete_account'),
+      confirmTap: () => deleteAccount(),
     );
   }
 }

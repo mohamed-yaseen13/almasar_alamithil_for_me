@@ -1,5 +1,4 @@
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
-import 'package:almasar_alamithil/features/order/presentation/widgets/order_summary/order_success_text_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_summary/order_summary_car_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_summary/order_summary_header_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_summary/trip_details_list_widget.dart';
@@ -25,7 +24,6 @@ class OrderSummaryPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 OrderSummaryHeaderWidget(),
-                OrderSuccessTextWidget(),
                 OrderSummaryCarWidget(car: order.car),
                 TripDetailsListWidget(order: order),
                 OrderSummaryPaymentMethodsListWidget(order: order),

@@ -1,6 +1,6 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_type_entity.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_inputs_operations.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

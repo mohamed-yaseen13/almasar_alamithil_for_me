@@ -36,7 +36,10 @@ class CarBottomNavBarWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  LanguageProvider.translate('car', 'total_per_day'),
+                  LanguageProvider.translate(
+                    'car',
+                    car.type == 'day' ? 'total_per_day' : "total_per_month",
+                  ),
                   style: style,
                 ),
                 Expanded(

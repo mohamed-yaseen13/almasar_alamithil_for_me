@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class HomeCarProvider extends ChangeNotifier {
   List<CarEntity>? data;
 
-  Map<dynamic, dynamic>? inputs;
+  Map<String, dynamic>? inputs;
 
   bool isError = false;
 
@@ -23,6 +23,7 @@ class HomeCarProvider extends ChangeNotifier {
     final result = await useCase.getCars({'page': 1, "type": 'day'});
     result.fold(
       (l) {
+        isError = true;
         showToast(l.message!);
       },
       (r) {

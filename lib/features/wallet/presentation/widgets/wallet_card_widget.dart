@@ -1,12 +1,12 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/wallet/presentation/widgets/add_balance_bottom_sheet_widget.dart';
+import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class WalletCardWidget extends StatelessWidget {
   final String balance;
@@ -76,8 +76,8 @@ class WalletCardWidget extends StatelessWidget {
               children: [
                 Spacer(),
                 ButtonWidget(
-                  onTap: () async {
-                    await bottomSheetDialog(AddBalanceBottomSheetWidget());
+                  onTap: () {
+                    context.read<WalletProvider>().showAddBalanceBottomSheet();
                   },
                   text: 'add_balance',
                   color: Colors.white.withAlpha(50),

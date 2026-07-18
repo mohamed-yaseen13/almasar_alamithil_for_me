@@ -11,4 +11,5 @@ abstract class AuthRepo {
   Future<Either<DioException, UserEntity>> getProfile();
   Future<Either<DioException, String>> refreshToekn(Map<String, dynamic> data);
   Future<Either<DioException, String>> logout(Map<String, dynamic> data);
+  Future<Either<DioException, String>> deleteAccount();
 }

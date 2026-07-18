@@ -3,10 +3,10 @@ import '../../features/language/presentation/provider/language_provider.dart';
 import '../Theme/app_theme.dart';
 import '../constants/constants.dart';
 
-void confirmDialog(
-  String title,
-  String confirm,
-  void Function() confirmTap, {
+void confirmDialog({
+  required String title,
+  required String confirm,
+  required void Function() confirmTap,
   String? cancel,
   void Function()? cancelTap,
   bool? isDismiss,

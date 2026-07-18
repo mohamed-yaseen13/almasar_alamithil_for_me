@@ -1,7 +1,7 @@
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_operations.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_submit_operations.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/widgets/add_address_form_widget.dart';
 import 'package:flutter/material.dart';
@@ -32,9 +32,9 @@ class AddAddressPage extends StatelessWidget {
       bottomNavigationBar: CustomBottomNavBarWidget(
         child: ButtonWidget(
           onTap: () {
-            addressProvider.submit();
+            addressProvider.submitCreateAddress();
           },
-          text: 'save2',
+          text: addressProvider.isEdit ? 'edit' : 'save2',
         ),
       ),
     );

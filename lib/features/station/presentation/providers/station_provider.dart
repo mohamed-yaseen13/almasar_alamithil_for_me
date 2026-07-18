@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class StationProvider extends ChangeNotifier {
   List<StationEntity>? data;
 
-  Map<dynamic, dynamic>? inputs;
+  Map<String, dynamic>? inputs;
 
   bool isError = false;
 
@@ -23,6 +23,7 @@ class StationProvider extends ChangeNotifier {
     final result = await useCase.getStations();
     result.fold(
       (l) {
+        isError = true;
         showToast(l.message!);
       },
       (r) {
@@ -32,8 +33,6 @@ class StationProvider extends ChangeNotifier {
     );
     notifyListeners();
   }
-
-  void goToPage([Map<String, dynamic>? inputs]) {}
 
   Future<dynamic> refresh() async {
     clear();

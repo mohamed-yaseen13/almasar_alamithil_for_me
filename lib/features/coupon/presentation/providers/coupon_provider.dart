@@ -27,6 +27,7 @@ class CouponProvider extends ChangeNotifier {
     final result = await useCase.getCoupon(params!);
     result.fold(
       (l) {
+        isError = true;
         showToast(LanguageProvider.translate('order', 'invalid_coupon'));
       },
       (r) {
@@ -35,8 +36,6 @@ class CouponProvider extends ChangeNotifier {
     );
     notifyListeners();
   }
-
-  void goToPage([Map<String, dynamic>? inputs]) {}
 
   Future<dynamic> refresh() async {
     clear();

@@ -12,6 +12,8 @@ class AddressModel extends AddressEntity {
     required super.streetName,
     required super.areaId,
     required super.buildingNumber,
+    required super.floorNumber,
+    required super.apartmentNumber,
     required super.googleMapLocation,
     required super.area,
   });
@@ -26,12 +28,14 @@ class AddressModel extends AddressEntity {
     return AddressModel(
       id: json['id'],
       userId: json['user_id'],
-      lat: convertDataToNum(json['lat']),
-      lng: convertDataToNum(json['lng']),
+      lat: convertDataToDouble(json['lat']),
+      lng: convertDataToDouble(json['lng']),
       addressName: json['address_name'],
       streetName: json['street_name'],
       areaId: json['area_id'],
-      buildingNumber: json['building_number'],
+      buildingNumber: convertStringToIntNull(json['building_number']),
+      floorNumber: convertStringToIntNull(json['floor_number']),
+      apartmentNumber: convertStringToIntNull(json['apartment_number']),
       googleMapLocation: json['google_map_location'],
       area: area,
     );

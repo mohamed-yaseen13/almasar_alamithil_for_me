@@ -1,12 +1,12 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/settings/domain/entities/setting_entity.dart';
+import 'package:almasar_alamithil/features/settings/domain/entities/profile_setting_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingWidget extends StatelessWidget {
-  final SettingEntity setting;
+  final ProfileSettingEntity setting;
 
   const SettingWidget({super.key, required this.setting});
 

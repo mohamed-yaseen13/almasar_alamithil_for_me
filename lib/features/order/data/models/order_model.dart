@@ -23,6 +23,7 @@ class OrderModel extends OrderEntity {
     required super.subTotal,
     required super.discount,
     required super.tax,
+    required super.deliveryCost,
     required super.total,
     required super.paymentMethod,
     required super.paid,
@@ -63,6 +64,17 @@ class OrderModel extends OrderEntity {
       branch = BranchModel.fromJson(json['branch']);
     }
 
+    num? deliveryCost;
+    if (json.containsKey('delivery_cost')) {
+      deliveryCost = convertDataToNumNull(json['delivery_cost']);
+    }
+
+    final finalDuration =
+        convertStringToIntNull(json['extend_duration']) == null
+        ? convertStringToInt(json['duration'])
+        : convertStringToInt(json['extend_duration']) +
+              convertStringToInt(json['duration']);
+
     return OrderModel(
       id: json['id'],
       userId: json['user_id'],
@@ -71,7 +83,7 @@ class OrderModel extends OrderEntity {
       stationId: convertStringToIntNull(json['station_id']),
       branchId: convertStringToIntNull(json['branch_id']),
       date: json['date'],
-      duration: convertStringToInt(json['duration']),
+      duration: finalDuration,
       type: json['type'],
       time: json['time'],
       coupon: json['coupon'],
@@ -79,6 +91,7 @@ class OrderModel extends OrderEntity {
       subTotal: convertDataToNum(json['sub_total']),
       discount: convertDataToNumNull(json['discount']),
       tax: convertDataToNum(json['tax']),
+      deliveryCost: deliveryCost,
       total: convertDataToNum(json['total']),
       paymentMethod: json['payment_method'],
       paid: convertDataToBool(json['paid']),

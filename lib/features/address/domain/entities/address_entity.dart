@@ -3,12 +3,14 @@ import 'area_entity.dart';
 class AddressEntity {
   int id;
   int userId;
-  num lat;
-  num lng;
+  double lat;
+  double lng;
   String addressName;
   String streetName;
   int areaId;
-  String? buildingNumber;
+  int? buildingNumber;
+  int? floorNumber;
+  int? apartmentNumber;
   String googleMapLocation;
   AreaEntity? area;
 
@@ -21,6 +23,8 @@ class AddressEntity {
     required this.streetName,
     required this.areaId,
     required this.buildingNumber,
+    required this.floorNumber,
+    required this.apartmentNumber,
     required this.googleMapLocation,
     required this.area,
   });

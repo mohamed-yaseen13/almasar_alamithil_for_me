@@ -42,4 +42,9 @@ class AuthRepoImp implements AuthRepo {
   Future<Either<DioException, String>> logout(Map<String, dynamic> data) {
     return authRemoteDataSource.logout(data);
   }
+
+  @override
+  Future<Either<DioException, String>> deleteAccount() {
+    return authRemoteDataSource.deleteAccount();
+  }
 }

@@ -73,7 +73,7 @@ extension CreateOrderOperations on CreateOrderProvider {
   }
 
   void initInputs2() {
-    orderinputs2 = [
+    orderInputs2 = [
       TextFieldModel(
         key: 'delivery_time',
         controller: TextEditingController(),
@@ -91,7 +91,7 @@ extension CreateOrderOperations on CreateOrderProvider {
           if (result == null) return;
           deliveryTimeRaw = result;
           deliveryTime = convertStringToTime(result);
-          orderInputs
+          orderInputs2
                   .firstWhere((e) => e.key == 'delivery_time')
                   .controller
                   .text =

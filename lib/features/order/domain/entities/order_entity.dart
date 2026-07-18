@@ -27,6 +27,7 @@ class OrderEntity {
   num subTotal;
   num? discount;
   num tax;
+  num? deliveryCost;
   num total;
   String paymentMethod;
   bool paid;
@@ -61,6 +62,7 @@ class OrderEntity {
     required this.subTotal,
     required this.discount,
     required this.tax,
+    required this.deliveryCost,
     required this.total,
     required this.paymentMethod,
     required this.paid,
@@ -168,7 +170,7 @@ class OrderEntity {
     return [
       {
         'text': rentPriceString,
-        "value": getString(price.toDouble()),
+        "value": getString(finalSubTotal.toDouble()),
         "style": style,
       },
       if (coupon != null)
@@ -179,18 +181,18 @@ class OrderEntity {
         },
       {
         'text': LanguageProvider.translate('order', 'tax'),
-        "value": getString(tax.toDouble()),
+        "value": getString(finalTax.toDouble()),
         "style": style,
       },
-      if (branch == null)
+      if (deliveryCost != null && deliveryCost! > 0)
         {
           'text': LanguageProvider.translate('car', 'delivery_cost'),
-          'value': getString(50), // todo get tis from settings
+          'value': getString(deliveryCost!.toDouble()),
           'style': style,
         },
       {
         'text': LanguageProvider.translate('car', 'total'),
-        "value": total.toString(),
+        "value": finalTotal.toStringAsFixed(2),
         "style": style.copyWith(fontSize: 16.sp, color: Color(0xFF1A1C1E)),
       },
     ];

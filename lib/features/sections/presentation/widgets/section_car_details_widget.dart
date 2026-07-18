@@ -2,11 +2,13 @@ import 'dart:math';
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_rate_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class SectionCarDetailsWidget extends StatelessWidget {
   final CarEntity car;
@@ -43,7 +45,9 @@ class SectionCarDetailsWidget extends StatelessWidget {
             width: 140.w,
             height: 30.h,
             borderRadius: 7.r,
-            onTap: () {},
+            onTap: () {
+              context.read<CarDetailsProvider>().goToPage({'car_id': car.id});
+            },
             text: 'order_now',
           ),
         ],

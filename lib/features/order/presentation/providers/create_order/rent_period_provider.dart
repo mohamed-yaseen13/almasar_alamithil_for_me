@@ -5,6 +5,7 @@ import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/rent_period_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -60,10 +61,21 @@ class RentPeriodProvider extends ChangeNotifier
 
   @override
   List<RentPeriodEntity>? list() {
-    return Constants.globalContext().read<CreateOrderProvider>().car.type ==
-            'day'
-        ? periods
-        : periods2;
+    if (Constants.globalContext().read<OrderDetailsProvider>().data == null) {
+      return Constants.globalContext().read<CreateOrderProvider>().car.type ==
+              'day'
+          ? periods
+          : periods2;
+    } else {
+      return Constants.globalContext()
+                  .read<OrderDetailsProvider>()
+                  .data!
+                  .car
+                  .type ==
+              'day'
+          ? periods
+          : periods2;
+    }
   }
 
   @override

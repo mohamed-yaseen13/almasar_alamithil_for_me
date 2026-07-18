@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,7 +23,7 @@ class OrderSummaryCarWidget extends StatelessWidget {
               topRight: Radius.circular(12.r),
             ),
             image: DecorationImage(
-              image: AssetImage(car.image!.image),
+              image: CachedNetworkImageProvider(car.image!.image),
               fit: BoxFit.cover,
             ),
           ),

@@ -183,6 +183,13 @@ String? validateStreetName(String? value) {
   return null;
 }
 
+String? validateCityName(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "city_name");
+  }
+  return null;
+}
+
 String? validateCheckPhone(String? value) {
   if (value!.isEmpty) {
     return LanguageProvider.translate("validation", "phone_check");

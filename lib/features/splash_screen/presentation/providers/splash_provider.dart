@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/features/car/presentation/providers/home_car_p
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:almasar_alamithil/features/sections/presentation/providers/section_provider.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +17,7 @@ class SplashProvider extends ChangeNotifier {
       Constants.globalContext().read<BannersProvider>().refresh(),
       Constants.globalContext().read<HomeCarProvider>().refresh(),
       Constants.globalContext().read<SectionProvider>().refresh(),
+      Constants.globalContext().read<SettingsProvider>().refresh(),
     ]);
 
     Constants.globalContext().read<StationProvider>().refresh();

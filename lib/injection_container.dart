@@ -39,10 +39,18 @@ import 'package:almasar_alamithil/features/sections/data/datasource/section_data
 import 'package:almasar_alamithil/features/sections/data/repositories/section_repo_imp.dart';
 import 'package:almasar_alamithil/features/sections/domain/repositories/section_repo.dart';
 import 'package:almasar_alamithil/features/sections/domain/usecases/section_use_case.dart';
+import 'package:almasar_alamithil/features/settings/data/datasource/settings_data_source.dart';
+import 'package:almasar_alamithil/features/settings/data/repository/settings_repo_imp.dart';
+import 'package:almasar_alamithil/features/settings/domain/repositories/settings_repo.dart';
+import 'package:almasar_alamithil/features/settings/domain/usecases/settings_use_cases.dart';
 import 'package:almasar_alamithil/features/station/data/datasource/station_data_source.dart';
 import 'package:almasar_alamithil/features/station/data/repositories/station_repo_imp.dart';
 import 'package:almasar_alamithil/features/station/domain/repositories/station_repo.dart';
 import 'package:almasar_alamithil/features/station/domain/usecases/station_use_cases.dart';
+import 'package:almasar_alamithil/features/wallet/data/datasource/wallet_data_source.dart';
+import 'package:almasar_alamithil/features/wallet/data/repositories/wallet_repo_imp.dart';
+import 'package:almasar_alamithil/features/wallet/domain/repositories/wallet_repo.dart';
+import 'package:almasar_alamithil/features/wallet/domain/usecases/wallet_use_cases.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
@@ -105,4 +113,14 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<FavoriteDataSource>(FavoriteDataSource());
   sl.registerSingleton<FavoriteRepo>(FavoriteRepoImp(sl.get()));
   sl.registerSingleton<FavoriteUseCases>(FavoriteUseCases(sl.get()));
+
+  // Wallet
+  sl.registerSingleton<WalletDataSource>(WalletDataSource());
+  sl.registerSingleton<WalletRepo>(WalletRepoImp(sl.get()));
+  sl.registerSingleton<WalletUseCases>(WalletUseCases(sl.get()));
+
+  // Settings
+  sl.registerSingleton<SettingsDataSource>(SettingsDataSource());
+  sl.registerSingleton<SettingsRepo>(SettingsRepoImp(sl.get()));
+  sl.registerSingleton<SettingsUseCases>(SettingsUseCases(sl.get()));
 }
