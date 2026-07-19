@@ -23,10 +23,18 @@ import 'package:almasar_alamithil/features/coupon/data/datasource/coupon_data_so
 import 'package:almasar_alamithil/features/coupon/data/repositories/coupon_repo_imp.dart';
 import 'package:almasar_alamithil/features/coupon/domain/repositories/coupon_repo.dart';
 import 'package:almasar_alamithil/features/coupon/domain/usecases/coupon_use_cases.dart';
+import 'package:almasar_alamithil/features/driver/data/datasource/driver_data_source.dart';
+import 'package:almasar_alamithil/features/driver/data/repositories/driver_repo_imp.dart';
+import 'package:almasar_alamithil/features/driver/domain/repositories/driver_repo.dart';
+import 'package:almasar_alamithil/features/driver/domain/usecases/driver_use_cases.dart';
 import 'package:almasar_alamithil/features/favorite/data/datasource/favorite_data_source.dart';
 import 'package:almasar_alamithil/features/favorite/data/repositories/favorite_repo_imp.dart';
 import 'package:almasar_alamithil/features/favorite/domain/repositories/favorite_repo.dart';
 import 'package:almasar_alamithil/features/favorite/domain/usecases/favorite_use_cases.dart';
+import 'package:almasar_alamithil/features/notifications/data/data_sources/notification_data_source.dart';
+import 'package:almasar_alamithil/features/notifications/data/repositories/notification_repo_impl.dart';
+import 'package:almasar_alamithil/features/notifications/domain/repositories/notification_repo.dart';
+import 'package:almasar_alamithil/features/notifications/domain/use_cases/notification_usecaese.dart';
 import 'package:almasar_alamithil/features/order/data/datasource/order_data_source.dart';
 import 'package:almasar_alamithil/features/order/data/repositories/order_repo_imp.dart';
 import 'package:almasar_alamithil/features/order/domain/repositories/order_repo.dart';
@@ -132,4 +140,14 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ZoneDataSource>(ZoneDataSource());
   sl.registerSingleton<ZoneRepo>(ZoneRepoImp(sl.get()));
   sl.registerSingleton<ZoneUseCases>(ZoneUseCases(sl.get()));
+
+  // Driver
+  sl.registerSingleton<DriverDataSource>(DriverDataSource());
+  sl.registerSingleton<DriverRepo>(DriverRepoImp(sl.get()));
+  sl.registerSingleton<DriverUseCases>(DriverUseCases(sl.get()));
+
+  // Notifications
+  sl.registerSingleton<NotificationDataSource>(NotificationDataSource());
+  sl.registerSingleton<NotificationRepo>(NotificationRepoImpl(sl.get()));
+  sl.registerSingleton<NotificationUseCases>(NotificationUseCases(sl.get()));
 }

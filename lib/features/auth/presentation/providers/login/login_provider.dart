@@ -9,6 +9,20 @@ class LoginProvider extends ChangeNotifier {
   final formKey = GlobalKey<FormState>();
   List<TextFieldModel> loginInputs = [];
 
+  String type = 'user';
+
+  void setType() {
+    if (type == 'user') {
+      type = 'technical';
+    } else {
+      type = 'user';
+    }
+    notifyListeners();
+  }
+
+  String get oppositeType => type == 'user' ? 'driver' : "user";
+  bool get isUser => type == 'user';
+
   void rebuild() {
     notifyListeners();
   }

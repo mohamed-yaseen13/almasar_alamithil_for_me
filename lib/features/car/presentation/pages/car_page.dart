@@ -15,6 +15,7 @@ import 'package:almasar_alamithil/features/order/presentation/providers/create_o
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_conditions_list_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/section_widget.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_widget.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -69,7 +70,9 @@ class CarPage extends StatelessWidget {
                       ),
                     if (!ProfileProvider.isLogin)
                       ListTextFieldWidget(inputs: profileProvider.userInputs),
-                    if (ProfileProvider.isLogin) CouponWidget(),
+                    if (ProfileProvider.isLogin &&
+                        context.read<SettingsProvider>().data!.showCoupon)
+                      CouponWidget(),
                     TermsFormWidget(),
                     SectionWidget(
                       text: 'payment',

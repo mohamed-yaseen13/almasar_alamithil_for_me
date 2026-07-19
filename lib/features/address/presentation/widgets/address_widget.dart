@@ -32,6 +32,7 @@ class AddressWidget extends StatelessWidget {
         width: 342.w,
         height: 60.h,
         decoration: BoxDecoration(
+          color: Color(0xFFF9FAFB),
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: isSelected ? context.colors.primary : Colors.white,

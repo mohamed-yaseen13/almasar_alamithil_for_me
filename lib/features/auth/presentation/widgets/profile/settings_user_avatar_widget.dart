@@ -24,7 +24,6 @@ class SettingsUserAvatarWidget extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.all(4.sp),
-
             child: UserAvatarWidget(redius: 50),
           ),
         ),

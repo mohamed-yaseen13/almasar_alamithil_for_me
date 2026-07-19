@@ -11,9 +11,11 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/login/log
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/providers/home_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
+import 'package:almasar_alamithil/features/notifications/presentation/provider/notification_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/orders_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
@@ -90,6 +92,8 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => FavoriteProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => CitiesProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => AreasProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => DriverProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => NotificationProvider(sl.get())),
       ],
       child: child,
     );

@@ -20,6 +20,10 @@ class DeliveryProvider extends ChangeNotifier {
     DeliveryEntity(id: 1, icon: AppImages.branchIcon, name: 'branch'),
   ];
 
+  List<DeliveryEntity> list2 = [
+    DeliveryEntity(id: 0, icon: AppImages.deliveryIcon, name: 'delivery'),
+  ];
+
   static bool get isStationSelected =>
       Constants.globalContext()
           .read<StationSelectorProvider>()

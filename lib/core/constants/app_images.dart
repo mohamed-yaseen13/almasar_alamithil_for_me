@@ -19,6 +19,7 @@ class AppImages {
   static const String emailIcon = 'assets/icons/auth/email_icon.svg';
   static const String licenseIcon = 'assets/icons/auth/license_icon.svg';
   static const String logoutImage = 'assets/images/auth/logout_image.png';
+  static const String passwordIcon = 'assets/icons/auth/password_icon.svg';
 
   // Nav
   static const String navHomeIcon = "assets/icons/nav/nav_home_icon.svg";

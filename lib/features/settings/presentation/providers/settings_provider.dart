@@ -24,13 +24,14 @@ class SettingsProvider extends ChangeNotifier {
         Constants.globalContext().read<ProfileProvider>().goTo(text: 'profile');
       },
     ),
-    ProfileSettingEntity(
-      icon: AppImages.branchesIcon,
-      name: 'branches',
-      onTap: () {
-        Constants.globalContext().read<BranchProvider>().goToPage();
-      },
-    ),
+    if (Constants.globalContext().read<SettingsProvider>().data!.showBranches)
+      ProfileSettingEntity(
+        icon: AppImages.branchesIcon,
+        name: 'branches',
+        onTap: () {
+          Constants.globalContext().read<BranchProvider>().goToPage();
+        },
+      ),
     ProfileSettingEntity(
       icon: AppImages.walletSettingsIcon,
       name: 'wallet',
@@ -48,9 +49,24 @@ class SettingsProvider extends ChangeNotifier {
     ProfileSettingEntity(
       icon: AppImages.privacyIcon,
       name: 'privacy',
-      onTap: () {},
+      onTap: () {
+        Constants.globalContext().read<SettingsProvider>().data!.privacyLink;
+      },
     ),
-    ProfileSettingEntity(icon: AppImages.usIcon, name: 'us', onTap: () {}),
+    ProfileSettingEntity(
+      icon: AppImages.usIcon,
+      name: 'us',
+      onTap: () {
+        Constants.globalContext().read<SettingsProvider>().data!.aboutLink;
+      },
+    ),
+    ProfileSettingEntity(
+      icon: AppImages.usIcon,
+      name: 'terms',
+      onTap: () {
+        Constants.globalContext().read<SettingsProvider>().data!.termsLink;
+      },
+    ),
     ProfileSettingEntity(
       icon: AppImages.questionsIcon,
       name: 'questions',

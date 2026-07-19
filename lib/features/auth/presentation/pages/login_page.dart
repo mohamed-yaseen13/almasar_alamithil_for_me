@@ -4,6 +4,8 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/login/log
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/login/login_form_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/login/login_welcome_widget.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/driver_operations.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +16,7 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loginProvider = context.watch<LoginProvider>();
+    final driverProvider = context.watch<DriverProvider>();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w),
@@ -30,7 +33,9 @@ class LoginPage extends StatelessWidget {
         bottomNavigationBar: CustomBottomNavBarWidget(
           child: ButtonWidget(
             onTap: () {
-              loginProvider.submit();
+              loginProvider.isUser
+                  ? loginProvider.submit()
+                  : driverProvider.submit();
             },
             text: 'login',
             width: 278.w,
