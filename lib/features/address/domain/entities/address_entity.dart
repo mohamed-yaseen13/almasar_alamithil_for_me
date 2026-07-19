@@ -1,4 +1,4 @@
-import 'area_entity.dart';
+import '../../../zone/domain/entities/area_entity.dart';
 
 class AddressEntity {
   int id;

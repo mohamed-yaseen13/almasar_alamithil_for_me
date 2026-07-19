@@ -53,6 +53,7 @@ class AddressPage extends StatelessWidget {
       bottomNavigationBar: CustomBottomNavBarWidget(
         child: ButtonWidget(
           onTap: () {
+            provider.isEdit = false;
             provider.goToAddAddressPage();
           },
           text: 'add_address',

@@ -5,6 +5,8 @@ import 'package:almasar_alamithil/features/address/domain/entities/address_entit
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_type_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/zone/presentation/providers/areas_provider.dart';
+import 'package:almasar_alamithil/features/zone/presentation/providers/cities_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -15,15 +17,6 @@ import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 extension AddressInputsOperations on AddressProvider {
   void initAddressInputs() {
     addressInputs1 = [
-      TextFieldModel(
-        key: 'city_name',
-        controller: TextEditingController(),
-        validator: (value) => validateCityName(value),
-        title: Text(
-          LanguageProvider.translate('address', 'city'),
-          style: Constants.globalContext().text.bodyMedium,
-        ),
-      ),
       TextFieldModel(
         key: 'street_name',
         controller: TextEditingController(),
@@ -87,6 +80,9 @@ extension AddressInputsOperations on AddressProvider {
     addressInputs1 = [];
     addressInputs2 = [];
     selectedLocation = null;
+    Constants.globalContext().read<CitiesProvider>().reset();
+    Constants.globalContext().read<AreasProvider>().reset();
+    address = null;
     rebuild();
   }
 
@@ -98,19 +94,22 @@ extension AddressInputsOperations on AddressProvider {
   void setAddress(AddressEntity address) {
     selectedLocation = LatLng(address.lat, address.lng);
 
+    Constants.globalContext().read<CitiesProvider>().selectedCity =
+        address.area!.city;
+    Constants.globalContext().read<AreasProvider>().selectedArea = address.area;
+
     initAddressInputs();
     final values = {
-      "city_name": address.area!.city!.name,
       "street_name": address.streetName,
-      "building_number": address.buildingNumber.toString(),
-      "floor_number": address.floorNumber.toString(),
-      "apartment_number": address.apartmentNumber.toString(),
+      "building_number": address.buildingNumber?.toString(),
+      "floor_number": address.floorNumber?.toString(),
+      "apartment_number": address.apartmentNumber?.toString(),
     };
 
     for (final entry in values.entries) {
       if (!entry.value.isNullOrEmpty()) {
         addressInputs1.firstWhere((e) => e.key == entry.key).controller.text =
-            entry.value;
+            entry.value ?? '';
       }
     }
 

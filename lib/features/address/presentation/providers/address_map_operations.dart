@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/core/helper_function/location.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/address/presentation/pages/interactive_map_picker_page.dart';
@@ -51,7 +52,9 @@ extension AddressMapOperations on AddressProvider {
   }
 
   Future<void> goToMapPage(BuildContext context) async {
+    loading();
     await initMap();
+    navPopLoading();
     navP(
       InteractiveMapPickerPage(
         initialLocation: selectedLocation,

@@ -51,6 +51,10 @@ import 'package:almasar_alamithil/features/wallet/data/datasource/wallet_data_so
 import 'package:almasar_alamithil/features/wallet/data/repositories/wallet_repo_imp.dart';
 import 'package:almasar_alamithil/features/wallet/domain/repositories/wallet_repo.dart';
 import 'package:almasar_alamithil/features/wallet/domain/usecases/wallet_use_cases.dart';
+import 'package:almasar_alamithil/features/zone/data/datasource/zone_data_source.dart';
+import 'package:almasar_alamithil/features/zone/data/repositories/zone_repo_imp.dart';
+import 'package:almasar_alamithil/features/zone/domain/repositories/zone_repo.dart';
+import 'package:almasar_alamithil/features/zone/domain/usecases/zone_use_cases.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
@@ -123,4 +127,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<SettingsDataSource>(SettingsDataSource());
   sl.registerSingleton<SettingsRepo>(SettingsRepoImp(sl.get()));
   sl.registerSingleton<SettingsUseCases>(SettingsUseCases(sl.get()));
+
+  // Zone
+  sl.registerSingleton<ZoneDataSource>(ZoneDataSource());
+  sl.registerSingleton<ZoneRepo>(ZoneRepoImp(sl.get()));
+  sl.registerSingleton<ZoneUseCases>(ZoneUseCases(sl.get()));
 }

@@ -31,6 +31,8 @@ import 'package:almasar_alamithil/features/station/presentation/providers/statio
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
+import 'package:almasar_alamithil/features/zone/presentation/providers/areas_provider.dart';
+import 'package:almasar_alamithil/features/zone/presentation/providers/cities_provider.dart';
 import 'package:almasar_alamithil/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -86,6 +88,8 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CarDetailsProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => FaqCategoriesProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => FavoriteProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => CitiesProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => AreasProvider(sl.get())),
       ],
       child: child,
     );

@@ -60,43 +60,6 @@ class AddressProvider extends ChangeNotifier {
     await getData();
   }
 
-  // Future<bool> editAddress(Map<String, dynamic> inputs) async {
-  //   bool success = false;
-  //   final result = await useCase.editAddress(inputs);
-  //   result.fold(
-  //     (l) {
-  //       showToast(l.message!);
-  //     },
-  //     (r) {
-  //       final index = data?.indexWhere((e) => e.id == r.id) ?? -1;
-  //       if (index != -1) {
-  //         data![index] = r;
-  //       }
-  //       success = true;
-  //       notifyListeners();
-  //     },
-  //   );
-  //   return success;
-  // }
-
-  // Future<bool> deleteAddress(Map<String, dynamic> inputs) async {
-  //   bool success = false;
-  //   final result = await useCase.deleteAddress(inputs);
-  //   result.fold(
-  //     (l) {
-  //       showToast(l.message!);
-  //     },
-  //     (r) {
-  //       if (r == true) {
-  //         data?.removeWhere((e) => e.id == inputs['id']);
-  //         success = true;
-  //         notifyListeners();
-  //       }
-  //     },
-  //   );
-  //   return success;
-  // }
-
   List<TextFieldModel> addressInputs1 = [];
   List<TextFieldModel> addressInputs2 = [];
 
@@ -107,9 +70,11 @@ class AddressProvider extends ChangeNotifier {
   }
 
   bool isEdit = false;
+  AddressEntity? address;
 
   void goToAddAddressPage({AddressEntity? address}) {
     if (isEdit) {
+      this.address = address;
       setAddress(address!);
     } else {
       isEdit = false;

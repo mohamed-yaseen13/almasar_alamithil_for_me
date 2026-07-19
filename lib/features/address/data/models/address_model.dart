@@ -1,6 +1,6 @@
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import '../../domain/entities/address_entity.dart';
-import 'area_model.dart';
+import '../../../zone/data/models/area_model.dart';
 
 class AddressModel extends AddressEntity {
   AddressModel({

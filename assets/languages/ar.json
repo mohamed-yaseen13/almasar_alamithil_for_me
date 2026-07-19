@@ -69,7 +69,8 @@
     "rent_period_required": "برجاء اختار مدة الايجار",
     "delivery_time_required": "برجاء اختيار وقت الاستلام",
     "balance": "الرصيد غير صالح",
-    "city_name": "برجاء ادخال اسم المدينة",
+    "city_name": "برجاء ادخال اسم المنطقة",
+    "area_name": "برجاء ادخال اسم المدينة",
     "street_name": "برجاء ادخال اسم الشارع",
     "building": "برجاء ادخال رقم المبنى",
     "floor": "برجاء ادخال رقم الدور,",
@@ -218,7 +219,8 @@
     "club": "النادي",
     "address": "12 شارع السيده امنه ، مصطفي كامل",
     "select_address": "اختار عنوان للتوصيل",
-    "city": "المدينه",
+    "city": "المنطقة",
+    "area": "المدينة",
     "street_name": "اسم الشارع",
     "building_number": "رقم المبنى",
     "floor_number": "رقم الدور",
@@ -350,6 +352,7 @@
   "success": {
     "success_reservation": "تم الحجز بنجاح",
     "success_transaction": "تم الدفع بنجاح",
-    "success_reservation_extend": "تم تمديد مدة الحجز بنجاح"
+    "success_reservation_extend": "تم تمديد مدة الحجز بنجاح",
+    "success_address": "تم حفظ العنوان بنجاح"
   }
 }

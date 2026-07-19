@@ -14,6 +14,7 @@ import 'package:almasar_alamithil/features/order/presentation/pages/all_orders_p
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/orders_provider.dart';
 import 'package:almasar_alamithil/features/settings/presentation/pages/settings_page.dart';
+import 'package:almasar_alamithil/features/zone/presentation/providers/cities_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -69,6 +70,7 @@ class NavBarProvider extends ChangeNotifier {
     if (!login.isNullOrEmpty()) {
       Constants.globalContext().read<ProfileProvider>().getProfile();
       Constants.globalContext().read<AddressProvider>().refresh();
+      Constants.globalContext().read<CitiesProvider>().refresh();
     }
     navPARU(NavView());
   }

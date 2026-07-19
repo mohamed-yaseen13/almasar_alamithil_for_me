@@ -190,6 +190,13 @@ String? validateCityName(String? value) {
   return null;
 }
 
+String? validateAreaName(String? value) {
+  if (value!.isEmpty) {
+    return LanguageProvider.translate("validation", "area_name");
+  }
+  return null;
+}
+
 String? validateCheckPhone(String? value) {
   if (value!.isEmpty) {
     return LanguageProvider.translate("validation", "phone_check");
