@@ -33,7 +33,7 @@ class CarNameAndRateRowWidget extends StatelessWidget {
           ],
         ),
         Spacer(),
-        Container(
+        if((car.rate??0)>0)Container(
           width: 45.w,
           height: 24.h,
           decoration: BoxDecoration(

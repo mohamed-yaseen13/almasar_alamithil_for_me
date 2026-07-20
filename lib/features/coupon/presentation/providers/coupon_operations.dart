@@ -6,6 +6,8 @@ import 'package:almasar_alamithil/features/order/presentation/providers/create_o
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../order/presentation/providers/create_order/rent_period_provider.dart';
+
 extension CouponOperations on CouponProvider {
   void initInputs() {
     reset();
@@ -19,16 +21,20 @@ extension CouponOperations on CouponProvider {
         onChange: (_) => clear,
       ),
     ];
+    rebuild();
   }
 
   void reset() {
     inputs = [];
+    data = null;
   }
 
   void applyCoupon() async {
+    var provider = Constants.globalContext().read<RentPeriodProvider>();
     String coupon = inputs.firstWhere((e) => e.key == 'coupon').controller.text;
     if (coupon.isNotEmpty) {
       params = {...?params, 'coupon': coupon, "car_id": 1};
+      params!['duration'] = provider.value();
       await refresh();
       Constants.globalContext().read<CreateOrderProvider>().calculatePrices();
     }
@@ -38,4 +44,6 @@ extension CouponOperations on CouponProvider {
     inputs.firstWhere((e) => e.key == 'coupon').controller.clear();
     clear();
   }
+
+
 }

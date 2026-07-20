@@ -19,9 +19,8 @@ class SearchPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 24.h),
             ListTextFieldWidget(inputs: carProvider.search),
-            SizedBox(height: 24.h),
+            SizedBox(height: 14.h),
             Expanded(
               child: SingleChildScrollView(
                 controller: carProvider.controller,

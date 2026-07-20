@@ -13,6 +13,7 @@ import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/auth/domain/entities/user_entity.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -26,6 +27,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
+import '../../../../order/presentation/providers/create_order/create_order_provider.dart';
+import '../../../../order/presentation/providers/create_order/create_order_submit_operations.dart';
 
 extension ProfileOperations on ProfileProvider {
   Future<void> pickProfileImage() async {
@@ -276,7 +279,9 @@ extension ProfileOperations on ProfileProvider {
       sharedPreferences.setString('token', userEntity.token!);
     }
     if (isOrder) {
+      Constants.globalContext().read<AddressProvider>().refresh();
       navPop();
+      Constants.globalContext().read<CreateOrderProvider>().submitCreatingOrder();
     } else {
       Constants.globalContext().read<NavBarProvider>().goTo();
     }

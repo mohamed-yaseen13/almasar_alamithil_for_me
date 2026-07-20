@@ -27,7 +27,7 @@ extension CarOperations on CarsProvider {
 
   void onTextChanged(String? value) {
     timer?.cancel();
-    timer = Timer(const Duration(seconds: 2), () {
+    timer = Timer(const Duration(milliseconds: 1500), () {
       refresh();
       timer?.cancel();
     });

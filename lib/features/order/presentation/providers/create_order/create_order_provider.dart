@@ -6,12 +6,14 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_p
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
+import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +29,6 @@ class CreateOrderProvider extends ChangeNotifier {
   List<TextFieldModel> orderInputs2 = [];
   bool isAcceptTerms = false;
 
-  late CarEntity car;
   OrderUseCases useCase;
   CreateOrderProvider(this.useCase);
   OrderEntity? order;
@@ -36,28 +37,30 @@ class CreateOrderProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  double? subtotal;
-  double? discout;
-  double? tax;
-  double? deliveryCost;
-  double? total;
-  double? totalPerDay;
+  num? subtotal;
+  num? discount;
+  num? tax;
+  num? deliveryCost;
+  num? total;
+  num? totalPerDay;
 
   void calculatePrices() {
     if (rentPeriodProvider.selectedPeriod != null) {
-      subtotal = car.finalPrice.toDouble() * rentPeriodProvider.value();
-
-      tax = subtotal! * 0.15;
-
-      if (branchSelectorProvider.selectedEntity == null) {
-        deliveryCost = settingsProvider.data!.delivery?.toDouble() ?? 0;
-      }
-
+      CarEntity car = Constants.globalContext().read<CarDetailsProvider>().data!;
+      subtotal = car.finalPrice * rentPeriodProvider.value();
       if (couponProvider.data != null) {
-        discout = couponProvider.data!.discount.toDouble();
+        discount = couponProvider.data!.discount;
+      }
+      SettingsEntity settingsEntity = settingsProvider.data!;
+      tax = (subtotal! - (discount??0)) * (settingsEntity.tax/100);
+      deliveryCost = 0;
+      if (branchSelectorProvider.selectedEntity == null) {
+        deliveryCost = settingsEntity.delivery ?? 0;
       }
 
-      total = subtotal! + tax! - (discout ?? 0) + (deliveryCost ?? 0);
+
+
+      total = subtotal! + tax! - (discount ?? 0) + (deliveryCost ?? 0);
 
       totalPerDay = total! / rentPeriodProvider.value();
     }
@@ -79,11 +82,12 @@ class CreateOrderProvider extends ChangeNotifier {
     return Constants.globalContext().text.bodyMedium!;
   }
 
-  String getString(double value, {bool isDiscount = false}) {
+  String getString(num value, {bool isDiscount = false}) {
     return "${isDiscount ? '-' : ''}${value.toStringAsFixed(2)} {currency}";
   }
 
   List<Map<String, dynamic>> get createOrderList {
+
     return [
       {
         'text': rentPriceString,
@@ -93,11 +97,11 @@ class CreateOrderProvider extends ChangeNotifier {
       if (couponProvider.data != null)
         {
           'text': LanguageProvider.translate('car', 'discount'),
-          "value": getString(discout!, isDiscount: true),
+          "value": getString(discount!, isDiscount: true),
           "style": style.copyWith(color: Color(0xFF16A34A)),
         },
       {
-        'text': LanguageProvider.translate('order', 'tax'),
+        'text': LanguageProvider.translate('order', 'tax').replaceAll('*num*', settingsProvider.data!.tax.toString()),
         "value": getString(tax ?? 0),
         "style": style,
       },

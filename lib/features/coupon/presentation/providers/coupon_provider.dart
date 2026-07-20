@@ -41,4 +41,7 @@ class CouponProvider extends ChangeNotifier {
     clear();
     await getData();
   }
+  void rebuild() {
+    notifyListeners();
+  }
 }

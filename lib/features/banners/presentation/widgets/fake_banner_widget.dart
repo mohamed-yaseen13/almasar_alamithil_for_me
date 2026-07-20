@@ -10,76 +10,71 @@ class FakeBannerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        // context.read<HomeCarProvider>().goToSearchPage();
-      },
-      child: Container(
-        width: double.infinity,
-        height: 150.h,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24.r),
-          image: DecorationImage(
-            image: AssetImage(AppImages.banner),
-            fit: BoxFit.cover,
+    return Container(
+      width: double.infinity,
+      height: 150.h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24.r),
+        image: DecorationImage(
+          image: AssetImage(AppImages.banner),
+          fit: BoxFit.cover,
+        ),
+        boxShadow: [
+          BoxShadow(
+            offset: Offset(0, 8.h),
+            blurRadius: 10.r,
+            spreadRadius: -6.r,
+            color: Color(0xFF000000).withAlpha(25),
           ),
-          boxShadow: [
-            BoxShadow(
-              offset: Offset(0, 8.h),
-              blurRadius: 10.r,
-              spreadRadius: -6.r,
-              color: Color(0xFF000000).withAlpha(25),
+          BoxShadow(
+            offset: Offset(0, 20.h),
+            blurRadius: 25.r,
+            spreadRadius: -5.r,
+            color: Color(0xFF000000).withAlpha(25),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          top: 24.h,
+          bottom: 12.h,
+          start: 8.w,
+          end: 8.w,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              LanguageProvider.translate('banner', 'title'),
+              style: context.text.headlineLarge!.copyWith(
+                color: Colors.white,
+              ),
             ),
-            BoxShadow(
-              offset: Offset(0, 20.h),
-              blurRadius: 25.r,
-              spreadRadius: -5.r,
-              color: Color(0xFF000000).withAlpha(25),
+            SizedBox(height: 8.h),
+            Text(
+              LanguageProvider.translate('banner', 'subtitle'),
+              style: context.text.bodyMedium!.copyWith(color: Colors.white),
+            ),
+            SizedBox(height: 12.h),
+            Row(
+              children: [
+                Spacer(),
+                ButtonWidget(
+                  onTap: () {
+                    // context.read<HomeCarProvider>().goToSearchPage();
+                  },
+                  text: 'order',
+                  width: 98.w,
+                  height: 37.h,
+                  color: Colors.white,
+                  textStyle: context.text.bodyMedium!.copyWith(
+                    color: context.colors.primary,
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
-        child: Padding(
-          padding: EdgeInsetsDirectional.only(
-            top: 24.h,
-            bottom: 12.h,
-            start: 8.w,
-            end: 8.w,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                LanguageProvider.translate('banner', 'title'),
-                style: context.text.headlineLarge!.copyWith(
-                  color: Colors.white,
-                ),
-              ),
-              SizedBox(height: 8.h),
-              Text(
-                LanguageProvider.translate('banner', 'subtitle'),
-                style: context.text.bodyMedium!.copyWith(color: Colors.white),
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                children: [
-                  Spacer(),
-                  ButtonWidget(
-                    onTap: () {
-                      // context.read<HomeCarProvider>().goToSearchPage();
-                    },
-                    text: 'order',
-                    width: 98.w,
-                    height: 37.h,
-                    color: Colors.white,
-                    textStyle: context.text.bodyMedium!.copyWith(
-                      color: context.colors.primary,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
         ),
       ),
     );

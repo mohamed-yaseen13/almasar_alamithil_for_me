@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/constants/constants.dart';
 
+
 class OrderEntity {
   int id;
   int userId;
@@ -45,6 +46,7 @@ class OrderEntity {
   AddressEntity? address;
   BranchEntity? branch;
   bool? rate;
+  DateTime startAt,endAt;
 
   OrderEntity({
     required this.id,
@@ -55,6 +57,8 @@ class OrderEntity {
     required this.branchId,
     required this.date,
     required this.duration,
+    required this.startAt,
+    required this.endAt,
     required this.type,
     required this.time,
     required this.coupon,
@@ -116,7 +120,7 @@ class OrderEntity {
       {
         'icon': AppImages.dateIcon2,
         "text":
-            '${convertDateToStringDMMMY(convertStringToDateTime(date)!)} - ${convertDateToStringDMMMY(dateTo)} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})',
+            '${convertDateToStringDMMMY(startAt)} - ${convertDateToStringDMMMY(endAt)} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})',
         'title': LanguageProvider.translate('car', 'rent_period'),
       },
       {
@@ -153,7 +157,7 @@ class OrderEntity {
       {
         "icon": AppImages.reviewDateIcon,
         "text":
-            '${convertDateToStringDMMMY(convertStringToDateTime(date)!)} - ${convertDateToStringDMMMY(dateTo)}',
+            '${convertDateToStringDMMMY(startAt)} - ${convertDateToStringDMMMY(endAt)}',
       },
     ];
   }
@@ -213,18 +217,17 @@ class OrderEntity {
     TripDetailsEntity(
       icon: AppImages.dateFromIcon,
       title: 'date_from',
-      subTitle: convertDateToStringDMMMY(convertStringToDateTime(date)!),
+      subTitle: convertDateToStringDMMMY(startAt),
     ),
     TripDetailsEntity(
       icon: AppImages.dateToIcon,
       title: 'date_to',
-      subTitle: convertDateToStringDMMMY(dateTo),
+      subTitle: convertDateToStringDMMMY(endAt),
     ),
   ];
 
   String get rentPeriodKey {
-    final unit = type == 'month' ? 'month' : 'day';
-    return duration > 1 ? '${duration}_$unit' : unit;
+    return duration > 1 ? '${duration}_$type' : type;
   }
 
   String get totalRentPeriodString {
@@ -232,27 +235,6 @@ class OrderEntity {
         "${LanguageProvider.translate('rent_periods', rentPeriodKey)}";
   }
 
-  DateTime get dateTo {
-    final startDate = convertStringToDateTime(date)!;
-    if (type == 'month') {
-      // add months, handling year rollover and day-overflow (e.g. Jan 31 + 1 month)
-      final targetMonth = startDate.month + duration;
-      final targetYear = startDate.year + (targetMonth - 1) ~/ 12;
-      final normalizedMonth = ((targetMonth - 1) % 12) + 1;
-      final lastDayOfTargetMonth = DateTime(
-        targetYear,
-        normalizedMonth + 1,
-        0,
-      ).day;
-      final targetDay = startDate.day > lastDayOfTargetMonth
-          ? lastDayOfTargetMonth
-          : startDate.day;
-      return DateTime(targetYear, normalizedMonth, targetDay);
-    } else {
-      // 'day' (or default)
-      return startDate.add(Duration(days: duration));
-    }
-  }
 }
 
 class TripDetailsEntity {

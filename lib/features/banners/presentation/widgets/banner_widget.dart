@@ -27,21 +27,21 @@ class BannerWidget extends StatelessWidget {
       children: [
         CarouselSlider(
           items: provider.data!.map((item) {
-            return InkWell(
-              onTap: () {
-                if (item.url != null) {
-                  ContactHelper.launchLink(item.url!);
-                } else if (item.carId != null) {
-                  context.read<CarDetailsProvider>().goToPage({
-                    'car_id': item.carId,
-                  });
-                }
-              },
-              child: Container(
-                width: 1.sw,
-                padding: EdgeInsets.symmetric(horizontal: 0.02.sw),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
+            return Container(
+              width: 1.sw,
+              padding: EdgeInsets.symmetric(horizontal: 0.02.sw),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: InkWell(
+                  onTap: () {
+                    if (item.url != null) {
+                      ContactHelper.launchLink(item.url!);
+                    } else if (item.carId != null) {
+                      context.read<CarDetailsProvider>().goToPage({
+                        'car_id': item.carId,
+                      });
+                    }
+                  },
                   child: CachedNetworkImage(
                     imageUrl: item.image,
                     fit: BoxFit.cover,

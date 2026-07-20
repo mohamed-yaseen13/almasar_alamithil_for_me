@@ -20,7 +20,7 @@ class CarNameRowWidget extends StatelessWidget {
           maxLines: 1,
         ),
         Spacer(),
-        CarRateWidget(rate: car.rate.toString()),
+        if((car.rate??0)>0)CarRateWidget(rate: car.rate.toString()),
       ],
     );
   }

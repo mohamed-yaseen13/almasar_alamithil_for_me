@@ -83,8 +83,8 @@ class ApiHandel {
 
       log('GET STATUS: ${response.statusCode}');
       log('GET DATA TYPE: ${response.data.runtimeType}');
-      log('GET DATA: ${response.data}');
-      log('FULL URL: ${response.requestOptions.uri}');
+      // log('GET DATA: ${response.data}');
+      // log('FULL URL: ${response.requestOptions.uri}');
 
       if (response.statusCode == 200 && response.data['code'] == 200) {
         return Right(response);
@@ -125,7 +125,7 @@ class ApiHandel {
 
       log('STATUS: ${response.statusCode}');
       log('DATA TYPE: ${response.data.runtimeType}');
-      log('DATA: ${response.data}');
+      // log('DATA: ${response.data}');
 
       Provider.of<ProgressProvider>(
         Constants.globalContext(),

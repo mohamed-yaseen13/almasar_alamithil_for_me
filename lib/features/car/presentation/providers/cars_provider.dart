@@ -18,7 +18,7 @@ class CarsProvider extends ChangeNotifier {
 
   List<CarEntity>? data;
 
-  Map? inputs;
+  Map<String,dynamic>? inputs;
   Timer? timer;
 
   void clear() {

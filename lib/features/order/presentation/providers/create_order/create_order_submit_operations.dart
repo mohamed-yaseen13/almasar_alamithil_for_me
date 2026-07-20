@@ -4,6 +4,8 @@ import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/widgets/payment_online_page.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
@@ -14,6 +16,8 @@ import 'package:almasar_alamithil/features/order/presentation/providers/order_su
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_methods_list_widget.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
+import '../../../../car/domain/entities/car_entity.dart';
+import '../../../../car/presentation/providers/car_details_provider.dart';
 
 extension CreateOrderSubmitOperations on CreateOrderProvider {
   void submitCreatingOrder() async {
@@ -75,7 +79,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (paymentMethodProvider.selectedEntity == null) {
         return;
       }
-
+      CarEntity car = Constants.globalContext().read<CarDetailsProvider>().data!;
       // create order
       Map<String, dynamic> data = {};
       data['car_id'] = car.id;
@@ -104,6 +108,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
   }
 
   Future<void> createOrder(Map<String, dynamic> inputs) async {
+
     loading();
     final result = await useCase.createOrder(inputs);
     navPopLoading();
@@ -112,14 +117,31 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
         showToast(l.message!);
       },
       (r) {
-        successDialog(
-          msg: "success_reservation",
-          then: () {
-            Constants.globalContext().read<OrderSummaryProvider>().goToPage({
-              "reservation_id": r,
-            });
-          },
-        );
+        if(inputs['payment_method']!='wallet'){
+          navP(
+            PaymentOnlinePage(url: 'payment/${inputs['total']}/reservation_$r'),
+            then: (val) async {
+              if (val == 'paid') {
+                successCreateOrder(r);
+              } else if (val == 'filed') {
+                showToast(LanguageProvider.translate('error', 'error'));
+              }
+            },
+          );
+        }else{
+          successCreateOrder(r);
+        }
+
+      },
+    );
+  }
+  void successCreateOrder(int id){
+    successDialog(
+      msg: "success_reservation",
+      then: () {
+        Constants.globalContext().read<OrderSummaryProvider>().goToPage({
+          "reservation_id": id,
+        });
       },
     );
   }

@@ -40,7 +40,7 @@ class OrderModel extends OrderEntity {
     required super.station,
     required super.address,
     required super.branch,
-    required super.rate,
+    required super.rate, required super.startAt, required super.endAt,
   });
 
   factory OrderModel.fromJson(Map json) {
@@ -95,6 +95,8 @@ class OrderModel extends OrderEntity {
       total: convertDataToNum(json['total']),
       paymentMethod: json['payment_method'],
       paid: convertDataToBool(json['paid']),
+      startAt: DateTime.parse(json['start_at']),
+      endAt: DateTime.parse(json['end_at']),
       status: OrderStatus.getFromString(json['status']),
       extendDuration: convertStringToIntNull(json['extend_duration']),
       extraPrice: convertDataToNumNull(json['extra_price']),

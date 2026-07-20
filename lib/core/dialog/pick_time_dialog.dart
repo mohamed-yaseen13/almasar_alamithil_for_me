@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../constants/constants.dart';
 import '../helper_function/convert.dart';
 
-Future<String?> selectTime([String? time]) async {
+Future<String?> selectTime({String? time}) async {
   TimeOfDay selectedTime;
   if (time != null) {
     selectedTime = TimeOfDay(
@@ -24,7 +24,4 @@ Future<String?> selectTime([String? time]) async {
   return convertTimeOfDayToString(pickedTime);
 }
 
-Future<String?> pickTime() async {
-  String? from = await selectTime(null);
-  return from;
-}
+

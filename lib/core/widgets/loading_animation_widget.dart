@@ -18,17 +18,19 @@ class LoadingAnimationWidget extends StatelessWidget {
   final String gif;
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Lottie.asset(gif, fit: BoxFit.cover, width: width, height: height),
-        SizedBox(height: .05.sh),
-        Text(
-          LanguageProvider.translate("global", "loading"),
-          style: context.text.bodyMedium,
-        ),
-      ],
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Lottie.asset(gif, fit: BoxFit.cover, width: width, height: height),
+          SizedBox(height: .05.sh),
+          Text(
+            LanguageProvider.translate("global", "loading"),
+            style: context.text.bodyMedium,
+          ),
+        ],
+      ),
     );
   }
 }

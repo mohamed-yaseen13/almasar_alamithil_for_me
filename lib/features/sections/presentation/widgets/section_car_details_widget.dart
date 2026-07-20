@@ -30,7 +30,7 @@ class SectionCarDetailsWidget extends StatelessWidget {
                 style: context.text.titleMedium!.copyWith(fontSize: 12.sp),
               ),
               Spacer(),
-              CarRateWidget(rate: car.rate.toString()),
+              if((car.rate??0)>0)CarRateWidget(rate: car.rate.toString()),
             ],
           ),
           SizedBox(height: 12.h),

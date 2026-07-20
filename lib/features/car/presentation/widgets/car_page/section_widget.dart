@@ -41,7 +41,7 @@ class SectionWidget extends StatelessWidget {
                 color: Color(0xFF000000).withAlpha(20),
                 blurRadius: 2.r,
                 spreadRadius: 0,
-                offset: Offset(0.w, 1.h),
+                offset: Offset(0.w, 2.h),
               ),
             ],
           ),

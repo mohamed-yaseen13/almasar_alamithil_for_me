@@ -32,11 +32,12 @@ class SearchedCarsListWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SearchedHeaderRowWidget(carsCount: provider.data!.length),
+              SizedBox(height: 8.h),
               Wrap(
                 spacing: 12.w,
                 runSpacing: 16.h,
                 children: List.generate(provider.data!.length, (index) {
-                  return CarWidget(car: provider.data![index]);
+                  return CarWidget(car: provider.data![index],extraData: provider.inputs!,);
                 }),
               ),
             ],

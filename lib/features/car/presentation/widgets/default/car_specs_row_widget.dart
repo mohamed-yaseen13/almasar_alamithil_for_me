@@ -17,32 +17,38 @@ class CarSpecsRowWidget extends StatelessWidget {
     final provider = context.watch<FavoriteProvider>();
 
     final specs = car.features.where((e) => e.isOption == false).toList();
-    return Row(
-      children: [
-        Expanded(
-          child: Wrap(
-            spacing: 4.w,
-            runSpacing: 4.h,
-            children: List.generate(min(specs.length, 2), (index) {
-              return CarSpecWidget(spec: specs[index]);
-            }),
+    return SizedBox(
+      height: 15.h,
+      child: Row(
+        children: [
+          Expanded(
+            child: FittedBox(
+              alignment: AlignmentDirectional.centerStart,
+              child: Row(
+                spacing: 4.w,
+                // runSpacing: 4.h,
+                children: List.generate(min(specs.length, 2), (index) {
+                  return CarSpecWidget(spec: specs[index]);
+                }),
+              ),
+            ),
           ),
-        ),
-        InkWell(
-          onTap: () {
-            provider.toggleFavorite(car);
-          },
-          child: Icon(
-            provider.favoriteIds.contains(car.id)
-                ? Icons.favorite
-                : Icons.favorite_border,
-            color: provider.favoriteIds.contains(car.id)
-                ? Colors.red
-                : Colors.black,
-            size: 12.sp,
+          InkWell(
+            onTap: () {
+              provider.toggleFavorite(car);
+            },
+            child: Icon(
+              provider.favoriteIds.contains(car.id)
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+              color: provider.favoriteIds.contains(car.id)
+                  ? Colors.red
+                  : Colors.black,
+              size: 20,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -4,9 +4,14 @@ import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../../core/helper_function/navigation.dart';
+import '../../../../settings/presentation/pages/webview_page.dart';
 
 class LoginFormWidget extends StatelessWidget {
   const LoginFormWidget({super.key});
@@ -33,9 +38,15 @@ class LoginFormWidget extends StatelessWidget {
               ),
               SizedBox(width: 12.w),
               Text(LanguageProvider.translate('auth', 'accept'), style: style),
-              Text(
-                LanguageProvider.translate('auth', 'terms'),
-                style: style!.copyWith(color: context.colors.primary),
+              InkWell(
+                onTap: (){
+                  SettingsEntity settings = context.read<SettingsProvider>().data!;
+                  navP(WebViewPage(title: 'terms', link: settings.termsLink!));
+                },
+                child: Text(
+                  LanguageProvider.translate('auth', 'terms'),
+                  style: style!.copyWith(color: context.colors.primary),
+                ),
               ),
             ],
           ),

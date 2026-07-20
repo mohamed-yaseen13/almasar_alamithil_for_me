@@ -96,11 +96,11 @@ extension AddressSubmitOperations on AddressProvider {
         showToast(l.message!);
       },
       (r) {
+        addEditAddress(r);
         successDialog(
           msg: "success_address",
           then: () {
             navPop();
-            refresh();
           },
         );
       },
@@ -120,7 +120,8 @@ extension AddressSubmitOperations on AddressProvider {
       },
       (r) {
         navPop();
-        refresh();
+        deleteAddressList(addressId);
+        successDialog();
       },
     );
   }

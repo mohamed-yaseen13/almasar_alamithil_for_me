@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import '../constants/constants.dart';
 
-Future<DateTime?> selectDate([DateTime? initialDate]) async {
+Future<DateTime?> selectDate({DateTime? initialDate,DateTime? firstDate,DateTime? lastDate}) async {
   DateTime initial = initialDate ?? DateTime.now();
 
   DateTime? pickedDate = await showDatePicker(
     context: Constants.globalContext(),
     initialDate: initial,
-    firstDate: DateTime(2000),
+    firstDate: firstDate??DateTime(2000),
     lastDate: DateTime(2100),
   );
 
@@ -17,6 +17,4 @@ Future<DateTime?> selectDate([DateTime? initialDate]) async {
   return pickedDate;
 }
 
-Future<DateTime?> pickDate([DateTime? initialDate]) async {
-  return await selectDate(initialDate);
-}
+

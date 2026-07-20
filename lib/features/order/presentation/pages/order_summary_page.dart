@@ -18,18 +18,26 @@ class OrderSummaryPage extends StatelessWidget {
       child: Scaffold(
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 18.w),
-          child: SingleChildScrollView(
-            child: Column(
-              spacing: 24.h,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OrderSummaryHeaderWidget(),
-                OrderSummaryCarWidget(car: order.car),
-                TripDetailsListWidget(order: order),
-                OrderSummaryPaymentMethodsListWidget(order: order),
-                OrderSummaryPaymentWidget(order: order),
-              ],
-            ),
+          child: Column(
+            spacing: 24.h,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              OrderSummaryHeaderWidget(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    spacing: 24.h,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      OrderSummaryCarWidget(car: order.car),
+                      TripDetailsListWidget(order: order),
+                      // OrderSummaryPaymentMethodsListWidget(order: order),
+                      OrderSummaryPaymentWidget(order: order),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

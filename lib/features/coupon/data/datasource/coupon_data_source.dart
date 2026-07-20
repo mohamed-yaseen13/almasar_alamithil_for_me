@@ -7,7 +7,7 @@ class CouponDataSource {
   Future<Either<DioException, CouponModel>> getCoupon(
     Map<String, dynamic> data,
   ) async {
-    var response = await ApiHandel.getInstance.post('get_coupon', data);
+    var response = await ApiHandel.getInstance.post('user/get_coupon', data);
 
     return response.fold((l) => Left(l), (r) {
       return Right(CouponModel.fromJson(r.data['data']));

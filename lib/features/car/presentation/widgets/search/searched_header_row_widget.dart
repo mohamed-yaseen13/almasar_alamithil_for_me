@@ -17,13 +17,13 @@ class SearchedHeaderRowWidget extends StatelessWidget {
           LanguageProvider.translate('search', 'search_results'),
           style: context.text.headlineLarge,
         ),
-        Text(
-          "${carsCount.toString()} ${LanguageProvider.translate('search', 'availabe_cars')}",
-          style: context.text.bodyMedium!.copyWith(
-            fontSize: 12.sp,
-            color: Color(0xFF444650),
-          ),
-        ),
+        // Text(
+        //   "${carsCount.toString()} ${LanguageProvider.translate('search', 'availabe_cars')}",
+        //   style: context.text.bodyMedium!.copyWith(
+        //     fontSize: 12.sp,
+        //     color: Color(0xFF444650),
+        //   ),
+        // ),
       ],
     );
   }

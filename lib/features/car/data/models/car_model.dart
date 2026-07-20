@@ -72,7 +72,7 @@ class CarModel extends CarEntity {
       km: convertStringToInt(json['km']),
       type: json['type'],
       price: convertDataToNum(json['price']),
-      offerPrice: convertDataToNum(json['offer_price']),
+      offerPrice: convertDataToNumNull(json['offer_price']),
       rate: convertDataToNum(json['rate']),
       isFavorited: isFavorite,
       finalPrice: convertDataToNum(json['final_price']),

@@ -9,6 +9,9 @@ import 'package:almasar_alamithil/features/order/presentation/providers/order_de
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../car/domain/entities/car_entity.dart';
+import '../../../../car/presentation/providers/car_details_provider.dart';
+
 class RentPeriodProvider extends ChangeNotifier
     implements DropDownClass<RentPeriodEntity> {
   RentPeriodEntity? selectedPeriod;
@@ -62,7 +65,8 @@ class RentPeriodProvider extends ChangeNotifier
   @override
   List<RentPeriodEntity>? list() {
     if (Constants.globalContext().read<OrderDetailsProvider>().data == null) {
-      return Constants.globalContext().read<CreateOrderProvider>().car.type ==
+      CarEntity car = Constants.globalContext().read<CarDetailsProvider>().data!;
+      return car.type ==
               'day'
           ? periods
           : periods2;

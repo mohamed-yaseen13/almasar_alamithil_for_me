@@ -23,6 +23,9 @@ class CarDetailsProvider extends ChangeNotifier {
   final CarUseCases useCase;
   CarDetailsProvider(this.useCase);
 
+
+  bool get isStation => inputs?.containsKey('station')??false;
+
   void clear() {
     isError = false;
     data = null;
@@ -45,13 +48,11 @@ class CarDetailsProvider extends ChangeNotifier {
   void goToPage([Map<String, dynamic>? inputs]) async {
     amIInCarPage = true;
     this.inputs = inputs;
-    await refresh();
+    refresh();
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
-    Constants.globalContext().read<CreateOrderProvider>().initInputs2();
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
-    Constants.globalContext().read<CreateOrderProvider>().car = data!;
-    navP(CarPage(car: data!));
+    navP(CarPage());
   }
 
   Future<dynamic> refresh() async {

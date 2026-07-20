@@ -32,7 +32,7 @@ extension CreateOrderOperations on CreateOrderProvider {
           child: SvgWidget(svg: AppImages.dateIcon),
         ),
         onTap: () async {
-          final value = await pickDate(deliveryDate);
+          final value = await selectDate(initialDate: deliveryDate,firstDate: DateTime.now());
           if (value == null) return;
           deliveryDate = value;
           orderInputs
@@ -70,9 +70,6 @@ extension CreateOrderOperations on CreateOrderProvider {
         validator: (value) => validateRentPeriod(value),
       ),
     ];
-  }
-
-  void initInputs2() {
     orderInputs2 = [
       TextFieldModel(
         key: 'delivery_time',
@@ -87,21 +84,23 @@ extension CreateOrderOperations on CreateOrderProvider {
           child: SvgWidget(svg: AppImages.timeIcon),
         ),
         onTap: () async {
-          final result = await pickTime();
+          final result = await selectTime(time: deliveryTimeRaw);
           if (result == null) return;
           deliveryTimeRaw = result;
           deliveryTime = convertStringToTime(result);
           orderInputs2
-                  .firstWhere((e) => e.key == 'delivery_time')
-                  .controller
-                  .text =
-              deliveryTime!;
+              .firstWhere((e) => e.key == 'delivery_time')
+              .controller
+              .text =
+          deliveryTime!;
           rebuild();
         },
         validator: (value) => validateDeliveryTime(value),
       ),
     ];
   }
+
+
 
   void reset() {
     isAcceptTerms = false;
@@ -110,7 +109,7 @@ extension CreateOrderOperations on CreateOrderProvider {
     deliveryTimeRaw = null;
     Constants.globalContext().read<RentPeriodProvider>().reset();
     subtotal = 0;
-    discout = 0;
+    discount = 0;
     tax = 0;
     total = 0;
     totalPerDay = 0;

@@ -14,7 +14,7 @@ class NotificationPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBarWidget(title: 'notifications'),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 10.w,vertical: .04.sh),
         child: RefreshIndicator(
           onRefresh: () async {
             notificationProvider.refresh();
@@ -25,7 +25,7 @@ class NotificationPage extends StatelessWidget {
             child: Builder(
               builder: (context) {
                 if (notificationProvider.notifications == null) {
-                  return CircularProgressIndicator();
+                  return Center(child: CircularProgressIndicator());
                   //  return const Center(child: LoadingAnimationWidget(gif: AppLottie.loading));
                 } else if (notificationProvider.notifications!.isEmpty) {
                   // return const EmptyAnimationWidget(

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../providers/cars_provider.dart';
+
 class CarsListWidget extends StatelessWidget {
   const CarsListWidget({super.key});
 
@@ -23,7 +25,9 @@ class CarsListWidget extends StatelessWidget {
             spacing: 12.h,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SeeAllWidget(text: 'default_cars'),
+              SeeAllWidget(text: 'default_cars',onTap: (){
+                context.read<CarsProvider>().goToPage({'type': 'day'});
+              },),
               Wrap(
                 spacing: 12.w,
                 runSpacing: 16.h,

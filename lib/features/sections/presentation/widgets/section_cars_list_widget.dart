@@ -3,6 +3,9 @@ import 'package:almasar_alamithil/features/sections/domain/entities/section_enti
 import 'package:almasar_alamithil/features/sections/presentation/widgets/section_car_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+import '../../../car/presentation/providers/cars_provider.dart';
 
 class SectionCarsListWidget extends StatelessWidget {
   final SectionEntity section;
@@ -13,7 +16,9 @@ class SectionCarsListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SeeAllWidget(text: section.name),
+        SeeAllWidget(text: section.name,onTap: (){
+          context.read<CarsProvider>().goToPage({'section_id': section.id});
+        },),
         SizedBox(height: 12.h),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
