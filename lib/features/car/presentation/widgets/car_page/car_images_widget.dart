@@ -1,3 +1,5 @@
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/widgets/imgs_preview_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -22,11 +24,16 @@ class CarImagesWidget extends StatelessWidget {
         itemCount: car.images.length,
         onPageChanged: carDetailsProvider.onPageChanged,
         itemBuilder: (context, index) {
-          return CachedNetworkImage(
-            imageUrl: car.images[index].image,
-            width: double.infinity,
-            height: 236.h,
-            fit: BoxFit.cover,
+          return InkWell(
+            onTap: (){
+              navP(ImagesPreviewWidget(images: car.images,index: index,));
+            },
+            child: CachedNetworkImage(
+              imageUrl: car.images[index].image,
+              width: double.infinity,
+              height: 236.h,
+              fit: BoxFit.cover,
+            ),
           );
         },
       ),

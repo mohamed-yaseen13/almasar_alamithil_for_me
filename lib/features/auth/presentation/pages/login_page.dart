@@ -10,6 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/Theme/app_theme.dart';
+import '../../../language/presentation/provider/language_provider.dart';
+
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
@@ -21,10 +24,16 @@ class LoginPage extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w),
       child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            LanguageProvider.translate('auth', 'hi'),
+            style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
+          ),
+        ),
         body: SingleChildScrollView(
           child: Column(
             children: [
-              SizedBox(height: 64.h),
+              SizedBox(height: 14.h),
               LoginWelcomeWidget(),
               LoginFormWidget(),
             ],

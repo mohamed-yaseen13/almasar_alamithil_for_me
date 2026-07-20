@@ -29,6 +29,6 @@ class LoginProvider extends ChangeNotifier {
 
   void goTo() {
     initLoginInputs();
-    navPARU(LoginPage());
+    navP(LoginPage());
   }
 }

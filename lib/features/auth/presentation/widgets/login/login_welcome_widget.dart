@@ -9,22 +9,22 @@ class LoginWelcomeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Stack(
       children: [
-        Text(
-          LanguageProvider.translate('auth', 'hi'),
-          style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
+        Column(
+          children: [
+            Text(
+              LanguageProvider.translate('auth', 'enter_phone'),
+              style: context.text.bodyMedium!.copyWith(
+                color: Color(0xFF444444),
+                fontSize: 16.sp,
+              ),
+            ),
+            SizedBox(height: 24.h),
+            LogoWidget(width: 185.w, height: 170.h),
+          ],
         ),
-        SizedBox(height: 18.h),
-        Text(
-          LanguageProvider.translate('auth', 'enter_phone'),
-          style: context.text.bodyMedium!.copyWith(
-            color: Color(0xFF444444),
-            fontSize: 16.sp,
-          ),
-        ),
-        SizedBox(height: 24.h),
-        LogoWidget(width: 185.w, height: 170.h),
+
       ],
     );
   }

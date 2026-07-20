@@ -128,6 +128,7 @@ class AppImages {
   static const String orderCar5 = 'assets/images/order/car5.png';
 
   // Settings
+  static const String supportIcon = "assets/icons/settings/support.svg";
   static const String profileIcon = "assets/icons/settings/profile_icon.svg";
   static const String branchesIcon = "assets/icons/settings/branches_icon.svg";
   static const String walletSettingsIcon =
@@ -178,4 +179,8 @@ class AppImages {
       "assets/icons/question/delivery_period_icon.svg";
   static const String paymentMethodsIcon =
       "assets/icons/question/payment_methods_icon.svg";
+
+
+  static const String addTicket = 'assets/images/settings/add_ticket.png';
+  static const String addIcon = 'assets/images/settings/tickets.svg';
 }

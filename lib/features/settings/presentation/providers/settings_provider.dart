@@ -1,18 +1,22 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
+import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/profile_setting_entity.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
 import 'package:almasar_alamithil/features/settings/domain/usecases/settings_use_cases.dart';
 import 'package:almasar_alamithil/features/settings/presentation/pages/webview_page.dart';
+import 'package:almasar_alamithil/features/tickets/presentation/provider/tickets_provider.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -59,7 +63,9 @@ class SettingsProvider extends ChangeNotifier {
         icon: AppImages.profileIcon,
         name: 'profile',
         onTap: () {
-          context.read<ProfileProvider>().goTo(text: 'profile');
+          checkGuest((){
+            context.read<ProfileProvider>().goTo(text: 'profile');
+          });
         },
       ),
       if (data?.showBranches ?? false)
@@ -74,14 +80,30 @@ class SettingsProvider extends ChangeNotifier {
         icon: AppImages.walletSettingsIcon,
         name: 'wallet',
         onTap: () {
-          context.read<WalletProvider>().goToPage({'page': 1});
+          checkGuest((){
+            context.read<WalletProvider>().goToPage({'page': 1});
+          });
+
         },
       ),
       ProfileSettingEntity(
         icon: AppImages.addressIcon,
         name: 'address',
         onTap: () {
-          context.read<AddressProvider>().goToPage();
+          checkGuest((){
+            context.read<AddressProvider>().goToPage();
+          });
+
+        },
+      ),
+      ProfileSettingEntity(
+        icon: AppImages.supportIcon,
+        name: 'support',
+        onTap: () {
+          checkGuest((){
+            context.read<TicketsProvider>().goToTicketsPage();
+          });
+
         },
       ),
       ProfileSettingEntity(
@@ -99,7 +121,7 @@ class SettingsProvider extends ChangeNotifier {
         },
       ),
       ProfileSettingEntity(
-        icon: AppImages.usIcon,
+        icon: AppImages.privacyIcon,
         name: 'terms',
         onTap: () {
           navP(WebViewPage(title: 'terms', link: data!.termsLink!));
@@ -114,13 +136,16 @@ class SettingsProvider extends ChangeNotifier {
       ),
       ProfileSettingEntity(
         icon: AppImages.logoutIcon,
-        name: 'logout',
+        name: !ProfileProvider.isLogin?'login':'logout',
         onTap: () async {
-          if (!ProfileProvider.isLogin) return;
+          if (!ProfileProvider.isLogin){
+            context.read<LoginProvider>().goTo();
+            return;
+          }
           await bottomSheetDialog(LogoutBottomSheet());
         },
       ),
-      ProfileSettingEntity(
+      if (ProfileProvider.isLogin)ProfileSettingEntity(
         icon: AppImages.deleteAccountIcon,
         name: 'delete_account',
         onTap: () async {

@@ -35,6 +35,7 @@
     "delete_account": "حذف السحاب"
   },
   "buttons": {
+    "start_chat": "بدء المحادثة",
     "start_now": "ابدأ الان",
     "skip": "تخطي",
     "login": "تسجيل الدخول",
@@ -108,6 +109,11 @@
     "address": "العناوين المحفوظه",
     "address_details": "تفاصيل العنوان",
     "questions": "الاسئله الشائعه"
+  },
+  "empty": {
+    "no_notifications": "لا توجد اشعارات",
+    "no_orders": "لا توجد طلبات حتى الآن",
+    "no_data": "لا توجد بيانات"
   },
   "nav_bar": {
     "home": "الرئيسيه",
@@ -221,7 +227,12 @@
     "phone": "رقم الهاتف",
     "full_name": "الاسم بالكامل",
     "email": "البريد الالكتروني",
-    "share_your_opinion": "شاركنا رأيك..."
+    "share_your_opinion": "شاركنا رأيك...",
+    "problem_type": "نوع المشكلة",
+    "important": "الأولوية",
+    "reason_id": "رقم المشكلة (اختياري)",
+    "title": "عنوان المشكلة",
+    "description": "وصف ..."
   },
   "payment": {
     "apple_pay": "ابل باي",
@@ -313,6 +324,7 @@
     "fast": "سريع الاستجابة"
   },
   "settings": {
+    "support": "الدعم",
     "profile": "تعديل الحساب",
     "branches": "فروعنا",
     "wallet": "المحفظة",
@@ -322,6 +334,7 @@
     "terms": "الشروط والاحكام",
     "questions": "الاسئله الشائعه",
     "logout": "تسجيل الخروج",
+    "login": "تسجيل دخول",
     "delete_account": "حذف الحساب"
   },
   "branch": {
@@ -376,5 +389,21 @@
     "success_transaction": "تم الدفع بنجاح",
     "success_reservation_extend": "تم تمديد مدة الحجز بنجاح",
     "success_address": "تم حفظ العنوان بنجاح"
+  },
+  "ticket": {
+    "ticket_number": "رقم التذكرة: *id*",
+    "ticket_category": "الفئة: *cat*",
+    "ticket_date": "تاريخ التذكرة: *date*",
+    "tickets": "التذاكر",
+    "support_ticket": "تذكرة الدعم",
+    "add_ticket": "إضافة تذكرة",
+    "low": "أولوية منخفضة",
+    "medium": "أولوية متوسطة",
+    "high": "أولوية عالية",
+    "in_progress": "قيد التقدم",
+    "wait_for_user": "في انتظار المستخدم",
+    "closed": "مغلق",
+    "pending": "معلق",
+    "completed": "مكتمل"
   }
 }

@@ -43,6 +43,11 @@ import 'core/models/progress_provider.dart';
 import 'features/language/presentation/provider/language_provider.dart';
 import 'features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'features/splash/presentation/providers/splash_provider.dart';
+import 'features/tickets/presentation/provider/add_ticket_provider.dart';
+import 'features/tickets/presentation/provider/important_ticket_values_provider.dart';
+import 'features/tickets/presentation/provider/ticket_message_provider.dart';
+import 'features/tickets/presentation/provider/tickets_category_provider.dart';
+import 'features/tickets/presentation/provider/tickets_provider.dart';
 
 class AppProviders extends StatelessWidget {
   const AppProviders({super.key, required this.child, required this.language});
@@ -94,6 +99,11 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AreasProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => DriverProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => NotificationProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => AddTicketProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => ImportantTicketValuesProvider()),
+        ChangeNotifierProvider(create: (_) => TicketMessageProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => TicketsCategoryProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => TicketsProvider(sl.get())),
       ],
       child: child,
     );

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/helper_function/api.dart';
+import '../../../../core/helper_function/navigation.dart';
 import '../../../../core/helper_function/prefs.dart';
+import '../../../splash/presentation/pages/splash_page.dart';
 import '../../domain/use_cases/translate_text.dart';
 import 'dart:ui' as ui;
 
@@ -62,6 +64,10 @@ class LanguageProvider extends ChangeNotifier {
       language: language.languageCode,
     );
     notifyListeners();
+    afterChangeLanguage();
+  }
+  Future afterChangeLanguage() async {
+    navPARU(const SplashPage());
   }
 
   void setLanguage(Locale locale, {bool rebuild = true}) {

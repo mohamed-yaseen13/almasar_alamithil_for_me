@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/prefs.dart';
@@ -52,8 +53,12 @@ class NavBarProvider extends ChangeNotifier {
     if (currentIndex == index) {
       return;
     }
-    currentIndex = index;
 
+    if([1,2].contains(index)&&!ProfileProvider.isLogin){
+      showGuestDialog();
+      return;
+    }
+    currentIndex = index;
     if (index == 1) {
       Constants.globalContext().read<FavoriteProvider>().goToPage({'page': 1});
     }

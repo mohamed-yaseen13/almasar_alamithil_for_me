@@ -65,6 +65,11 @@ import 'package:almasar_alamithil/features/zone/domain/repositories/zone_repo.da
 import 'package:almasar_alamithil/features/zone/domain/usecases/zone_use_cases.dart';
 import 'package:get_it/get_it.dart';
 
+import 'features/tickets/data/datasources/remote_tickets_data_source.dart';
+import 'features/tickets/data/repositories/tickets_repo_impl.dart';
+import 'features/tickets/domain/repositories/tickets_repository.dart';
+import 'features/tickets/domain/usecases/tickets_use_case.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initializeDependencies() async {
@@ -150,4 +155,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<NotificationDataSource>(NotificationDataSource());
   sl.registerSingleton<NotificationRepo>(NotificationRepoImpl(sl.get()));
   sl.registerSingleton<NotificationUseCases>(NotificationUseCases(sl.get()));
+
+  // tickets
+  sl.registerSingleton<RemoteTicketsDataSource>(RemoteTicketsDataSource(sl.get()));
+  sl.registerSingleton<TicketsRepository>(TicketsRepoImpl(sl.get()));
+  sl.registerSingleton<TicketsUseCase>(TicketsUseCase(sl.get()));
 }
