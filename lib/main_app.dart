@@ -8,7 +8,7 @@ import 'core/constants/constants.dart';
 import 'core/models/progress_provider.dart';
 import 'features/language/domain/entities/app_localizations.dart';
 import 'features/language/presentation/provider/language_provider.dart';
-import 'features/splash_screen/presentation/pages/splash_page.dart';
+import 'features/splash/presentation/pages/splash_page.dart';
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
