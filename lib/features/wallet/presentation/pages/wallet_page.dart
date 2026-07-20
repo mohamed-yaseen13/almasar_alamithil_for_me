@@ -15,7 +15,7 @@ class WalletPage extends StatelessWidget {
         .watch<ProfileProvider>()
         .userEntity!
         .wallet
-        .toString();
+        .toStringAsFixed(2);
 
     return Scaffold(
       appBar: AppBarWidget(title: 'wallet'),

@@ -9,7 +9,7 @@ import 'custom_alert_dialog.dart';
 
 void showGuestDialog() {
   customAlertDialog(
-    image: AppImages.logo,
+    // image: AppImages.logo,
     title: 'must_login',
     content: 'must_login_first',
     cancel: 'cancel',

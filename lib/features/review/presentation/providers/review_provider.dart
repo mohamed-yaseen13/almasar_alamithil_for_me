@@ -8,10 +8,10 @@ import 'package:almasar_alamithil/features/review/presentation/providers/review_
 import 'package:flutter/material.dart';
 
 class ReviewProvider extends ChangeNotifier {
-  int overAllRate = 0;
-  int cleanRate = 0;
-  int dateRate = 0;
-  int qualityRate = 0;
+  double overAllRate = 0;
+  double cleanRate = 0;
+  double dateRate = 0;
+  double qualityRate = 0;
 
   List<ReviewTabEntity> tabs = [
     ReviewTabEntity(id: 0, name: 'perfect'),

@@ -36,11 +36,11 @@ class AddressPage extends StatelessWidget {
             } else {
               return SingleChildScrollView(
                 child: Column(
-                  spacing: 24.h,
+                  spacing: 0.h,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: List.generate(provider.data!.length, (index) {
                     return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
                       child: AddressWidget(entity: provider.data![index]),
                     );
                   }),

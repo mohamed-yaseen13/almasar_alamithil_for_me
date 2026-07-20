@@ -41,10 +41,10 @@ class FaqCategoriesListWidget extends StatelessWidget {
     return Column(
       spacing: 24.h,
       children: [
-        Text(
-          LanguageProvider.translate('question', 'help'),
-          style: context.text.titleMedium,
-        ),
+        // Text(
+        //   LanguageProvider.translate('question', 'help'),
+        //   style: context.text.titleMedium,
+        // ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(

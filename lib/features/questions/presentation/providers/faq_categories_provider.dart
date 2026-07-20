@@ -31,6 +31,9 @@ class FaqCategoriesProvider extends ChangeNotifier {
       (r) {
         data ??= [];
         data!.addAll(r);
+        if(data!.isNotEmpty){
+          onSelect(data!.first);
+        }
       },
     );
     notifyListeners();

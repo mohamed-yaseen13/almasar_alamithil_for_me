@@ -14,11 +14,14 @@ class OrderCarAndStatusRowWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        CachedNetworkImage(
-          imageUrl: order.car.image!.image,
-          width: 60.w,
-          height: 80.h,
-          fit: BoxFit.cover,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: CachedNetworkImage(
+            imageUrl: order.car.image!.image,
+            width: 60.w,
+            height: 60.w,
+            fit: BoxFit.cover,
+          ),
         ),
         SizedBox(width: 8.w),
         Column(

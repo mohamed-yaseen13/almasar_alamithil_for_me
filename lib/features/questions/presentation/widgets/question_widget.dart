@@ -6,18 +6,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-class QuestionWidget extends StatelessWidget {
+class QuestionWidget extends StatefulWidget {
   final FaqEntity question;
 
-  const QuestionWidget({super.key, required this.question});
+  QuestionWidget({super.key, required this.question});
+
+  @override
+  State<QuestionWidget> createState() => _QuestionWidgetState();
+}
+
+class _QuestionWidgetState extends State<QuestionWidget> {
+  final ExpansibleController controller = ExpansibleController();
 
   @override
   Widget build(BuildContext context) {
-    final questoinProvider = context.read<FaqCategoriesProvider>();
+    // final questoinProvider = context.read()<FaqCategoriesProvider>();
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
-        questoinProvider.showAnswer(question);
+        // questoinProvider.showAnswer(question);
+        if (controller.isExpanded) {
+          controller.collapse();
+        } else {
+          controller.expand();
+        }
+        setState(() {
+
+        });
       },
       child: Container(
         decoration: BoxDecoration(
@@ -25,9 +40,15 @@ class QuestionWidget extends StatelessWidget {
           border: Border.all(color: Color(0xFFD9D9D9)),
         ),
         child: ExpansionTile(
-          initiallyExpanded: question.isExpanded,
+          controller: controller,
+
+          initiallyExpanded: false,
+
           onExpansionChanged: (value) {
-            questoinProvider.showAnswer(question);
+            setState(() {
+
+            });
+            // questoinProvider.showAnswer(question);
           },
           childrenPadding: EdgeInsetsDirectional.only(
             end: 16.w,
@@ -35,17 +56,17 @@ class QuestionWidget extends StatelessWidget {
             bottom: 16.h,
           ),
           trailing: Icon(
-            question.isExpanded ? Icons.remove : Icons.add,
+            controller.isExpanded ? Icons.remove : Icons.add,
             size: 18.sp,
             color: context.colors.primary,
           ),
           title: Text(
-            LanguageProvider.translate('question', question.question),
+            LanguageProvider.translate('question', widget.question.question),
             style: context.text.titleMedium!.copyWith(fontSize: 14.sp),
           ),
           children: [
             Text(
-              LanguageProvider.translate('question', question.answer),
+              LanguageProvider.translate('question', widget.question.answer),
               style: context.text.bodyMedium!.copyWith(
                 color: Color(0xFF757575),
               ),

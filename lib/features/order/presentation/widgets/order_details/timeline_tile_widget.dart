@@ -12,9 +12,11 @@ class TimelineTileWidget extends StatelessWidget {
   final StepEntity step;
   final int index;
   final OrderEntity order;
+  final Color? color;
 
   const TimelineTileWidget({
     super.key,
+    this.color,
     required this.step,
     required this.index,
     required this.order,
@@ -29,13 +31,13 @@ class TimelineTileWidget extends StatelessWidget {
       isLast: index == orderStatusProvider.steps.length - 1,
       beforeLineStyle: LineStyle(
         color: step.id <= order.status.index + 1
-            ? context.colors.primary
+            ? color??context.colors.primary
             : Color(0xffD9D9D9),
         thickness: 2.w,
       ),
       afterLineStyle: LineStyle(
         color: index < order.status.index + 1
-            ? context.colors.primary
+            ? color??context.colors.primary
             : Color(0xffD9D9D9),
         thickness: 2.w,
       ),
@@ -46,7 +48,7 @@ class TimelineTileWidget extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: step.id <= order.status.index + 1
-                ? context.colors.primary
+                ? color??context.colors.primary
                 : Color(0xffE8E8E8),
           ),
           child: step.id <= order.status.index + 1

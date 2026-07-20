@@ -25,7 +25,16 @@ extension WalletOperations on WalletProvider {
           style: Constants.globalContext().text.bodyMedium,
         ),
         textInputType: TextInputType.numberWithOptions(),
+
         next: false,
+        onChange: (val){
+          if(val.isNotEmpty){
+            if(num.tryParse(val)==null){
+              walletInputs.first.controller.clear();
+              showToast(LanguageProvider.translate('validation', 'number_error'),);
+            }
+          }
+        },
       ),
     ];
   }

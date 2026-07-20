@@ -1,7 +1,10 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_lotties.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
+import 'package:almasar_alamithil/core/widgets/loading_animation_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_car_specs_list_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_details_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_details_list_widget.dart';
@@ -10,49 +13,58 @@ import 'package:almasar_alamithil/features/order/presentation/widgets/order_deta
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class OrderDetailsPage extends StatelessWidget {
-  final OrderEntity order;
-
-  const OrderDetailsPage({super.key, required this.order});
+  const OrderDetailsPage({super.key,});
 
   @override
   Widget build(BuildContext context) {
+    OrderDetailsProvider orderDetailsProvider = context.watch();
+    OrderEntity? order = orderDetailsProvider.data;
     return Scaffold(
       appBar: AppBarWidget(title: 'order_details'),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            CachedNetworkImage(
-              imageUrl: order.car.image!.image,
-              width: double.infinity,
-              height: 236.h,
-              fit: BoxFit.cover,
+      body: Builder(
+        builder: (context) {
+          if(order==null){
+            return Center(child: LoadingAnimationWidget(gif: AppLottie.loading),);
+          }
+
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                CachedNetworkImage(
+                  imageUrl: order.car.image!.image,
+                  width: double.infinity,
+                  height: 236.h,
+                  fit: BoxFit.cover,
+                ),
+                SizedBox(height: 24.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 18.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(order.car.name, style: context.text.headlineLarge),
+                      SizedBox(height: 24.h),
+                      OrderCarSpecsListWidget(order: order),
+                      SizedBox(height: 24.h),
+                      OrderDetailsListWidget(order: order),
+                      SizedBox(height: 24.h),
+                      OrderPaymentSummaryWidget(order: order),
+                      SizedBox(height: 24.h),
+                      OrderStatusListWidget(order: order),
+                      SizedBox(height: 24.h),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            SizedBox(height: 24.h),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(order.car.name, style: context.text.headlineLarge),
-                  SizedBox(height: 24.h),
-                  OrderCarSpecsListWidget(order: order),
-                  SizedBox(height: 24.h),
-                  OrderDetailsListWidget(order: order),
-                  SizedBox(height: 24.h),
-                  OrderPaymentSummaryWidget(order: order),
-                  SizedBox(height: 24.h),
-                  OrderStatusListWidget(order: order),
-                  SizedBox(height: 24.h),
-                ],
-              ),
-            ),
-          ],
-        ),
+          );
+        }
       ),
-      bottomNavigationBar: CustomBottomNavBarWidget(
-        child: OrderDetailsBottomNavBarWidget(order: order),
+      bottomNavigationBar: order==null?null:CustomBottomNavBarWidget(
+        child: OrderDetailsBottomNavBarWidget(order: order!),
       ),
     );
   }

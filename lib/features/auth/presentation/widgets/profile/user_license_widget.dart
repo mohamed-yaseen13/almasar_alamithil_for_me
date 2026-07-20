@@ -22,11 +22,14 @@ class UserLicenseWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: 8.h),
-        GestureDetector(
-          onTap: () {
-            profileProvider.pickLicense();
-          },
-          child: profileProvider.showLicense(),
+        ClipRRect(
+          borderRadius: BorderRadiusDirectional.circular(16.r),
+          child: InkWell(
+            onTap: () {
+              profileProvider.pickLicense();
+            },
+            child: profileProvider.showLicense(),
+          ),
         ),
       ],
     );

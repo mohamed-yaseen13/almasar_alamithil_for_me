@@ -10,12 +10,13 @@ class OrderCarSpecsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final specs = order.car.features.where((e) => e.isOption == false).toList();
-    return Row(
+    final specs = order.features;
+    return Wrap(
+      runSpacing: 5.h,
       children: List.generate(specs.length, (index) {
         return Padding(
           padding: EdgeInsetsDirectional.only(end: 8.w),
-          child: OrderCarSpecWidget(spec: specs[index].name),
+          child: OrderCarSpecWidget(spec: specs[index]),
         );
       }),
     );

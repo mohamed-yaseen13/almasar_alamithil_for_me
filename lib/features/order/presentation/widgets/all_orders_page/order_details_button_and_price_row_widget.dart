@@ -28,42 +28,39 @@ class OrderDetailsButtonAndPriceRowWidget extends StatelessWidget {
             },
             text: 'show_details',
             borderRadius: 8.r,
-            width: 215.w,
             height: 42.h,
           ),
         ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                LanguageProvider.translate('car', 'total'),
-                style: context.text.bodyMedium!.copyWith(
-                  fontSize: 12.sp,
-                  color: Color(0xFF444650),
-                ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              LanguageProvider.translate('car', 'total'),
+              style: context.text.bodyMedium!.copyWith(
+                fontSize: 12.sp,
+                color: Color(0xFF444650),
               ),
-              Row(
-                children: [
-                  Text(
-                    order.finalTotal.toString(),
-                    style: context.text.headlineLarge!.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 22.sp,
-                      color: context.colors.primary,
-                    ),
-                  ),
-                  SizedBox(width: 4.w),
-                  SvgWidget(
-                    svg: AppImages.walletCurrencyIcon,
-                    width: 22.w,
-                    height: 16.h,
+            ),
+            Row(
+              children: [
+                Text(
+                  order.finalTotal.toString(),
+                  style: context.text.headlineLarge!.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 22.sp,
                     color: context.colors.primary,
                   ),
-                ],
-              ),
-            ],
-          ),
+                ),
+                SizedBox(width: 4.w),
+                SvgWidget(
+                  svg: AppImages.walletCurrencyIcon,
+                  width: 22.w,
+                  height: 16.h,
+                  color: context.colors.primary,
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     );

@@ -1,7 +1,9 @@
+import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:simple_star_rating/simple_star_rating.dart';
 import '../Theme/app_theme.dart';
+import '../constants/app_images.dart';
 
 class RatingWidget extends StatelessWidget {
   const RatingWidget({
@@ -25,7 +27,7 @@ class RatingWidget extends StatelessWidget {
           Text(
             '($rate)',
             style: context.text.bodySmall!.copyWith(
-              color: const Color(0xffFFBF1C),
+              color: const Color(0xffFF5A00),
             ),
           ),
         if (showText) SizedBox(width: .01.sw),
@@ -33,14 +35,15 @@ class RatingWidget extends StatelessWidget {
           textDirection: TextDirection.ltr,
           child: SimpleStarRating(
             allowHalfRating: true,
-            nonFilledIcon: Icon(
-              Icons.star,
-              color: Color(0xffBFBFBF),
-              size: (iconSize ?? 11),
+            nonFilledIcon: SvgWidget(
+              svg: AppImages.reviewStarIcon,
+              width: iconSize ?? 40,
+              height: iconSize ?? 40,
             ),
+            filledIcon: Icon(Icons.star, size: iconSize ?? 40, color: Color(0xFFFF5A00)),
             starCount: 5,
             rating: rate,
-            size: iconSize ?? 11,
+            size: iconSize ?? 40,
             isReadOnly: read,
             onRated: (rate) {
               if (onRate != null) {

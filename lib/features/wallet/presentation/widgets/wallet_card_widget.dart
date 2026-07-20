@@ -60,11 +60,17 @@ class WalletCardWidget extends StatelessWidget {
             ),
             Row(
               children: [
-                Text(
-                  balance,
-                  style: context.text.titleMedium!.copyWith(
-                    fontSize: 36.sp,
-                    color: Colors.white,
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Text(
+                      balance,
+                      style: context.text.titleMedium!.copyWith(
+                        fontSize: 36.sp,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
                 SizedBox(width: 8.w),

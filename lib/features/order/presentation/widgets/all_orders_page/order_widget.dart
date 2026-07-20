@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
+import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/all_orders_page/order_car_and_status_row_widget.dart';
@@ -25,7 +26,7 @@ class OrderWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
-            color: Color(0xFF000000).withAlpha(20),
+            color: order.status.color.withAlpha(20),
             blurRadius: 12.r,
             spreadRadius: 0,
             offset: Offset(0.w, 4.h),
@@ -45,13 +46,14 @@ class OrderWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 OrderCarAndStatusRowWidget(order: order),
+                SizedBox(height: 7.h,),
                 Row(
                   children: [
                     SvgWidget(svg: AppImages.orderDateIcon),
                     SizedBox(width: 8.w),
                     Text(
-                      "24 مايو 2024 - 30 مايو 2024",
-                      // '${order.rentDateFrom} - ${order.rentDateTo}',
+                      // "24 مايو 2024 - 30 مايو 2024",
+                      '${convertDateToStringDMMMY(order.startAt)}  ---  ${convertDateToStringDMMMY(order.endAt)}',
                       style: style,
                     ),
                   ],

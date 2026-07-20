@@ -10,22 +10,22 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 extension ReviewOperations on ReviewProvider {
-  void setOverAllRate(int rate) {
+  void setOverAllRate(double rate) {
     overAllRate = rate;
     rebuild();
   }
 
-  void setCleanRate(int rate) {
+  void setCleanRate(double rate) {
     cleanRate = rate;
     rebuild();
   }
 
-  void setDateRate(int rate) {
+  void setDateRate(double rate) {
     dateRate = rate;
     rebuild();
   }
 
-  void setQualityRate(int rate) {
+  void setQualityRate(double rate) {
     qualityRate = rate;
     rebuild();
   }
@@ -49,7 +49,7 @@ extension ReviewOperations on ReviewProvider {
     data['rate'] = overAllRate;
     data['clean_rate'] = cleanRate;
     data['time_rate'] = dateRate;
-    data['qaulity_rate'] = qualityRate;
+    data['quality_rate'] = qualityRate;
     data['comment'] = reviewInputs
         .firstWhere((e) => e.key == 'review')
         .controller
@@ -66,9 +66,8 @@ extension ReviewOperations on ReviewProvider {
         showToast(l.message!);
       },
       (r) {
-        Constants.globalContext().read<OrderDetailsProvider>().rate = 5;
-        Constants.globalContext().read<OrderDetailsProvider>().rebuild();
-        navPop();
+        Constants.globalContext().read<OrderDetailsProvider>().applyRate();
+
       },
     );
   }

@@ -6,6 +6,7 @@ import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
@@ -94,12 +95,9 @@ extension OrderDetailsOperations on OrderDetailsProvider {
         showToast(l.message!);
       },
       (r) {
-        successDialog(
-          msg: "success_reservation_extend",
-          then: () {
-            refresh();
-          },
-        );
+        navPop();
+        refresh();
+        successDialog(msg: "success_reservation_extend",);
       },
     );
   }

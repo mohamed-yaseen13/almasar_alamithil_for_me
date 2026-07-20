@@ -6,9 +6,11 @@ import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_status.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/constants/constants.dart';
 
 
@@ -47,6 +49,7 @@ class OrderEntity {
   BranchEntity? branch;
   bool? rate;
   DateTime startAt,endAt;
+  List<String> features ;
 
   OrderEntity({
     required this.id,
@@ -54,6 +57,7 @@ class OrderEntity {
     required this.carId,
     required this.addressId,
     required this.stationId,
+    required this.features,
     required this.branchId,
     required this.date,
     required this.duration,
@@ -87,7 +91,7 @@ class OrderEntity {
   });
 
   String get location {
-    return station?.name ?? address?.addressName ?? branch?.address ?? '';
+    return station?.name ?? address?.streetName ?? branch?.address ?? '';
   }
 
   String get couponString {
@@ -123,7 +127,7 @@ class OrderEntity {
             '${convertDateToStringDMMMY(startAt)} - ${convertDateToStringDMMMY(endAt)} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})',
         'title': LanguageProvider.translate('car', 'rent_period'),
       },
-      {
+      if(time!=null){
         'icon': AppImages.timeIcon2,
         "text": convertStringToTime(time),
         'title': LanguageProvider.translate('car', 'delivery_time'),
@@ -163,7 +167,7 @@ class OrderEntity {
   }
 
   String get rentPriceString {
-    return "${LanguageProvider.translate('car', 'rent_price')} (${LanguageProvider.translate('rent_periods', duration > 1 ? '${duration}_day' : "day")})";
+    return "${LanguageProvider.translate('car', 'rent_price')} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})";
   }
 
   String getString(double value, {bool isDiscount = false}) {
@@ -184,7 +188,7 @@ class OrderEntity {
           "style": style.copyWith(color: Color(0xFF16A34A)),
         },
       {
-        'text': LanguageProvider.translate('order', 'tax'),
+        'text': LanguageProvider.translate('car', 'tax'),
         "value": getString(finalTax.toDouble()),
         "style": style,
       },

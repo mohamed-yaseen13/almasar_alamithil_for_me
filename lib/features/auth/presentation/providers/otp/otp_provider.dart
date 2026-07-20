@@ -25,6 +25,7 @@ class OtpProvider extends ChangeNotifier {
 
   void goTo(String phone) {
     initOtp(phone);
+    isOrder = false;
     navP(OtpPage());
   }
 }

@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
+import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -8,6 +9,7 @@ import 'package:almasar_alamithil/features/order/domain/entities/order_entity.da
 import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
 import 'package:almasar_alamithil/features/order/presentation/pages/order_details_page.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -44,9 +46,8 @@ class OrderDetailsProvider extends ChangeNotifier {
 
   void goToPage([Map<String, dynamic>? inputs]) async {
     this.inputs = inputs;
-    await refresh();
-    rate = 0;
-    navP(OrderDetailsPage(order: data!));
+    refresh();
+    navP(OrderDetailsPage());
   }
 
   Future<dynamic> refresh() async {
@@ -54,7 +55,7 @@ class OrderDetailsProvider extends ChangeNotifier {
     await getData();
   }
 
-  int rate = 0;
+
 
   void rebuild() {
     notifyListeners();
@@ -106,7 +107,7 @@ class OrderDetailsProvider extends ChangeNotifier {
       },
 
       {
-        'text': LanguageProvider.translate('order', 'tax'),
+        'text': LanguageProvider.translate('order', 'tax').replaceAll('*num*', Constants.globalContext().read<SettingsProvider>().data!.tax.toString()),
         "value": getString(tax ?? 0),
         "style": style,
       },
@@ -121,4 +122,11 @@ class OrderDetailsProvider extends ChangeNotifier {
 
   final rentPeriodProvider = Constants.globalContext()
       .read<RentPeriodProvider>();
+
+  void applyRate() {
+    data!.rate = true;
+    notifyListeners();
+    navPop();
+    successDialog();
+  }
 }

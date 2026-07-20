@@ -41,6 +41,7 @@ class LogoutBottomSheet extends StatelessWidget {
           SizedBox(height: 12.h),
           TextButton(
             onPressed: () {
+              navPop();
               context.read<ProfileProvider>().logout();
             },
             child: Text(

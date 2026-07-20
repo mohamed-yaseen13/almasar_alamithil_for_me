@@ -353,6 +353,7 @@ extension ProfileOperations on ProfileProvider {
   }
 
   void deleteAccount() async {
+    navPop();
     final result = await authUseCases.deleteAccount();
     result.fold((l) => showToast(l.message!), (r) => successLogout());
   }

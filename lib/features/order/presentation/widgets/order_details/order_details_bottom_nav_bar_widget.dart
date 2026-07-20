@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
+import 'package:almasar_alamithil/features/order/domain/entities/order_status.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_operations.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/review/presentation/providers/review_provider.dart';
@@ -49,7 +50,7 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
               ),
             ),
           )
-        : order.status.index == 3 || order.status.index == 4
+        :  order.status == OrderStatus.inProgress
         ? ButtonWidget(
             onTap: () {
               context.read<OrderDetailsProvider>().extend();
@@ -63,9 +64,8 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
             widget: SvgWidget(svg: AppImages.dateToIcon),
           )
         // 5
-        : order.status.index == 5 &&
-              order.rate == null &&
-              context.read<OrderDetailsProvider>().rate == 0
+        : order.status == OrderStatus.completed &&
+              order.rate == false
         ? ButtonWidget(
             onTap: () {
               context.read<ReviewProvider>().goTo(order);

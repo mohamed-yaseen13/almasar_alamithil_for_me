@@ -39,7 +39,6 @@ class WalletProvider extends ChangeNotifier {
 
     final Map<String, dynamic> params = {'page': pageIndex};
 
-    params.addAll(Map<String, dynamic>.from(inputs ?? {}));
 
     final response = await usecase.getWalletOperations(params);
     response.fold(

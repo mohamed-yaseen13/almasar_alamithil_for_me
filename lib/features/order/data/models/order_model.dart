@@ -40,7 +40,7 @@ class OrderModel extends OrderEntity {
     required super.station,
     required super.address,
     required super.branch,
-    required super.rate, required super.startAt, required super.endAt,
+    required super.rate, required super.startAt, required super.endAt, required super.features,
   });
 
   factory OrderModel.fromJson(Map json) {
@@ -74,6 +74,17 @@ class OrderModel extends OrderEntity {
         ? convertStringToInt(json['duration'])
         : convertStringToInt(json['extend_duration']) +
               convertStringToInt(json['duration']);
+
+    bool isRated = false;
+    if(json.containsKey('rate')&&json['rate']!=null){
+      isRated = true;
+    }
+    List<String> features = [];
+    if(json.containsKey('features')&&json['features']!=null){
+      for(var i in json['features']){
+        features.add(i['name']);
+      }
+    }
 
     return OrderModel(
       id: json['id'],
@@ -110,7 +121,8 @@ class OrderModel extends OrderEntity {
       station: station,
       address: address,
       branch: branch,
-      rate: convertDataToBoolNull(json['rate']),
+      rate: isRated,
+      features: features
     );
   }
 }

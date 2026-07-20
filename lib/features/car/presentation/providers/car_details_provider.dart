@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
+import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
@@ -52,7 +53,11 @@ class CarDetailsProvider extends ChangeNotifier {
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
-    navP(CarPage());
+    navP(CarPage(),then: (v)async{
+      await delay(300);
+      clear();
+      amIInCarPage = false;
+    });
   }
 
   Future<dynamic> refresh() async {

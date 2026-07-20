@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/dialog/dialog_maps.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
@@ -20,7 +21,9 @@ class BranchButtonsRowWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         ButtonWidget(
-          onTap: () {},
+          onTap: () {
+            openDialogMapsSheet(entity.lat, entity.lng);
+          },
           text: 'get_directions',
           width: 142.w,
           color: Colors.white,

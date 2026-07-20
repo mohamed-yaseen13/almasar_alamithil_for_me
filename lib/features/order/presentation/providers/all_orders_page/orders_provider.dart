@@ -33,7 +33,7 @@ class OrdersProvider extends ChangeNotifier {
 
     final Map<String, dynamic> params = {'page': pageIndex};
 
-    params.addAll(Map<String, dynamic>.from(inputs ?? {}));
+    // params.addAll(Map<String, dynamic>.from(inputs ?? {}));
 
     List<String> status = [];
     if (Constants.globalContext()

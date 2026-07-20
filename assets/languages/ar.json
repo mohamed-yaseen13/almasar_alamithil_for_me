@@ -69,6 +69,7 @@
     "sec": "ثانية"
   },
   "validation": {
+    "number_error": "الرقم غير صحيح",
     "phone_required": "من فضلك ادخل رقم الهاتف",
     "must_accept_terms": "لابد من الموافقة علي الشروط",
     "otp_invalid": "الكود غير صالح",
@@ -204,9 +205,16 @@
     "25_day": "25 يوم",
     "28_day": "28 يوم",
     "30_day": "30 يوم",
+    "days": "ايام",
     "month": "شهر",
     "2_month": "شهران",
     "3_month": "3 أشهر"
+  },
+  "image_picker": {
+    "pick": "اختر صورة",
+    "camera": "الكاميرا",
+    "gallery": "معرض الصور",
+    "change_camera": "تغيير الكاميرا"
   },
   "inputs": {
     "enter_coupon": "أدخل رمز الخصم",
@@ -264,7 +272,7 @@
     "past": "السابقة",
     "pending": "تم الطلب",
     "way_to_user": "في الطريق إليك",
-    "arrived": "تم الاستلام",
+    "arrived": "تم الوصول",
     "in_progress": "جاريه",
     "revision": "تحت المراجعه",
     "completed": "مكتمل",
@@ -282,11 +290,13 @@
     "10_march": "10 مارس",
     "accepted": "تم القبول",
     "car_is_ready": "تم تأكيد الحجز وتجهيز السيارة",
+    "way_to_user_description": "متوجه اليك الان",
+    "arrived_description": "وصل السائق الي العنوان",
     "11_march": "11 مارس",
     "on_going_2": "جاري",
     "the_car_with_you": "السيارة في حوزتك الآن",
     "12_march": "12 مارس",
-    "wait_return": "بانتظار إعادة السيارة",
+    "wait_return": "شكرا لحجزك ونتمنى تكرار الحجز",
     "order_status": "حالة الطلب",
     "location": "عنوان الاستلام والتسليم",
     "order_done": "تم الحجز بنجاح",
