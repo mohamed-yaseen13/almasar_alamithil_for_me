@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_provider.dart';
@@ -46,19 +47,19 @@ class CreateOrderProvider extends ChangeNotifier {
 
   void calculatePrices() {
     if (rentPeriodProvider.selectedPeriod != null) {
-      CarEntity car = Constants.globalContext().read<CarDetailsProvider>().data!;
+      CarEntity car = Constants.globalContext()
+          .read<CarDetailsProvider>()
+          .data!;
       subtotal = car.finalPrice * rentPeriodProvider.value();
       if (couponProvider.data != null) {
         discount = couponProvider.data!.discount;
       }
       SettingsEntity settingsEntity = settingsProvider.data!;
-      tax = (subtotal! - (discount??0)) * (settingsEntity.tax/100);
+      tax = (subtotal! - (discount ?? 0)) * (settingsEntity.tax / 100);
       deliveryCost = 0;
       if (branchSelectorProvider.selectedEntity == null) {
         deliveryCost = settingsEntity.delivery ?? 0;
       }
-
-
 
       total = subtotal! + tax! - (discount ?? 0) + (deliveryCost ?? 0);
 
@@ -69,8 +70,9 @@ class CreateOrderProvider extends ChangeNotifier {
   }
 
   String get rentDuration {
+    final value = rentPeriodProvider.value();
     return rentPeriodProvider.selectedPeriod != null
-        ? "(${LanguageProvider.translate('rent_periods', rentPeriodProvider.value() > 1 ? '${rentPeriodProvider.value()}_day' : "day")})"
+        ? "(${ArabicPeriodFormatter.format('day', value)})"
         : '';
   }
 
@@ -87,7 +89,6 @@ class CreateOrderProvider extends ChangeNotifier {
   }
 
   List<Map<String, dynamic>> get createOrderList {
-
     return [
       {
         'text': rentPriceString,
@@ -101,7 +102,10 @@ class CreateOrderProvider extends ChangeNotifier {
           "style": style.copyWith(color: Color(0xFF16A34A)),
         },
       {
-        'text': LanguageProvider.translate('order', 'tax').replaceAll('*num*', settingsProvider.data!.tax.toString()),
+        'text': LanguageProvider.translate(
+          'order',
+          'tax',
+        ).replaceAll('*num*', settingsProvider.data!.tax.toString()),
         "value": getString(tax ?? 0),
         "style": style,
       },

@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/checkbox_widget.dart';
 import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
+import 'package:almasar_alamithil/core/widgets/validation_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -39,8 +40,10 @@ class LoginFormWidget extends StatelessWidget {
               SizedBox(width: 12.w),
               Text(LanguageProvider.translate('auth', 'accept'), style: style),
               InkWell(
-                onTap: (){
-                  SettingsEntity settings = context.read<SettingsProvider>().data!;
+                onTap: () {
+                  SettingsEntity settings = context
+                      .read<SettingsProvider>()
+                      .data!;
                   navP(WebViewPage(title: 'terms', link: settings.termsLink!));
                 },
                 child: Text(
@@ -48,6 +51,14 @@ class LoginFormWidget extends StatelessWidget {
                   style: style!.copyWith(color: context.colors.primary),
                 ),
               ),
+            ],
+          ),
+          ValidationWidget(
+            conditions: [
+              {
+                'value': loginProvider.isAcceptTerms == false,
+                'text': "must_accept_terms",
+              },
             ],
           ),
         ],

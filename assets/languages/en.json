@@ -131,7 +131,7 @@
     "day": "Daily",
     "month": "Monthly",
     "airport": "Airport",
-    "riyal": "SAR",
+    "riyal": "ريال",
     "per_day": "/ day",
     "per_month": "/ month",
     "station1": "Khashm Al-An Train Station",
@@ -149,12 +149,10 @@
   },
   "see_all": {
     "categories": "Categories",
-    "economy_cars": "Economy Cars",
     "default_cars": "Midsize Cars"
   },
   "search": {
-    "search_results": "Search Results",
-    "availabe_cars": "Car Available"
+    "search_results": "Search Results"
   },
   "car": {
     "gasoline": "Gasoline",
@@ -190,31 +188,19 @@
     "total": "Total",
     "total_per_day": "Daily Total",
     "total_per_month": "Monthly Total",
-    "currency": "SAR",
+    "currency": "ر.س",
     "payment": "Payment",
     "delivery_cost": "Delivery Cost",
     "no_result": "No results",
     "no_favorite": "No favorite cars"
   },
   "rent_periods": {
-    "day": "1 Day",
-    "2_day": "2 Days",
-    "3_day": "3 Days",
-    "4_day": "4 Days",
-    "5_day": "5 Days",
-    "7_day": "7 Days",
-    "10_day": "10 Days",
-    "13_day": "13 Days",
-    "15_day": "15 Days",
-    "20_day": "20 Days",
-    "23_day": "23 Days",
-    "25_day": "25 Days",
-    "28_day": "28 Days",
-    "30_day": "30 Days",
-    "days": "Days",
-    "month": "1 Month",
-    "2_month": "2 Months",
-    "3_month": "3 Months"
+    "day_singular": "day",
+    "day_dual": "days",
+    "day_plural": "days",
+    "month_singular": "month",
+    "month_dual": "months",
+    "month_plural": "months"
   },
   "image_picker": {
     "pick": "Choose Image",

@@ -2,6 +2,7 @@ import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
+import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -55,8 +56,6 @@ class OrderDetailsProvider extends ChangeNotifier {
     await getData();
   }
 
-
-
   void rebuild() {
     notifyListeners();
   }
@@ -81,8 +80,9 @@ class OrderDetailsProvider extends ChangeNotifier {
   }
 
   String get rentDuration {
+    final value = rentPeriodProvider.value();
     return rentPeriodProvider.selectedPeriod != null
-        ? "(${LanguageProvider.translate('rent_periods', rentPeriodProvider.value() > 1 ? '${rentPeriodProvider.value()}_day' : "day")})"
+        ? "(${ArabicPeriodFormatter.format('day', value)})"
         : '';
   }
 
@@ -107,7 +107,14 @@ class OrderDetailsProvider extends ChangeNotifier {
       },
 
       {
-        'text': LanguageProvider.translate('order', 'tax').replaceAll('*num*', Constants.globalContext().read<SettingsProvider>().data!.tax.toString()),
+        'text': LanguageProvider.translate('order', 'tax').replaceAll(
+          '*num*',
+          Constants.globalContext()
+              .read<SettingsProvider>()
+              .data!
+              .tax
+              .toString(),
+        ),
         "value": getString(tax ?? 0),
         "style": style,
       },

@@ -1,7 +1,9 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_audios.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
+import 'package:almasar_alamithil/core/helper_function/audios.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
@@ -27,11 +29,13 @@ extension WalletOperations on WalletProvider {
         textInputType: TextInputType.numberWithOptions(),
 
         next: false,
-        onChange: (val){
-          if(val.isNotEmpty){
-            if(num.tryParse(val)==null){
+        onChange: (val) {
+          if (val.isNotEmpty) {
+            if (num.tryParse(val) == null) {
               walletInputs.first.controller.clear();
-              showToast(LanguageProvider.translate('validation', 'number_error'),);
+              showToast(
+                LanguageProvider.translate('validation', 'number_error'),
+              );
             }
           }
         },
@@ -74,7 +78,7 @@ extension WalletOperations on WalletProvider {
       then: (val) async {
         if (val == 'paid') {
           navPop();
-
+          SoundService.play(AppAudios.paymentSuccess);
           successDialog(
             msg: "success_transaction",
             then: () {

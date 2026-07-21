@@ -1,6 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
+import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
@@ -121,7 +122,7 @@ class OrderEntity {
       {
         'icon': AppImages.dateIcon2,
         "text":
-            '${convertDateToStringDMMMY(startAt)} - ${convertDateToStringDMMMY(endAt)} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})',
+            '${convertDateToStringDMMMY(startAt)} - ${convertDateToStringDMMMY(endAt)} (${ArabicPeriodFormatter.format(type, duration)})',
         'title': LanguageProvider.translate('car', 'rent_period'),
       },
       if (time != null)
@@ -165,7 +166,7 @@ class OrderEntity {
   }
 
   String get rentPriceString {
-    return "${LanguageProvider.translate('car', 'rent_price')} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})";
+    return "${LanguageProvider.translate('car', 'rent_price')} (${ArabicPeriodFormatter.format(type, duration)})";
   }
 
   String getString(double value, {bool isDiscount = false}) {
@@ -228,13 +229,9 @@ class OrderEntity {
     ),
   ];
 
-  String get rentPeriodKey {
-    return duration > 1 ? '${duration}_$type' : type;
-  }
-
   String get totalRentPeriodString {
     return "${LanguageProvider.translate('order', 'total_period')} : "
-        "${LanguageProvider.translate('rent_periods', rentPeriodKey)}";
+        "${ArabicPeriodFormatter.format(type, duration)}";
   }
 }
 

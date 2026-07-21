@@ -1,6 +1,8 @@
+import 'package:almasar_alamithil/core/constants/app_audios.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
+import 'package:almasar_alamithil/core/helper_function/audios.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
@@ -79,7 +81,9 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (paymentMethodProvider.selectedEntity == null) {
         return;
       }
-      CarEntity car = Constants.globalContext().read<CarDetailsProvider>().data!;
+      CarEntity car = Constants.globalContext()
+          .read<CarDetailsProvider>()
+          .data!;
       // create order
       Map<String, dynamic> data = {};
       data['car_id'] = car.id;
@@ -108,7 +112,6 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
   }
 
   Future<void> createOrder(Map<String, dynamic> inputs) async {
-
     loading();
     final result = await useCase.createOrder(inputs);
     navPopLoading();
@@ -117,7 +120,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
         showToast(l.message!);
       },
       (r) {
-        if(inputs['payment_method']!='wallet'){
+        if (inputs['payment_method'] != 'wallet') {
           navP(
             PaymentOnlinePage(url: 'payment/${inputs['total']}/reservation_$r'),
             then: (val) async {
@@ -128,14 +131,15 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
               }
             },
           );
-        }else{
+        } else {
           successCreateOrder(r);
         }
-
       },
     );
   }
-  void successCreateOrder(int id){
+
+  void successCreateOrder(int id) {
+    SoundService.play(AppAudios.paymentSuccess);
     successDialog(
       msg: "success_reservation",
       then: () {

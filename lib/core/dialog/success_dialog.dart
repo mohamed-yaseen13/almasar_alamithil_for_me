@@ -6,7 +6,7 @@ import '../constants/app_lotties.dart';
 import '../constants/constants.dart';
 import '../helper_function/helper_function.dart';
 import '../helper_function/navigation.dart';
-import '../Theme/app_theme.dart'; // make sure your ThemeX is imported
+import '../Theme/app_theme.dart';
 
 Future successDialog({
   dynamic then,

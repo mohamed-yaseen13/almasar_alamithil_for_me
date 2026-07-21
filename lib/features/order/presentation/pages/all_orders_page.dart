@@ -23,6 +23,7 @@ class AllOrdersPage extends StatelessWidget {
             OrderFiltersListWidget(),
             Expanded(
               child: SingleChildScrollView(
+                physics: AlwaysScrollableScrollPhysics(),
                 controller: provider.controller,
                 child: Column(
                   spacing: 24.h,

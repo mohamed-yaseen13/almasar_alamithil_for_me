@@ -85,6 +85,7 @@ dependencies:
   voice_message_package: ^2.2.1
   web_socket_channel: ^3.0.2
   webview_flutter: ^4.13.0
+  audioplayers: ^6.7.1
 
 dependency_overrides:
   record_platform_interface: 1.2.0
@@ -133,7 +134,7 @@ flutter:
 
     - assets/languages/
 
-#    - assets/audios/
+    - assets/audios/
 
     - assets/test/
   #   - images/a_dot_burr.jpeg

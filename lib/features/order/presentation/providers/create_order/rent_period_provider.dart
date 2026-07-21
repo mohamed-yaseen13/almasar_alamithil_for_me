@@ -40,15 +40,13 @@ class RentPeriodProvider extends ChangeNotifier
 
   @override
   String displayedName() {
-    return LanguageProvider.translate(
-      'rent_periods',
-      selectedPeriod?.name ?? '',
-    );
+    if (selectedPeriod == null) return '';
+    return _translatePeriod(selectedPeriod!);
   }
 
   @override
   String displayedOptionName(RentPeriodEntity type) {
-    return LanguageProvider.translate('rent_periods', type.name);
+    return _translatePeriod(type);
   }
 
   @override
@@ -108,5 +106,20 @@ class RentPeriodProvider extends ChangeNotifier
 
   void reset() {
     selectedPeriod = null;
+  }
+
+  String _translatePeriod(RentPeriodEntity period) {
+    final type = period.name.contains('month') ? 'month' : 'day';
+    final duration = period.value;
+
+    final form = duration == 1
+        ? 'singular'
+        : duration == 2
+        ? 'dual'
+        : 'plural';
+
+    final word = LanguageProvider.translate('rent_periods', '${type}_$form');
+
+    return duration <= 2 ? word : '$duration $word';
   }
 }

@@ -52,7 +52,10 @@ extension LoginOperations on LoginProvider {
       }
     }
     if (isAcceptTerms == false) {
-      nameError += LanguageProvider.translate('auth', 'must_accept_terms');
+      nameError += LanguageProvider.translate(
+        'validation',
+        'must_accept_terms',
+      );
       nameError += '\n';
     }
     if (nameError.isEmpty) {

@@ -149,12 +149,10 @@
   },
   "see_all": {
     "categories": "الفئات",
-    "economy_cars": "سيارات اقتصاديه",
     "default_cars": "سيارات متوسطة"
   },
   "search": {
-    "search_results": "نتائج البحث",
-    "availabe_cars": "سيارة متاحة"
+    "search_results": "نتائج البحث"
   },
   "car": {
     "gasoline": "بنزين",
@@ -197,24 +195,12 @@
     "no_favorite": "لا توجد سيارات مفضله"
   },
   "rent_periods": {
-    "day": "يوم",
-    "2_day": "يومان",
-    "3_day": "3 أيام",
-    "4_day": "4 أيام",
-    "5_day": "5 أيام",
-    "7_day": "7 أيام",
-    "10_day": "10 أيام",
-    "13_day": "13 يوم",
-    "15_day": "15 يوم",
-    "20_day": "20 يوم",
-    "23_day": "23 يوم",
-    "25_day": "25 يوم",
-    "28_day": "28 يوم",
-    "30_day": "30 يوم",
-    "days": "ايام",
-    "month": "شهر",
-    "2_month": "شهران",
-    "3_month": "3 أشهر"
+    "day_singular": "يوم",
+    "day_dual": "يومان",
+    "day_plural": "أيام",
+    "month_singular": "شهر",
+    "month_dual": "شهران",
+    "month_plural": "أشهر"
   },
   "image_picker": {
     "pick": "اختر صورة",

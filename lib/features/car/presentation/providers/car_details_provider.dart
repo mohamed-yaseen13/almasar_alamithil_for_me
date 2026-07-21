@@ -11,6 +11,7 @@ import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_inputs_operations.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -24,8 +25,7 @@ class CarDetailsProvider extends ChangeNotifier {
   final CarUseCases useCase;
   CarDetailsProvider(this.useCase);
 
-
-  bool get isStation => inputs?.containsKey('station')??false;
+  bool get isStation => inputs?.containsKey('station') ?? false;
 
   void clear() {
     isError = false;
@@ -53,11 +53,15 @@ class CarDetailsProvider extends ChangeNotifier {
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
-    navP(CarPage(),then: (v)async{
-      await delay(300);
-      clear();
-      amIInCarPage = false;
-    });
+    Constants.globalContext().read<OrderDetailsProvider>().clear();
+    navP(
+      CarPage(),
+      then: (v) async {
+        await delay(300);
+        clear();
+        amIInCarPage = false;
+      },
+    );
   }
 
   Future<dynamic> refresh() async {

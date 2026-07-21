@@ -3,6 +3,7 @@ import 'package:almasar_alamithil/features/address/domain/entities/address_entit
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -17,6 +18,10 @@ class AddressSelectorProvider extends ChangeNotifier {
     Constants.globalContext().read<DeliveryProvider>().selectedEntity =
         Constants.globalContext().read<DeliveryProvider>().list[0];
     Constants.globalContext().read<CreateOrderProvider>().rebuild();
+    if (Constants.globalContext().read<RentPeriodProvider>().selectedPeriod !=
+        null) {
+      Constants.globalContext().read<CreateOrderProvider>().calculatePrices();
+    }
     notifyListeners();
   }
 

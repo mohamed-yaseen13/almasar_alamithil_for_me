@@ -1,7 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/cars_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_widget.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/search/searched_header_row_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,13 +30,19 @@ class SearchedCarsListWidget extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SearchedHeaderRowWidget(carsCount: provider.data!.length),
+              Text(
+                LanguageProvider.translate('search', 'search_results'),
+                style: context.text.headlineLarge,
+              ),
               SizedBox(height: 8.h),
               Wrap(
                 spacing: 12.w,
                 runSpacing: 16.h,
                 children: List.generate(provider.data!.length, (index) {
-                  return CarWidget(car: provider.data![index],extraData: provider.inputs!,);
+                  return CarWidget(
+                    car: provider.data![index],
+                    extraData: provider.inputs!,
+                  );
                 }),
               ),
             ],
