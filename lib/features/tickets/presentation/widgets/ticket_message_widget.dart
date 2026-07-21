@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:voice_message_package/voice_message_package.dart';
-import '../../../../core/Theme/app_color.dart';
 import '../../../../core/Theme/app_theme.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/helper_function/navigation.dart';
@@ -32,13 +31,14 @@ class _MessageWidgetState extends State<TicketMessageWidget> {
                   : CrossAxisAlignment.start,
               children: [
                 Container(
-                  constraints: BoxConstraints(maxWidth: .65.sw, minWidth: .20.sw),
-                  // width: 65.w,
+                  constraints: BoxConstraints(
+                    maxWidth: .65.sw,
+                    minWidth: .20.sw,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    // gradient: (widget.messageEntity.fromMe())?  null:AppColor.gradient ,
                     color: !(widget.messageEntity.fromMe())
-                        ? context.colors.onSurface.withOpacity(0.08)
+                        ? context.colors.onSurface.withAlpha(20)
                         : context.colors.primary,
                   ),
                   child: Padding(
@@ -53,8 +53,6 @@ class _MessageWidgetState extends State<TicketMessageWidget> {
                             ? context.colors.onSurface
                             : context.colors.onPrimary,
                       ),
-                      // textAlign: Provider.of<LanguageProvider>(context,listen: false).appLocal.languageCode=='en'?
-                      //     TextAlign.end:TextAlign.start,
                     ),
                   ),
                 ),
@@ -66,7 +64,7 @@ class _MessageWidgetState extends State<TicketMessageWidget> {
             width: Constants.isTablet ? .50.sw : null,
             child: VoiceMessageView(
               backgroundColor: !(widget.messageEntity.fromMe())
-                  ? context.colors.onSurface.withOpacity(0.08)
+                  ? context.colors.onSurface.withAlpha(20)
                   : context.colors.primary,
               controller: widget.messageEntity.voiceController!,
               innerPadding: 12,
@@ -126,11 +124,24 @@ class _MessageWidgetState extends State<TicketMessageWidget> {
             children: [
               InkWell(
                 onTap: () {
-                  navP(ImagePreviewWidget(imgPath: widget.messageEntity.isFile?null:widget.messageEntity.message,
-                    img: !widget.messageEntity.isFile?null:XFile(widget.messageEntity.message), showSendButton: false,isTicket: true,));
+                  navP(
+                    ImagePreviewWidget(
+                      imgPath: widget.messageEntity.isFile
+                          ? null
+                          : widget.messageEntity.message,
+                      img: !widget.messageEntity.isFile
+                          ? null
+                          : XFile(widget.messageEntity.message),
+                      showSendButton: false,
+                      isTicket: true,
+                    ),
+                  );
                 },
                 child: Container(
-                  constraints: BoxConstraints(maxWidth: .30.sw, maxHeight: .22.sh),
+                  constraints: BoxConstraints(
+                    maxWidth: .30.sw,
+                    maxHeight: .22.sh,
+                  ),
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: widget.messageEntity.imageProvider(),

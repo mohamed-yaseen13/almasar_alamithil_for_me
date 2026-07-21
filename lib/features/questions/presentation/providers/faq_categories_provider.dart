@@ -31,7 +31,7 @@ class FaqCategoriesProvider extends ChangeNotifier {
       (r) {
         data ??= [];
         data!.addAll(r);
-        if(data!.isNotEmpty){
+        if (data!.isNotEmpty) {
           onSelect(data!.first);
         }
       },
@@ -50,11 +50,6 @@ class FaqCategoriesProvider extends ChangeNotifier {
     await getData();
   }
 
-  void showAnswer(FaqEntity question) {
-    question.isExpanded = !question.isExpanded;
-    notifyListeners();
-  }
-
   List<FaqEntity> questions = [];
 
   FaqCategoryEntity? selectedEntity;
@@ -62,9 +57,6 @@ class FaqCategoriesProvider extends ChangeNotifier {
   Future<dynamic> onSelect(FaqCategoryEntity entity) async {
     selectedEntity = entity;
     questions = entity.faq;
-    for (var q in questions) {
-      q.isExpanded = false;
-    }
     notifyListeners();
   }
 }

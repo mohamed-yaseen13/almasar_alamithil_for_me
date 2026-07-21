@@ -4,7 +4,7 @@ import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/all_orders_page/order_car_and_status_row_widget.dart';
-import 'package:almasar_alamithil/features/order/presentation/widgets/all_orders_page/order_details_button_widget.dart';
+import 'package:almasar_alamithil/features/order/presentation/widgets/all_orders_page/order_details_button_and_price_row_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -46,13 +46,12 @@ class OrderWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 OrderCarAndStatusRowWidget(order: order),
-                SizedBox(height: 7.h,),
+                SizedBox(height: 7.h),
                 Row(
                   children: [
                     SvgWidget(svg: AppImages.orderDateIcon),
                     SizedBox(width: 8.w),
                     Text(
-                      // "24 مايو 2024 - 30 مايو 2024",
                       '${convertDateToStringDMMMY(order.startAt)}  ---  ${convertDateToStringDMMMY(order.endAt)}',
                       style: style,
                     ),
@@ -75,7 +74,7 @@ class OrderWidget extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                OrderDetailsButtonWidget(order: order),
+                OrderDetailsButtonAndPriceRowWidget(order: order),
               ],
             ),
           ),

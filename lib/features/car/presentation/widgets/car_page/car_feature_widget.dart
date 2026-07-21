@@ -1,4 +1,3 @@
-import 'package:almasar_alamithil/core/Theme/app_color.dart';
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
@@ -20,7 +19,7 @@ class CarFeatureWidget extends StatelessWidget {
           svg:
               // entity.icon
               AppImages.counterIcon,
-          color: context.colors.primary
+          color: context.colors.primary,
         ),
         SizedBox(width: 12.w),
         Text(

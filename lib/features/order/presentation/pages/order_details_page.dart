@@ -16,7 +16,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class OrderDetailsPage extends StatelessWidget {
-  const OrderDetailsPage({super.key,});
+  const OrderDetailsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +26,10 @@ class OrderDetailsPage extends StatelessWidget {
       appBar: AppBarWidget(title: 'order_details'),
       body: Builder(
         builder: (context) {
-          if(order==null){
-            return Center(child: LoadingAnimationWidget(gif: AppLottie.loading),);
+          if (order == null) {
+            return Center(
+              child: LoadingAnimationWidget(gif: AppLottie.loading),
+            );
           }
 
           return SingleChildScrollView(
@@ -61,11 +63,13 @@ class OrderDetailsPage extends StatelessWidget {
               ],
             ),
           );
-        }
+        },
       ),
-      bottomNavigationBar: order==null?null:CustomBottomNavBarWidget(
-        child: OrderDetailsBottomNavBarWidget(order: order!),
-      ),
+      bottomNavigationBar: order == null
+          ? null
+          : CustomBottomNavBarWidget(
+              child: OrderDetailsBottomNavBarWidget(order: order),
+            ),
     );
   }
 }

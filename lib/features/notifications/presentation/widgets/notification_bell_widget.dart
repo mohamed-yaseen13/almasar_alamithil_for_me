@@ -1,4 +1,3 @@
-import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/notifications/presentation/provider/notification_provider.dart';

@@ -1,8 +1,6 @@
 import 'package:provider/provider.dart';
-
 import '../../features/auth/presentation/providers/login/login_provider.dart';
 import '../../features/auth/presentation/providers/profile/profile_provider.dart';
-import '../constants/app_images.dart';
 import '../constants/constants.dart';
 import '../helper_function/navigation.dart';
 import 'custom_alert_dialog.dart';
@@ -23,12 +21,10 @@ void showGuestDialog() {
   );
 }
 
-
-void checkGuest(Function onTap){
-  if(ProfileProvider.isLogin){
+void checkGuest(Function onTap) {
+  if (ProfileProvider.isLogin) {
     onTap();
-  }
-  else{
+  } else {
     showGuestDialog();
   }
 }

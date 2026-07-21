@@ -10,7 +10,6 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/profile_setting_entity.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
@@ -63,7 +62,7 @@ class SettingsProvider extends ChangeNotifier {
         icon: AppImages.profileIcon,
         name: 'profile',
         onTap: () {
-          checkGuest((){
+          checkGuest(() {
             context.read<ProfileProvider>().goTo(text: 'profile');
           });
         },
@@ -80,30 +79,27 @@ class SettingsProvider extends ChangeNotifier {
         icon: AppImages.walletSettingsIcon,
         name: 'wallet',
         onTap: () {
-          checkGuest((){
+          checkGuest(() {
             context.read<WalletProvider>().goToPage({'page': 1});
           });
-
         },
       ),
       ProfileSettingEntity(
         icon: AppImages.addressIcon,
         name: 'address',
         onTap: () {
-          checkGuest((){
+          checkGuest(() {
             context.read<AddressProvider>().goToPage();
           });
-
         },
       ),
       ProfileSettingEntity(
         icon: AppImages.supportIcon,
         name: 'support',
         onTap: () {
-          checkGuest((){
+          checkGuest(() {
             context.read<TicketsProvider>().goToTicketsPage();
           });
-
         },
       ),
       ProfileSettingEntity(
@@ -136,23 +132,24 @@ class SettingsProvider extends ChangeNotifier {
       ),
       ProfileSettingEntity(
         icon: AppImages.logoutIcon,
-        name: !ProfileProvider.isLogin?'login':'logout',
+        name: !ProfileProvider.isLogin ? 'login' : 'logout',
         onTap: () async {
-          if (!ProfileProvider.isLogin){
+          if (!ProfileProvider.isLogin) {
             context.read<LoginProvider>().goTo();
             return;
           }
           await bottomSheetDialog(LogoutBottomSheet());
         },
       ),
-      if (ProfileProvider.isLogin)ProfileSettingEntity(
-        icon: AppImages.deleteAccountIcon,
-        name: 'delete_account',
-        onTap: () async {
-          if (!ProfileProvider.isLogin) return;
-          context.read<ProfileProvider>().confirmDeleteAccount();
-        },
-      ),
+      if (ProfileProvider.isLogin)
+        ProfileSettingEntity(
+          icon: AppImages.deleteAccountIcon,
+          name: 'delete_account',
+          onTap: () async {
+            if (!ProfileProvider.isLogin) return;
+            context.read<ProfileProvider>().confirmDeleteAccount();
+          },
+        ),
     ];
   }
 }

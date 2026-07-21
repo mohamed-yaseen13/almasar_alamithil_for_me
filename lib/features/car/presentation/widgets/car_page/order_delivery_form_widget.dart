@@ -4,10 +4,8 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_delivery_list_widget.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
-import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';

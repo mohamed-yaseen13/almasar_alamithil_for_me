@@ -1,7 +1,6 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
-import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/review/domain/entities/review_tab_entity.dart';
@@ -67,7 +66,6 @@ extension ReviewOperations on ReviewProvider {
       },
       (r) {
         Constants.globalContext().read<OrderDetailsProvider>().applyRate();
-
       },
     );
   }

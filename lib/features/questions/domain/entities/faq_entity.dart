@@ -4,7 +4,6 @@ class FaqEntity {
   String? image;
   String question;
   String answer;
-  bool isExpanded;
 
   FaqEntity({
     required this.id,
@@ -12,6 +11,5 @@ class FaqEntity {
     required this.image,
     required this.question,
     required this.answer,
-    this.isExpanded = false,
   });
 }

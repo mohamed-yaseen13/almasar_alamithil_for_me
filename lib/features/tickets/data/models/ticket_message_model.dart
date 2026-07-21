@@ -1,6 +1,5 @@
 import 'package:provider/provider.dart';
 import 'package:voice_message_package/voice_message_package.dart';
-
 import '../../../../core/constants/constants.dart';
 import '../../../../core/helper_function/convert.dart';
 import '../../domain/entities/ticket_message_entity.dart';
@@ -29,12 +28,15 @@ class TicketMessageModel extends TicketMessageEntity {
         onComplete: () {},
         onPause: () {},
         onPlaying: () {
-         Provider.of<TicketMessageProvider>(Constants.globalContext(),listen:false).stopAllControllers(json['message']);
+          Constants.globalContext()
+              .read<TicketMessageProvider>()
+              .stopAllControllers(json['message']);
         },
         onError: (err) {},
         isFile: false,
-        maxDuration:
-        Duration(seconds: convertDataToDouble(json['duration']).toInt()),
+        maxDuration: Duration(
+          seconds: convertDataToDouble(json['duration']).toInt(),
+        ),
       );
     }
 
@@ -46,18 +48,20 @@ class TicketMessageModel extends TicketMessageEntity {
       sender: json['sender'],
       isFile: false,
       voiceController: voiceController,
-      duration: json['duration'] != null ? convertDataToDouble(json['duration']) : null,
+      duration: json['duration'] != null
+          ? convertDataToDouble(json['duration'])
+          : null,
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
     );
   }
 
-
   Map<String, dynamic> toJson() {
-    if(type =="image"){
-      isFile =true;
+    bool isFile = false;
+    if (type == "image") {
+      isFile = true;
     }
-    return  {
+    return {
       'id': id,
       'created_at': createdAt.toIso8601String(),
       'type': type,

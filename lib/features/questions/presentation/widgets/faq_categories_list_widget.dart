@@ -1,6 +1,4 @@
-import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:almasar_alamithil/features/questions/presentation/widgets/faq_category_widget.dart';
 import 'package:flutter/material.dart';
@@ -41,10 +39,6 @@ class FaqCategoriesListWidget extends StatelessWidget {
     return Column(
       spacing: 24.h,
       children: [
-        // Text(
-        //   LanguageProvider.translate('question', 'help'),
-        //   style: context.text.titleMedium,
-        // ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(

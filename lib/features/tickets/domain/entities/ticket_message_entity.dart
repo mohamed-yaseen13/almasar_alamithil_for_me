@@ -1,24 +1,22 @@
 import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:voice_message_package/voice_message_package.dart';
-// import 'package:voice_message_package/voice_message_package.dart';
 
 class TicketMessageEntity extends Equatable {
-  int id;
-  int ticketId;
-  String message;
-  String type;
-  String sender;
-  double? duration;
-  DateTime createdAt;
-  DateTime updatedAt;
-  VoiceController? voiceController;
-  bool isFile;
+  final int id;
+  final int ticketId;
+  final String message;
+  final String type;
+  final String sender;
+  final double? duration;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final VoiceController? voiceController;
+  final bool isFile;
 
-  TicketMessageEntity({
+  const TicketMessageEntity({
     required this.id,
     required this.ticketId,
     required this.message,
@@ -43,12 +41,14 @@ class TicketMessageEntity extends Equatable {
     updatedAt,
   ];
 
-
-  bool fromMe(){
-    return sender=="user";
-  }
-  ImageProvider imageProvider(){
-    return (isFile?FileImage(File(message)):CachedNetworkImageProvider(message)) as ImageProvider;
+  bool fromMe() {
+    return sender == "user";
   }
 
+  ImageProvider imageProvider() {
+    return (isFile
+            ? FileImage(File(message))
+            : CachedNetworkImageProvider(message))
+        as ImageProvider;
+  }
 }

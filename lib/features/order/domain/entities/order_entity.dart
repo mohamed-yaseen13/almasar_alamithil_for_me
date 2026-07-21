@@ -6,13 +6,10 @@ import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_status.dart';
-import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 import '../../../../core/constants/constants.dart';
-
 
 class OrderEntity {
   int id;
@@ -48,8 +45,8 @@ class OrderEntity {
   AddressEntity? address;
   BranchEntity? branch;
   bool? rate;
-  DateTime startAt,endAt;
-  List<String> features ;
+  DateTime startAt, endAt;
+  List<String> features;
 
   OrderEntity({
     required this.id,
@@ -127,11 +124,12 @@ class OrderEntity {
             '${convertDateToStringDMMMY(startAt)} - ${convertDateToStringDMMMY(endAt)} (${LanguageProvider.translate('rent_periods', rentPeriodKey)})',
         'title': LanguageProvider.translate('car', 'rent_period'),
       },
-      if(time!=null){
-        'icon': AppImages.timeIcon2,
-        "text": convertStringToTime(time),
-        'title': LanguageProvider.translate('car', 'delivery_time'),
-      },
+      if (time != null)
+        {
+          'icon': AppImages.timeIcon2,
+          "text": convertStringToTime(time),
+          'title': LanguageProvider.translate('car', 'delivery_time'),
+        },
       {
         'icon': AppImages.locationIcon2,
         "text": location,
@@ -238,7 +236,6 @@ class OrderEntity {
     return "${LanguageProvider.translate('order', 'total_period')} : "
         "${LanguageProvider.translate('rent_periods', rentPeriodKey)}";
   }
-
 }
 
 class TripDetailsEntity {
