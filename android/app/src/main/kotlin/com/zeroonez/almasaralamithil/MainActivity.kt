@@ -1,4 +1,4 @@
-package com.zeroonez.almasar_alamithil
+package com.zeroonez.almasaralamithil
 
 import io.flutter.embedding.android.FlutterActivity
 
