@@ -26,7 +26,6 @@ class CarSpecsRowWidget extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: Row(
                 spacing: 4.w,
-                // runSpacing: 4.h,
                 children: List.generate(min(specs.length, 2), (index) {
                   return CarSpecWidget(spec: specs[index]);
                 }),

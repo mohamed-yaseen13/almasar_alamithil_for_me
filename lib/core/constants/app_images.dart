@@ -136,6 +136,7 @@ class AppImages {
   static const String addressIcon = "assets/icons/settings/address_icon.svg";
   static const String privacyIcon = "assets/icons/settings/privacy_icon.svg";
   static const String usIcon = "assets/icons/settings/us_icon.svg";
+  static const String languageIcon = "assets/icons/settings/language_icon.svg";
   static const String questionsIcon =
       "assets/icons/settings/questions_icon.svg";
   static const String logoutIcon = "assets/icons/settings/logout_icon.svg";
@@ -179,7 +180,6 @@ class AppImages {
       "assets/icons/question/delivery_period_icon.svg";
   static const String paymentMethodsIcon =
       "assets/icons/question/payment_methods_icon.svg";
-
 
   static const String addTicket = 'assets/images/settings/add_ticket.png';
   static const String addIcon = 'assets/images/settings/tickets.svg';

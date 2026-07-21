@@ -14,6 +14,7 @@ import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_
 import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/providers/home_provider.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_selector_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:almasar_alamithil/features/notifications/presentation/provider/notification_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/all_orders_page/all_orders_filter_provider.dart';
@@ -102,8 +103,11 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AddTicketProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => ImportantTicketValuesProvider()),
         ChangeNotifierProvider(create: (_) => TicketMessageProvider(sl.get())),
-        ChangeNotifierProvider(create: (_) => TicketsCategoryProvider(sl.get())),
+        ChangeNotifierProvider(
+          create: (_) => TicketsCategoryProvider(sl.get()),
+        ),
         ChangeNotifierProvider(create: (_) => TicketsProvider(sl.get())),
+        ChangeNotifierProvider(create: (_) => LanguageSelectorProvider()),
       ],
       child: child,
     );

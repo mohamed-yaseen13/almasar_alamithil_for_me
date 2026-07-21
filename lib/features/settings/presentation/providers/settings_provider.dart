@@ -10,6 +10,7 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/profile_setting_entity.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
@@ -82,6 +83,13 @@ class SettingsProvider extends ChangeNotifier {
           checkGuest(() {
             context.read<WalletProvider>().goToPage({'page': 1});
           });
+        },
+      ),
+      ProfileSettingEntity(
+        icon: AppImages.languageIcon,
+        name: 'language',
+        onTap: () {
+          Constants.globalContext().read<LanguageProvider>().goTo();
         },
       ),
       ProfileSettingEntity(

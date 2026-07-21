@@ -321,7 +321,8 @@
     "questions": "الاسئله الشائعه",
     "logout": "تسجيل الخروج",
     "login": "تسجيل دخول",
-    "delete_account": "حذف الحساب"
+    "delete_account": "حذف الحساب",
+    "language": "اللغة"
   },
   "branch": {
     "all": "الكل",

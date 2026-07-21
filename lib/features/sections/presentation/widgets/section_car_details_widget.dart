@@ -30,15 +30,18 @@ class SectionCarDetailsWidget extends StatelessWidget {
                 style: context.text.titleMedium!.copyWith(fontSize: 12.sp),
               ),
               Spacer(),
-              if((car.rate??0)>0)CarRateWidget(rate: car.rate.toString()),
+              if ((car.rate ?? 0) > 0) CarRateWidget(rate: car.rate.toString()),
             ],
           ),
           SizedBox(height: 12.h),
-          Row(
-            spacing: 4.w,
-            children: List.generate(min(specs.length, 2), (index) {
-              return CarSpecWidget(spec: specs[index]);
-            }),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              spacing: 4.w,
+              children: List.generate(min(specs.length, 2), (index) {
+                return CarSpecWidget(spec: specs[index]);
+              }),
+            ),
           ),
           SizedBox(height: 8.h),
           ButtonWidget(

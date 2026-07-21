@@ -2,20 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CheckBoxWidget extends StatelessWidget {
+  final bool check;
+  final void Function(bool val) onChange;
+  final double? width;
+  final double? height;
+
   const CheckBoxWidget({
     super.key,
     required this.check,
     required this.onChange,
-    this.padding,
     this.height,
     this.width,
   });
-
-  final bool check;
-  final EdgeInsets? padding;
-  final void Function(bool val) onChange;
-  final double? width;
-  final double? height;
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +23,6 @@ class CheckBoxWidget extends StatelessWidget {
       onTap: () => onChange(!check),
       borderRadius: BorderRadius.circular(8.r),
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 2.w),
-        padding: padding ?? EdgeInsets.all(0.5.w),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
           border: Border.all(

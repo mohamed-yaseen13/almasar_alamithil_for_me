@@ -1,4 +1,10 @@
+import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
+import 'package:almasar_alamithil/features/language/domain/entities/language_entity.dart';
+import 'package:almasar_alamithil/features/language/presentation/pages/languages_page.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_selector_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/helper_function/api.dart';
 import '../../../../core/helper_function/navigation.dart';
@@ -37,7 +43,6 @@ class LanguageProvider extends ChangeNotifier {
   Future fetchLocale() async {
     var prefs = await SharedPreferences.getInstance();
 
-    await prefs.setString('language_code', 'ar');
     String? language = prefs.getString('language_code');
     if (language == null) {
       Locale locale = ui.PlatformDispatcher.instance.locale;
@@ -66,6 +71,7 @@ class LanguageProvider extends ChangeNotifier {
     notifyListeners();
     afterChangeLanguage();
   }
+
   Future afterChangeLanguage() async {
     navPARU(const SplashPage());
   }
@@ -93,5 +99,15 @@ class LanguageProvider extends ChangeNotifier {
     // LanguageProvider languageProvider = Provider.of(Constants.globalContext(),listen: false);
     // return languageProvider.getTranslate(key,value);
     return Translate.translate(key, value);
+  }
+
+  List<LanguageEntity> langs = [
+    LanguageEntity(id: 0, name: 'العربية', locale: Locale('ar')),
+    LanguageEntity(id: 1, name: 'English', locale: Locale('en')),
+  ];
+
+  void goTo() async {
+    Constants.globalContext().read<LanguageSelectorProvider>().init();
+    await bottomSheetDialog(LanguagesPage());
   }
 }

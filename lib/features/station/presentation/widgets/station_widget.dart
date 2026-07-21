@@ -38,30 +38,37 @@ class StationWidget extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                width: 48.w,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.r),
-                  color: context.colors.primary.withAlpha(25),
-                ),
-                child: Center(
-                  child: SvgWidget(
-                    svg: context.read<StationProvider>().isAirport
-                        ? AppImages.planeIcon
-                        : AppImages.stationIcon,
-                    width: 20.w,
-                    height: 20.h,
+              ...[
+                Container(
+                  width: 48.w,
+                  height: 48.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    color: context.colors.primary.withAlpha(25),
+                  ),
+                  child: Center(
+                    child: SvgWidget(
+                      svg: context.read<StationProvider>().isAirport
+                          ? AppImages.planeIcon
+                          : AppImages.stationIcon,
+                      width: 20.w,
+                      height: 20.h,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(width: 12.w),
-              Text(
-                LanguageProvider.translate('home', entity.name),
-                style: context.text.titleMedium,
-              ),
-              Spacer(),
+                SizedBox(width: 12.w),
+                Flexible(
+                  child: Text(
+                    LanguageProvider.translate('home', entity.name),
+                    style: context.text.titleMedium,
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
+                ),
+              ],
               isSelected
                   ? SvgWidget(svg: AppImages.stationSelectedIcon)
                   : Icon(Icons.arrow_forward_ios_rounded, size: 12.sp),

@@ -261,7 +261,7 @@
     "cash": "Cash on Delivery",
     "payment_method": "Payment Method",
     "additions_cost": "Add-ons Cost",
-    "tax": "VAT (*num*%)",
+    "tax": "Tax (*num*%)",
     "total": "Total Amount: ",
     "now": "Current",
     "past": "Past",
@@ -319,7 +319,8 @@
     "questions": "FAQ",
     "logout": "Logout",
     "login": "Login",
-    "delete_account": "Delete Account"
+    "delete_account": "Delete Account",
+    "language": "Language"
   },
   "branch": {
     "all": "All",

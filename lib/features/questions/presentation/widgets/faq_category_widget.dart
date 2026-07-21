@@ -29,13 +29,13 @@ class FaqCategoryWidget extends StatelessWidget {
       },
       child: Container(
         width: 115.w,
-        height: 115.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
           color: color,
         ),
         padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SvgWidget(svg: icon),
