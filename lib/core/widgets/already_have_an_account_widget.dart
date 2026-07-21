@@ -9,7 +9,7 @@ class AlreadyHaveAnAccountWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: GestureDetector(
+      child: InkWell(
         onTap: () {
           // context.read<LoginProvider>().goTo();
         },

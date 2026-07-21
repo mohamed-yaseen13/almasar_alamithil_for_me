@@ -7,7 +7,7 @@ class MapBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: () => Navigator.pop(context),
       child: Container(
         padding: EdgeInsets.all(12.sp),

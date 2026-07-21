@@ -62,7 +62,7 @@ class FavoriteProvider extends ChangeNotifier {
 
   void toggleFavorite(CarEntity car) {
     if (!ProfileProvider.isLogin) {
-      showGuestDialog();
+      GuestDialog();
       return;
     }
     usecase.updateFavorite({'id': car.id});

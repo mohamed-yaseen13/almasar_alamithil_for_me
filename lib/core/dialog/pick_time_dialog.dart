@@ -23,5 +23,3 @@ Future<String?> selectTime({String? time}) async {
   }
   return convertTimeOfDayToString(pickedTime);
 }
-
-

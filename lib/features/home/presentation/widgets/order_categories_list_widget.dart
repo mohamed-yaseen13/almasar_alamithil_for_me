@@ -22,7 +22,7 @@ class OrderCategoriesListWidget extends StatelessWidget {
           spacing: 12.w,
           children: List.generate(orderCategoriesList.length, (index) {
             return Expanded(
-              child: GestureDetector(
+              child: InkWell(
                 onTap: () async {
                   homeProvider.orderCategoriesOnTap(index);
                 },

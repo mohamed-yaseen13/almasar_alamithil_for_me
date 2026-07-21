@@ -16,7 +16,7 @@ class OrderFilterWidget extends StatelessWidget {
     final allOrdersFilterProvider = context.read<AllOrdersFilterProvider>();
     final isSelected = allOrdersFilterProvider.isSelected(entity);
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         allOrdersFilterProvider.onSelect(entity);
       },

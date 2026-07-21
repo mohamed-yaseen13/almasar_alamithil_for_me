@@ -18,7 +18,7 @@ class CreateOrderPaymentMethodWidget extends StatelessWidget {
     final paymentMethodProvider = context.read<PaymentMethodProvider>();
     final isSelected = paymentMethodProvider.isSelected(entity);
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         paymentMethodProvider.onSelect(entity);
       },

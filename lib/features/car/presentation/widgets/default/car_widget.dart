@@ -11,15 +11,15 @@ import 'package:provider/provider.dart';
 
 class CarWidget extends StatelessWidget {
   final CarEntity car;
-  final Map<String,dynamic>? extraData;
+  final Map<String, dynamic>? extraData;
   const CarWidget({super.key, required this.car, this.extraData});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: () {
-        Map<String,dynamic> data = {'car_id': car.id};
-        if(extraData!=null){
+        Map<String, dynamic> data = {'car_id': car.id};
+        if (extraData != null) {
           data.addAll(extraData!);
         }
         context.read<CarDetailsProvider>().goToPage(data);

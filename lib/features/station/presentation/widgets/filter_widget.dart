@@ -17,7 +17,7 @@ class FilterWidget extends StatelessWidget {
     final stationFilterProvider = context.read<StationFilterProvider>();
     final isSelected = stationFilterProvider.isSelected(filter);
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         stationFilterProvider.onSelect(filter);
       },

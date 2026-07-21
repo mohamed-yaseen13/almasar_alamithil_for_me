@@ -16,7 +16,7 @@ class TimerWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        GestureDetector(
+        InkWell(
           onTap: () {
             otpProvider.resend();
           },

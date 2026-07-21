@@ -42,7 +42,7 @@ class OtpBottomSheetWidget extends StatelessWidget {
               text: 'confirm',
             ),
             SizedBox(height: 24.h),
-            GestureDetector(
+            InkWell(
               onTap: () {
                 navPop();
               },

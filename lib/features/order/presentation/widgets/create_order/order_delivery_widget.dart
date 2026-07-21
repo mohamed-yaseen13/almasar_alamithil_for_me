@@ -22,7 +22,7 @@ class OrderDeliveryWidget extends StatelessWidget {
     final isAddressAndNotLogin =
         entity.name == 'delivery' && !ProfileProvider.isLogin;
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         if (isAddressAndNotLogin) {
           return;

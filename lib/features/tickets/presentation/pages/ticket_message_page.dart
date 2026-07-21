@@ -20,7 +20,7 @@ class TicketMessagePage extends StatelessWidget {
         ticketMessageProvider.scrollToBottom();
       });
     }
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         FocusScope.of(context).unfocus();
       },

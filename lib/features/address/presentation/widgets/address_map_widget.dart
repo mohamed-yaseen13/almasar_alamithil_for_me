@@ -19,7 +19,7 @@ class AddressMapWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
+        InkWell(
           onTap: () => provider.goToMapPage(context),
           child: Container(
             height: 160.h,

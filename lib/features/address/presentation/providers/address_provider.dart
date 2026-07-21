@@ -48,7 +48,7 @@ class AddressProvider extends ChangeNotifier {
 
   void goToPage([Map<String, dynamic>? inputs]) {
     if (!ProfileProvider.isLogin) {
-      showGuestDialog();
+      GuestDialog();
       return;
     }
     Constants.globalContext().read<AddressSelectorProvider>().reset();
@@ -89,23 +89,21 @@ class AddressProvider extends ChangeNotifier {
   // String? selectedLocationAddress;
   GoogleMapController? googleMapController;
 
-
-  void addEditAddress(AddressEntity address){
-    int index = data?.indexWhere((e)=>e.id==address.id)??-1;
-    if(index==-1){
+  void addEditAddress(AddressEntity address) {
+    int index = data?.indexWhere((e) => e.id == address.id) ?? -1;
+    if (index == -1) {
       data!.insert(0, address);
-    }else{
+    } else {
       data![index] = address;
     }
     notifyListeners();
   }
-  void deleteAddressList(int id){
-    int index = data?.indexWhere((e)=>e.id==id)??-1;
-    if(index!=-1){
+
+  void deleteAddressList(int id) {
+    int index = data?.indexWhere((e) => e.id == id) ?? -1;
+    if (index != -1) {
       data!.removeAt(index);
       notifyListeners();
     }
-
   }
-
 }

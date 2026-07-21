@@ -39,7 +39,6 @@ class WalletProvider extends ChangeNotifier {
 
     final Map<String, dynamic> params = {'page': pageIndex};
 
-
     final response = await usecase.getWalletOperations(params);
     response.fold(
       (l) {
@@ -68,7 +67,7 @@ class WalletProvider extends ChangeNotifier {
 
   void goToPage([Map<String, dynamic>? inputs]) {
     if (!ProfileProvider.isLogin) {
-      showGuestDialog();
+      GuestDialog();
       return;
     }
     this.inputs = inputs;

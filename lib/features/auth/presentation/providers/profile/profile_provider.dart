@@ -27,7 +27,7 @@ class ProfileProvider extends ChangeNotifier {
 
   void goTo({String? text}) {
     if (!isLogin) {
-      showGuestDialog();
+      GuestDialog();
       return;
     }
     initInputs();

@@ -54,8 +54,8 @@ class NavBarProvider extends ChangeNotifier {
       return;
     }
 
-    if([1,2].contains(index)&&!ProfileProvider.isLogin){
-      showGuestDialog();
+    if ([1, 2].contains(index) && !ProfileProvider.isLogin) {
+      GuestDialog();
       return;
     }
     currentIndex = index;

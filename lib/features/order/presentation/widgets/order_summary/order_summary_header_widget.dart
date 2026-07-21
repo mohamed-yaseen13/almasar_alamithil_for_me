@@ -12,7 +12,7 @@ class OrderSummaryHeaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        GestureDetector(
+        InkWell(
           onTap: () {
             context.read<NavBarProvider>().goTo();
           },

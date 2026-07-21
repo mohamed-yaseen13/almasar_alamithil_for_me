@@ -14,7 +14,7 @@ class ProfileUserAvatarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final profileProvider = context.read<ProfileProvider>();
 
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         profileProvider.pickProfileImage();
       },

@@ -10,7 +10,7 @@ class AdWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         context.read<CarsProvider>().goToPage({'type': 'day'});
       },

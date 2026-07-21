@@ -16,7 +16,7 @@ class AddressTypeWidget extends StatelessWidget {
     final addressTypeProvider = context.watch<AddressTypeProvider>();
     final isSelected = addressTypeProvider.isSelected(entity);
 
-    return GestureDetector(
+    return InkWell(
       onTap: () async {
         addressTypeProvider.onSelect(entity);
       },
