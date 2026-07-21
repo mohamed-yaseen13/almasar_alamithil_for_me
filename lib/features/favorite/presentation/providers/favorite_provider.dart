@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
@@ -60,9 +61,9 @@ class FavoriteProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void toggleFavorite(CarEntity car) {
+  void toggleFavorite(CarEntity car) async {
     if (!ProfileProvider.isLogin) {
-      GuestDialog();
+      await bottomSheetDialog(GuestDialog());
       return;
     }
     usecase.updateFavorite({'id': car.id});

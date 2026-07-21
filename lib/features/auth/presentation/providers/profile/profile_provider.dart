@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/prefs.dart';
@@ -25,9 +26,9 @@ class ProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void goTo({String? text}) {
+  void goTo({String? text}) async {
     if (!isLogin) {
-      GuestDialog();
+      await bottomSheetDialog(GuestDialog());
       return;
     }
     initInputs();

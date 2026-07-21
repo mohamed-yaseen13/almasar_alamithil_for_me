@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
@@ -46,9 +47,9 @@ class AddressProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void goToPage([Map<String, dynamic>? inputs]) {
+  void goToPage([Map<String, dynamic>? inputs]) async {
     if (!ProfileProvider.isLogin) {
-      GuestDialog();
+      await bottomSheetDialog(GuestDialog());
       return;
     }
     Constants.globalContext().read<AddressSelectorProvider>().reset();

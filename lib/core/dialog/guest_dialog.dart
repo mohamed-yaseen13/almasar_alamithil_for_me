@@ -19,6 +19,7 @@ class GuestDialog extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
       child: Column(
+        spacing: 12.h,
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
@@ -27,43 +28,36 @@ class GuestDialog extends StatelessWidget {
             height: 87.h,
             fit: BoxFit.cover,
           ),
-          SizedBox(height: 12.h),
           Text(
-            LanguageProvider.translate('auth', 'logout'),
+            LanguageProvider.translate('warning', 'must_login'),
             style: context.text.titleMedium!.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
-          SizedBox(height: 12.h),
           Text(
-            LanguageProvider.translate('auth', 'logout2'),
+            LanguageProvider.translate('warning', 'must_login_first'),
             style: context.text.bodyMedium,
           ),
-
-          SizedBox(height: 12.h),
           TextButton(
             onPressed: () {
               navPop();
-              Constants.globalContext().read<LoginProvider>().goTo();
             },
             child: Text(
-              LanguageProvider.translate('buttons', 'logout'),
+              LanguageProvider.translate('buttons', 'cancel'),
               style: context.text.titleMedium!.copyWith(
                 fontSize: 16.sp,
                 color: context.colors.primary,
               ),
             ),
           ),
-          SizedBox(height: 12.h),
-
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 18.w),
             child: ButtonWidget(
               onTap: () {
                 navPop();
+                Constants.globalContext().read<LoginProvider>().goTo();
               },
-              text: 'cancel',
-              color: Color(0xFFFE5E48),
+              text: 'login',
               textStyle: context.text.headlineLarge!.copyWith(
                 fontSize: 16.sp,
                 color: Colors.white,

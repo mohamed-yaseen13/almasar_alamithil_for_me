@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
@@ -49,13 +50,13 @@ class NavBarProvider extends ChangeNotifier {
     ),
   ];
 
-  void setIndex(int index) {
+  void setIndex(int index) async {
     if (currentIndex == index) {
       return;
     }
 
     if ([1, 2].contains(index) && !ProfileProvider.isLogin) {
-      GuestDialog();
+      await bottomSheetDialog(GuestDialog());
       return;
     }
     currentIndex = index;

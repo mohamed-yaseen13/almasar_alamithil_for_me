@@ -65,9 +65,9 @@ class WalletProvider extends ChangeNotifier {
     await getData();
   }
 
-  void goToPage([Map<String, dynamic>? inputs]) {
+  void goToPage([Map<String, dynamic>? inputs]) async {
     if (!ProfileProvider.isLogin) {
-      GuestDialog();
+      await bottomSheetDialog(GuestDialog());
       return;
     }
     this.inputs = inputs;

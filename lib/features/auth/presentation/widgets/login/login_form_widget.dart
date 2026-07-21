@@ -4,13 +4,13 @@ import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
 import 'package:almasar_alamithil/core/widgets/validation_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../core/helper_function/navigation.dart';
 import '../../../../settings/presentation/pages/webview_page.dart';
 
@@ -19,7 +19,9 @@ class LoginFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loginProvider = context.read<LoginProvider>();
+    final loginProvider = context.watch<LoginProvider>();
+    final driverProvider = context.watch<DriverProvider>();
+
     final style = context.text.bodyMedium;
 
     return Form(
@@ -27,7 +29,11 @@ class LoginFormWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListTextFieldWidget(inputs: loginProvider.loginInputs),
+          ListTextFieldWidget(
+            inputs: loginProvider.isUser
+                ? loginProvider.loginInputs
+                : driverProvider.driverInputs,
+          ),
           SizedBox(height: 12.h),
           Row(
             children: [
