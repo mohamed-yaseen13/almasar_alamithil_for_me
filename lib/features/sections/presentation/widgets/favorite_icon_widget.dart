@@ -14,7 +14,7 @@ class FavoriteIconWidget extends StatelessWidget {
     final provider = context.watch<FavoriteProvider>();
 
     return Positioned.directional(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       top: 4.h,
       start: 4.w,
       child: InkWell(

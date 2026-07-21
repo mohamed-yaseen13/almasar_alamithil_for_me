@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_selector_provider.dart';
@@ -28,6 +29,11 @@ class LanguagesPage extends StatelessWidget {
           LanguagesListWidget(),
           ButtonWidget(
             onTap: () {
+              if (languageProvider.appLocal ==
+                  languageSelectorProvider.selectedEntity!.locale) {
+                navPop();
+                return;
+              }
               languageProvider.setLanguage(
                 languageSelectorProvider.selectedEntity!.locale,
               );

@@ -23,9 +23,10 @@ class OnboardingPage extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned.fill(top: 0, child: OnboardingPageViewWidget()),
-                  Positioned(
+                  Positioned.directional(
+                    textDirection: Directionality.of(context),
                     top: 64.h,
-                    left: 4.w,
+                    end: 4.w,
                     child: ButtonWidget(
                       borderRadius: 50.r,
                       height: 34.h,
@@ -39,8 +40,6 @@ class OnboardingPage extends StatelessWidget {
                 ],
               ),
             ),
-
-            // buttons
           ],
         ),
         bottomNavigationBar: CustomBottomNavBarWidget(

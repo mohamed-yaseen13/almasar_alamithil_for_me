@@ -22,7 +22,9 @@ class OnboardingPageViewWidget extends StatelessWidget {
         final page = onboardingProvider.pages[index];
         return Column(
           children: [
-            Expanded(child: SvgWidget(svg: page.image,fit: BoxFit.cover,)),
+            Expanded(
+              child: SvgWidget(svg: page.image, fit: BoxFit.cover),
+            ),
             SizedBox(height: 32.h),
             OnboardingDotsWidget(
               count: onboardingProvider.pages.length,
@@ -40,6 +42,7 @@ class OnboardingPageViewWidget extends StatelessWidget {
             Text(
               LanguageProvider.translate('onboarding', page.subTitle),
               style: context.text.titleMedium!,
+              textAlign: TextAlign.center,
             ),
           ],
         );

@@ -49,7 +49,7 @@ class OldPriceWidget extends StatelessWidget {
                   ],
                 ),
                 Positioned.directional(
-                  textDirection: TextDirection.rtl,
+                  textDirection: Directionality.of(context),
                   start: 0,
                   end: 0,
                   child: Container(height: 0.9.h, color: Colors.white),

@@ -43,7 +43,7 @@ class OrderSummaryPaymentMethodWidget extends StatelessWidget {
         ),
         if (isSelected)
           Positioned.directional(
-            textDirection: TextDirection.rtl,
+            textDirection: Directionality.of(context),
             top: 4.h,
             end: 4.w,
             child: SvgWidget(svg: AppImages.selectedIcon),
