@@ -23,7 +23,7 @@ class TicketWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: .015.sh, horizontal: .04.sw),
         margin: EdgeInsets.symmetric(vertical: .008.sh, horizontal: .06.sw),
         decoration: BoxDecoration(
-          color: context.colors.onSurface.withOpacity(0.05),
+          color: context.colors.onSurface.withAlpha(13),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
@@ -50,8 +50,9 @@ class TicketWidget extends StatelessWidget {
                       "ticket_category",
                     ).replaceFirst("*cat*", ticket.ticketCategory?.name ?? ""),
                     maxLines: 1,
-                    style: context.text.bodySmall!.copyWith(color: context.colors.onSecondary,),
-
+                    style: context.text.bodySmall!.copyWith(
+                      color: context.colors.onSecondary,
+                    ),
                   ),
                   SizedBox(height: .005.sh),
                   Text(
@@ -63,8 +64,9 @@ class TicketWidget extends StatelessWidget {
                       convertDateTimeToStringDMY(ticket.createdAt),
                     ),
                     maxLines: 1,
-                    style: context.text.bodySmall!.copyWith(color: context.colors.onSecondary,),
-
+                    style: context.text.bodySmall!.copyWith(
+                      color: context.colors.onSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -74,7 +76,10 @@ class TicketWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: .03.sw, vertical: .01.sh),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: .03.sw,
+                    vertical: .01.sh,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: const Color(

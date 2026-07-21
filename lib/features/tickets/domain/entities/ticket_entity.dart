@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-
 import 'ticket_message_entity.dart';
 
 class TicketEntity extends Equatable {
@@ -18,7 +17,7 @@ class TicketEntity extends Equatable {
   final TicketProblemCategoryEntity? ticketCategory;
   final List<TicketMessageEntity>? messages;
 
-  TicketEntity({
+  const TicketEntity({
     required this.id,
     required this.userId,
     required this.ticketCategory,
@@ -50,18 +49,15 @@ class TicketEntity extends Equatable {
     updatedAt,
     lastMessage,
     messages,
-  ];}
+  ];
+}
 
 class TicketProblemCategoryEntity extends Equatable {
   final int id;
   final String name;
 
-  const TicketProblemCategoryEntity({
-    required this.id,
-    required this.name,
-  });
+  const TicketProblemCategoryEntity({required this.id, required this.name});
 
   @override
-  List<Object?> get props => [id, name,];
-
+  List<Object?> get props => [id, name];
 }

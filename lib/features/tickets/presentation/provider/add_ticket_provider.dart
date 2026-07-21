@@ -102,10 +102,10 @@ class AddTicketProvider extends ChangeNotifier {
       } else if (element.key == "important") {
         ImportantTicketValuesProvider importantTicketValuesProvider =
             Provider.of(Constants.globalContext(), listen: false);
-        data['${element.key}'] = importantTicketValuesProvider.important;
+        data[element.key] = importantTicketValuesProvider.important;
       } else {
         if (element.controller.text.isNotEmpty) {
-          data['${element.key}'] = element.controller.text;
+          data[element.key] = element.controller.text;
         }
       }
     }

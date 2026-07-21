@@ -6,7 +6,7 @@ import '../../domain/entities/ticket_message_entity.dart';
 import '../../presentation/provider/ticket_message_provider.dart';
 
 class TicketMessageModel extends TicketMessageEntity {
-  TicketMessageModel({
+  const TicketMessageModel({
     required super.id,
     required super.ticketId,
     required super.message,

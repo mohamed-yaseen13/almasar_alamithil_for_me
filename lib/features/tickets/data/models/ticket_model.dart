@@ -2,7 +2,7 @@ import '../../domain/entities/ticket_entity.dart';
 import 'ticket_message_model.dart';
 
 class TicketModel extends TicketEntity {
-  TicketModel({
+  const TicketModel({
     required super.id,
     required super.userId,
     required super.ticketCategory,
@@ -20,9 +20,9 @@ class TicketModel extends TicketEntity {
   });
 
   factory TicketModel.fromJson(Map<String, dynamic> json) {
-    List<TicketMessageModel> messages=[];
-    if(json['messages']!=null){
-      for(var element in json['messages']){
+    List<TicketMessageModel> messages = [];
+    if (json['messages'] != null) {
+      for (var element in json['messages']) {
         messages.add(TicketMessageModel.fromJson(element));
       }
     }
@@ -50,17 +50,10 @@ class TicketModel extends TicketEntity {
   }
 }
 
-
 class TicketProblemCategoryModel extends TicketProblemCategoryEntity {
-  const TicketProblemCategoryModel({
-    required super.id,
-    required super.name,
-  });
+  const TicketProblemCategoryModel({required super.id, required super.name});
 
   factory TicketProblemCategoryModel.fromJson(Map<String, dynamic> json) {
-    return TicketProblemCategoryModel(
-      id: json['id'],
-      name: json['name'],
-    );
+    return TicketProblemCategoryModel(id: json['id'], name: json['name']);
   }
 }

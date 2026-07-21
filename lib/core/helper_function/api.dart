@@ -81,8 +81,8 @@ class ApiHandel {
         cancelToken: cancelToken,
       );
 
-      log('GET URL: ${path} , GET DATA');
-      log('GET DATA: ${data}');
+      log('GET URL: $path , GET DATA');
+      log('GET DATA: $data');
       log('GET STATUS: ${response.statusCode}');
       // log('GET DATA: ${response.data}');
       // log('FULL URL: ${response.requestOptions.uri}');
@@ -123,8 +123,8 @@ class ApiHandel {
           listen: false,
         ).setData,
       );
-      log('POST URL: ${path} , POST DATA');
-      log('POST DATA: ${data}');
+      log('POST URL: $path , POST DATA');
+      log('POST DATA: $data');
       log('STATUS: ${response.statusCode}');
       log('DATA TYPE: ${response.data.runtimeType}');
       // log('DATA: ${response.data}');

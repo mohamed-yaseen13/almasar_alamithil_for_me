@@ -20,8 +20,7 @@ import '../../domain/usecases/tickets_use_case.dart';
 import '../pages/ticket_message_page.dart';
 import 'tickets_provider.dart';
 
-class TicketMessageProvider extends ChangeNotifier{
-
+class TicketMessageProvider extends ChangeNotifier {
   TicketEntity? ticketEntity;
   final TextEditingController controller = TextEditingController();
   ScrollController controllerList = ScrollController();
@@ -40,21 +39,21 @@ class TicketMessageProvider extends ChangeNotifier{
   }
 
   void scrollToBottom() async {
-    try {
-      if (controllerList.hasClients) {
-        await controllerList.animateTo(
-          controllerList.position.minScrollExtent,
-          curve: Curves.linear,
-          duration: const Duration(milliseconds: 100),
-        );
-      } else {}
-    } catch (e) {}
+    if (controllerList.hasClients) {
+      await controllerList.animateTo(
+        controllerList.position.minScrollExtent,
+        curve: Curves.linear,
+        duration: const Duration(milliseconds: 100),
+      );
+    }
   }
 
   void selectImageChat() async {
     XFile? image = await chooseMedia<XFile?>();
     if (image != null) {
-      navP(ImagePreviewWidget(img: image, showSendButton: true,isTicket: true,));
+      navP(
+        ImagePreviewWidget(img: image, showSendButton: true, isTicket: true),
+      );
     }
   }
 
@@ -91,14 +90,16 @@ class TicketMessageProvider extends ChangeNotifier{
       voiceController: type != "audio"
           ? null
           : VoiceController(
-        audioSrc: file!.path,
-        onComplete: () {},
-        onPause: () {},
-        onPlaying: () => stopAllControllers(file!.path),
-        onError: (err) {},
-        isFile: true,
-        maxDuration: Duration(seconds: (sec ?? 0).toInt()),
-      ), sender: 'user', updatedAt: DateTime.now(),
+              audioSrc: file!.path,
+              onComplete: () {},
+              onPause: () {},
+              onPlaying: () => stopAllControllers(file!.path),
+              onError: (err) {},
+              isFile: true,
+              maxDuration: Duration(seconds: (sec ?? 0).toInt()),
+            ),
+      sender: 'user',
+      updatedAt: DateTime.now(),
     );
     ticketEntity?.messages?.insert(0, message);
     if (message.message.isNotEmpty && isSocketConnected) {
@@ -116,11 +117,14 @@ class TicketMessageProvider extends ChangeNotifier{
   void goToMessagePage({required int id}) {
     getTicketDetails(id: id);
     inPage = true;
-    navP(const TicketMessagePage(), then: (val) {
-      delay(300).then((_) => clear());
-      inPage = false;
-      closeConnection();
-    });
+    navP(
+      const TicketMessagePage(),
+      then: (val) {
+        delay(300).then((_) => clear());
+        inPage = false;
+        closeConnection();
+      },
+    );
     scrollToBottom();
   }
 
@@ -128,48 +132,59 @@ class TicketMessageProvider extends ChangeNotifier{
     notifyListeners();
   }
 
-  Future getTicketDetails({required int id,bool fromNoti=false}) async {
-    Map<String, dynamic> data = {
-      'ticket_id': id,
-    };
+  Future getTicketDetails({required int id, bool fromNoti = false}) async {
+    Map<String, dynamic> data = {'ticket_id': id};
     var response = await ticketsUseCase.getTicketDetails(data);
     response.fold((l) => showToast(l.message ?? ""), (r) {
-      if(ticketEntity?.id == id){
+      if (ticketEntity?.id == id) {
         ticketEntity = r;
       }
-      if(fromNoti){
-        Provider.of<TicketsProvider>(Constants.globalContext(),listen: false).updateTicketStatus(r);
-      }else{
+      if (fromNoti) {
+        Provider.of<TicketsProvider>(
+          Constants.globalContext(),
+          listen: false,
+        ).updateTicketStatus(r);
+      } else {
         ticketEntity = r;
       }
       startSocketConnection();
       notifyListeners();
-    },
-    );
+    });
   }
 
   void startSocketConnection() {
     if (isSocketConnected) return;
 
-    socket = WebSocketChannel.connect(
-      Uri.parse(Constants.webSocketLink,),
-    );
+    socket = WebSocketChannel.connect(Uri.parse(Constants.webSocketLink));
     isSocketConnected = true;
-    socket.stream.listen((event) {
-      try {
+    socket.stream.listen(
+      (event) {
         final data = jsonDecode(event);
         if (data["event"] == "new_message") {
           final messageData = jsonDecode(data["data"]);
-          if(messageData['sender'] == "admin"){
-            ticketEntity?.messages?.insert(0, TicketMessageModel(id: 0, ticketId: 0, message: messageData["message"],
-              type: messageData['type'], sender: 'admin', isFile: false, createdAt: DateTime.now(), duration: null,
-              voiceController: null, updatedAt: DateTime.now(),));
-            notifyListeners();}
+          if (messageData['sender'] == "admin") {
+            ticketEntity?.messages?.insert(
+              0,
+              TicketMessageModel(
+                id: 0,
+                ticketId: 0,
+                message: messageData["message"],
+                type: messageData['type'],
+                sender: 'admin',
+                isFile: false,
+                createdAt: DateTime.now(),
+                duration: null,
+                voiceController: null,
+                updatedAt: DateTime.now(),
+              ),
+            );
+            notifyListeners();
+          }
         }
         if (data["event"] == "pusher:connection_established") {
           final subscribeData = {
             "event": "pusher:subscribe",
-            "data": {"channel": "ticket_${ticketEntity?.id}"}
+            "data": {"channel": "ticket_${ticketEntity?.id}"},
           };
           socket.sink.add(jsonEncode(subscribeData));
         }
@@ -177,25 +192,28 @@ class TicketMessageProvider extends ChangeNotifier{
           final pongResponse = {"event": "pusher:pong"};
           socket.sink.add(jsonEncode(pongResponse));
         }
-      } catch (e) {}
-    }, onError: (error) async{
-      isSocketConnected = false;
-      closeConnection();
-      debugPrint('socket error ');
-      debugPrint(error.toString());
-      if(inPage){
-        await delay(1000);
-        startSocketConnection();
-      }
-    }, onDone: () async{
-      isSocketConnected = false;
-      closeConnection();
-      debugPrint('socket error ');
-      if(inPage){
-        await delay(1000);
-        startSocketConnection();
-      }
-    },cancelOnError: true,);
+      },
+      onError: (error) async {
+        isSocketConnected = false;
+        closeConnection();
+        debugPrint('socket error ');
+        debugPrint(error.toString());
+        if (inPage) {
+          await delay(1000);
+          startSocketConnection();
+        }
+      },
+      onDone: () async {
+        isSocketConnected = false;
+        closeConnection();
+        debugPrint('socket error ');
+        if (inPage) {
+          await delay(1000);
+          startSocketConnection();
+        }
+      },
+      cancelOnError: true,
+    );
   }
 
   bool checkMessageOfThisChat(int id) {
@@ -212,4 +230,3 @@ class TicketMessageProvider extends ChangeNotifier{
     }
   }
 }
-

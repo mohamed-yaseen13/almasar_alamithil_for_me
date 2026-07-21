@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-
 import '../../features/tickets/presentation/provider/ticket_message_provider.dart';
 import '../constants/constants.dart';
 import '../helper_function/navigation.dart';
@@ -32,37 +31,40 @@ class ImagePreviewWidget extends StatelessWidget {
     final textTheme = theme.textTheme;
 
     return Scaffold(
-      backgroundColor: colors.background, // theme-aware
+      backgroundColor: theme.scaffoldBackgroundColor,
       bottomNavigationBar: !showSendButton
           ? null
           : Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ButtonWidget(
-            onTap: () {
-              navPop();
-              if(isTicket){
-                Provider.of<TicketMessageProvider>(context,listen: false).addMessage(file: img!, type: 'image');
-              }else{
-                // Provider.of<MessageProvider>(context,listen: false).addMessage(file: img!, type: 'image');
-              }
-            },
-            text: 'send',
-            textStyle: textTheme.bodyMedium?.copyWith(
-              color: colors.onPrimary,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ButtonWidget(
+                  onTap: () {
+                    navPop();
+                    if (isTicket) {
+                      Provider.of<TicketMessageProvider>(
+                        context,
+                        listen: false,
+                      ).addMessage(file: img!, type: 'image');
+                    } else {
+                      // Provider.of<MessageProvider>(context,listen: false).addMessage(file: img!, type: 'image');
+                    }
+                  },
+                  text: 'send',
+                  textStyle: textTheme.bodyMedium?.copyWith(
+                    color: colors.onPrimary,
+                  ),
+                  color: colors.primary,
+                ),
+                SizedBox(height: .03.sh),
+              ],
             ),
-            color: colors.primary,
-          ),
-          SizedBox(height: .03.sh),
-        ],
-      ),
       extendBody: true,
       appBar: AppBar(
-        backgroundColor: colors.background, // theme-aware
+        backgroundColor: theme.scaffoldBackgroundColor, // theme-aware
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back,
-            color: colors.onBackground, // theme-aware
+            color: colors.onSurface, // theme-aware
             size: .06.sw,
           ),
           onPressed: () => Navigator.of(Constants.globalContext()).pop(),
@@ -75,13 +77,13 @@ class ImagePreviewWidget extends StatelessWidget {
         decoration: BoxDecoration(
           image: img == null
               ? DecorationImage(
-            image: CachedNetworkImageProvider(imgPath!),
-            fit: BoxFit.contain,
-          )
+                  image: CachedNetworkImageProvider(imgPath!),
+                  fit: BoxFit.contain,
+                )
               : DecorationImage(
-            image: FileImage(File(img!.path)),
-            fit: BoxFit.contain,
-          ),
+                  image: FileImage(File(img!.path)),
+                  fit: BoxFit.contain,
+                ),
         ),
       ),
     );

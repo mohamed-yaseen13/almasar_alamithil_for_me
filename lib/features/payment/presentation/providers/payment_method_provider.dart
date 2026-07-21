@@ -13,7 +13,6 @@ class PaymentMethodProvider extends ChangeNotifier
     //   name: 'samsung_pay',
     // ),
     PaymentMethodEntity(id: 2, icon: AppImages.creditPayIcon, name: 'online'),
-    // TODO online payment doesn't work yet
     // PaymentMethodEntity(id: 3, icon: AppImages.tabiPayIcon, name: 'tabi_pay'),
     // PaymentMethodEntity(id: 4, icon: AppImages.tamaraPayIcon, name: 'tamara'),
     PaymentMethodEntity(id: 5, icon: AppImages.walletIcon, name: 'wallet'),

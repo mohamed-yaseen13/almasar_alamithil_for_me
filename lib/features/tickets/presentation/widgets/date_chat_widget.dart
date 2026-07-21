@@ -11,12 +11,14 @@ class TicketDateChatWidget extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color: context.colors.onSurface.withOpacity(0.08),
+        color: context.colors.onSurface.withAlpha(20),
       ),
-      padding: EdgeInsets.symmetric(horizontal: .04.sw,vertical: .005.sh),
+      padding: EdgeInsets.symmetric(horizontal: .04.sw, vertical: .005.sh),
       margin: EdgeInsets.symmetric(vertical: .01.sh),
-      child: Text(messageEntity.createdAt.toLocal().toString().split(' ').first,
-        style: context.text.bodySmall!.copyWith(fontSize: 14.sp),),
+      child: Text(
+        messageEntity.createdAt.toLocal().toString().split(' ').first,
+        style: context.text.bodySmall!.copyWith(fontSize: 14.sp),
+      ),
     );
   }
 }
