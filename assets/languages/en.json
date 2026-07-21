@@ -196,10 +196,8 @@
   },
   "rent_periods": {
     "day_singular": "day",
-    "day_dual": "days",
     "day_plural": "days",
     "month_singular": "month",
-    "month_dual": "months",
     "month_plural": "months"
   },
   "image_picker": {

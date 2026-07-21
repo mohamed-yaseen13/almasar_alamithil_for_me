@@ -1,14 +1,12 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
+import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
 import 'package:almasar_alamithil/core/models/drop_down_class.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/rent_period_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-import '../../../../car/domain/entities/car_entity.dart';
 import '../../../../car/presentation/providers/car_details_provider.dart';
 
 class RentPeriodProvider extends ChangeNotifier
@@ -61,21 +59,14 @@ class RentPeriodProvider extends ChangeNotifier
 
   @override
   List<RentPeriodEntity>? list() {
-    if (Constants.globalContext().read<OrderDetailsProvider>().data == null) {
-      CarEntity car = Constants.globalContext()
-          .read<CarDetailsProvider>()
-          .data!;
-      return car.type == 'day' ? periods : periods2;
-    } else {
-      return Constants.globalContext()
-                  .read<OrderDetailsProvider>()
-                  .data!
-                  .car
-                  .type ==
-              'day'
-          ? periods
-          : periods2;
-    }
+    final orderData = Constants.globalContext()
+        .read<OrderDetailsProvider>()
+        .data;
+    final carType =
+        orderData?.car.type ??
+        Constants.globalContext().read<CarDetailsProvider>().data!.type;
+
+    return carType == 'day' ? periods : periods2;
   }
 
   @override
@@ -110,16 +101,6 @@ class RentPeriodProvider extends ChangeNotifier
 
   String _translatePeriod(RentPeriodEntity period) {
     final type = period.name.contains('month') ? 'month' : 'day';
-    final duration = period.value;
-
-    final form = duration == 1
-        ? 'singular'
-        : duration == 2
-        ? 'dual'
-        : 'plural';
-
-    final word = LanguageProvider.translate('rent_periods', '${type}_$form');
-
-    return duration <= 2 ? word : '$duration $word';
+    return ArabicPeriodFormatter.format(type, period.value);
   }
 }
