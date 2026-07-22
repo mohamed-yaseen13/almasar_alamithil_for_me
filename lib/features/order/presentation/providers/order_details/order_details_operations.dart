@@ -99,7 +99,7 @@ extension OrderDetailsOperations on OrderDetailsProvider {
       (r) {
         navPop();
         refresh();
-        SoundService.play(AppAudios.paymentSuccess);
+        SoundService.play(AppAudios.extendOrder);
         successDialog(msg: "success_reservation_extend");
       },
     );

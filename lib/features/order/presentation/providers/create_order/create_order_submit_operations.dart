@@ -139,7 +139,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
   }
 
   void successCreateOrder(int id) {
-    SoundService.play(AppAudios.paymentSuccess);
+    SoundService.play(AppAudios.createOrder);
     successDialog(
       msg: "success_reservation",
       then: () {
