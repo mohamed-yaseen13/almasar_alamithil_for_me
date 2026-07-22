@@ -14,29 +14,10 @@ class NotificationBellWidget extends StatelessWidget {
       onTap: () {
         context.read<NotificationProvider>().goToNotificationPage();
       },
-      child: Stack(
-        children: [
-          SvgWidget(svg: AppImages.notificationIcon, width: 28.w, height: 28.h),
-          // Positioned(
-          //   child: Container(
-          //     width: 40.w,
-          //     height: 14.w,
-          //     decoration: BoxDecoration(
-          //       color: Colors.red,
-          //       shape: BoxShape.circle,
-          //     ),
-          //     child: Center(
-          //       child: Text(
-          //         '4',
-          //         style: context.text.bodyMedium!.copyWith(
-          //           fontSize: 9.sp,
-          //           color: Colors.white,
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
-        ],
+      child: SvgWidget(
+        svg: AppImages.notificationIcon,
+        width: 28.w,
+        height: 28.h,
       ),
     );
   }

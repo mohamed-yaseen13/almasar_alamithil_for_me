@@ -24,6 +24,7 @@ class SearchPage extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 controller: carProvider.controller,
+                physics: AlwaysScrollableScrollPhysics(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [SearchedCarsListWidget()],

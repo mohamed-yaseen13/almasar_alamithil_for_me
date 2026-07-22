@@ -50,7 +50,7 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
               ),
             ),
           )
-        :  order.status == OrderStatus.inProgress
+        : order.status == OrderStatus.inProgress
         ? ButtonWidget(
             onTap: () {
               context.read<OrderDetailsProvider>().extend();
@@ -61,11 +61,12 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
             textStyle: context.text.bodyMedium!.copyWith(
               color: context.colors.primary,
             ),
-            widget: SvgWidget(svg: AppImages.dateToIcon),
+            widget: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8.w),
+              child: SvgWidget(svg: AppImages.dateToIcon),
+            ),
           )
-        // 5
-        : order.status == OrderStatus.completed &&
-              order.rate == false
+        : order.status == OrderStatus.completed && order.rate == false
         ? ButtonWidget(
             onTap: () {
               context.read<ReviewProvider>().goTo(order);

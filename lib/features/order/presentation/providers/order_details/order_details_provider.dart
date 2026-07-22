@@ -1,9 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_audios.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
-import 'package:almasar_alamithil/core/helper_function/audios.dart';
 import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
@@ -136,7 +134,6 @@ class OrderDetailsProvider extends ChangeNotifier {
     data!.rate = true;
     notifyListeners();
     navPop();
-    SoundService.play(AppAudios.rateOrder);
     successDialog();
   }
 }

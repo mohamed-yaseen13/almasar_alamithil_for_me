@@ -1,11 +1,9 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_audios.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/drop_down_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
-import 'package:almasar_alamithil/core/helper_function/audios.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
@@ -99,7 +97,6 @@ extension OrderDetailsOperations on OrderDetailsProvider {
       (r) {
         navPop();
         refresh();
-        SoundService.play(AppAudios.extendOrder);
         successDialog(msg: "success_reservation_extend");
       },
     );

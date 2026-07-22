@@ -15,9 +15,10 @@ class OldPriceWidget extends StatelessWidget {
       fontSize: 8.sp,
       color: Colors.white,
     );
-    return Positioned(
+    return Positioned.directional(
+      textDirection: Directionality.of(context),
       top: 0,
-      left: 0,
+      end: 0,
       child: Container(
         width: 60.w,
         height: 17.h,

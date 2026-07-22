@@ -18,6 +18,8 @@ class CarEntity {
   List<ImageEntity> images;
   List<FeatureEntity> features;
   BrandModelEntity? brandModel;
+  // bool isActive;
+  // String notActiveReason;
 
   CarEntity({
     required this.id,

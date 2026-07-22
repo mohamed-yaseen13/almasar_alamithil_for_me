@@ -15,9 +15,10 @@ class NewPriceWidget extends StatelessWidget {
       fontSize: 8.sp,
       color: Color(0xFF6F5100),
     );
-    return Positioned(
+    return Positioned.directional(
+      textDirection: Directionality.of(context),
       bottom: 4.h,
-      left: 7.w,
+      end: 7.w,
       child: Container(
         width: 75.w,
         height: 18.h,

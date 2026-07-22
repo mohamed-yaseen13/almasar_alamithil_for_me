@@ -21,6 +21,7 @@ class TransactionsListWidget extends StatelessWidget {
 
     return SingleChildScrollView(
       controller: provider.controller,
+      physics: AlwaysScrollableScrollPhysics(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: List.generate(provider.data!.length, (index) {

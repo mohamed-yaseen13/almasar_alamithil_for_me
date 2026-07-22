@@ -1,8 +1,6 @@
-import 'package:almasar_alamithil/core/constants/app_audios.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/dialog/success_dialog.dart';
-import 'package:almasar_alamithil/core/helper_function/audios.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
@@ -139,7 +137,6 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
   }
 
   void successCreateOrder(int id) {
-    SoundService.play(AppAudios.createOrder);
     successDialog(
       msg: "success_reservation",
       then: () {

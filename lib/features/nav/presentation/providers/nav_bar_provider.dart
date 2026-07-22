@@ -72,6 +72,7 @@ class NavBarProvider extends ChangeNotifier {
   }
 
   void goTo() {
+    setIndex(0);
     String? login = sharedPreferences.getString('token');
     if (!login.isNullOrEmpty()) {
       Constants.globalContext().read<ProfileProvider>().getProfile();
