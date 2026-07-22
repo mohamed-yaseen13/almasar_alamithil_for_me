@@ -18,8 +18,8 @@ class CarEntity {
   List<ImageEntity> images;
   List<FeatureEntity> features;
   BrandModelEntity? brandModel;
-  // bool isActive;
-  // String notActiveReason;
+  bool active;
+  String? notActiveReason;
 
   CarEntity({
     required this.id,
@@ -36,6 +36,8 @@ class CarEntity {
     required this.images,
     required this.features,
     required this.brandModel,
+    required this.active,
+    required this.notActiveReason,
   });
 
   String get perText => LanguageProvider.translate('home', 'per_$type');

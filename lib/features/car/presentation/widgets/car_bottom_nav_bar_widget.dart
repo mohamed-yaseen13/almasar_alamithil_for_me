@@ -65,14 +65,15 @@ class CarBottomNavBarWidget extends StatelessWidget {
                 ),
               ],
             ),
-            Expanded(
-              child: ButtonWidget(
-                onTap: () {
-                  context.read<CreateOrderProvider>().submitCreatingOrder();
-                },
-                text: 'order',
+            if (car.active)
+              Expanded(
+                child: ButtonWidget(
+                  onTap: () {
+                    context.read<CreateOrderProvider>().submitCreatingOrder();
+                  },
+                  text: 'order',
+                ),
               ),
-            ),
           ],
         ),
       ),

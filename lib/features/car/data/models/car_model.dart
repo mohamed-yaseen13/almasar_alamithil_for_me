@@ -5,7 +5,6 @@ import 'package:almasar_alamithil/features/car/data/models/feature_model.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../core/constants/constants.dart';
 
 class CarModel extends CarEntity {
@@ -24,6 +23,8 @@ class CarModel extends CarEntity {
     required super.images,
     required super.features,
     required super.brandModel,
+    required super.active,
+    required super.notActiveReason,
   });
 
   factory CarModel.fromJson(Map json) {
@@ -81,6 +82,8 @@ class CarModel extends CarEntity {
       images: images,
       features: features,
       brandModel: brandModel,
+      active: convertDataToBool(json['acive']),
+      notActiveReason: json['not_active_reason'],
     );
   }
 }

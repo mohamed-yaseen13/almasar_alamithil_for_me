@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_lotties.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
@@ -36,11 +37,11 @@ class CarPage extends StatelessWidget {
       appBar: AppBarWidget(
         title: 'car_details',
         isThereActions: true,
-        car: carDetailsProvider.data,
+        car: car,
       ),
       body: Builder(
         builder: (context) {
-          if(carDetailsProvider.data==null){
+          if (car == null) {
             return LoadingAnimationWidget(gif: AppLottie.loading);
           }
 
@@ -48,7 +49,7 @@ class CarPage extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox(height: 12.h),
-                CarImagesWidget(car: car!),
+                CarImagesWidget(car: car),
                 SizedBox(height: 24.h),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -59,6 +60,16 @@ class CarPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CarDetailsWidget(car: car),
+                        if (car.active == false)
+                          Text(
+                            car.notActiveReason!,
+                            style: context.text.bodyMedium!.copyWith(
+                              color: Colors.red,
+                            ),
+                            textAlign: TextAlign.center,
+                            softWrap: true,
+                            maxLines: 2,
+                          ),
                         SectionWidget(
                           text: 'car_features',
                           child: CarFeaturesListWidget(car: car),
@@ -71,13 +82,17 @@ class CarPage extends StatelessWidget {
                         ListTextFieldWidget(
                           inputs: createOrderProvider.orderInputs,
                         ),
-                        if (context.read<BranchSelectorProvider>().selectedEntity ==
+                        if (context
+                                .read<BranchSelectorProvider>()
+                                .selectedEntity ==
                             null)
                           ListTextFieldWidget(
                             inputs: createOrderProvider.orderInputs2,
                           ),
                         if (!ProfileProvider.isLogin)
-                          ListTextFieldWidget(inputs: profileProvider.userInputs),
+                          ListTextFieldWidget(
+                            inputs: profileProvider.userInputs,
+                          ),
                         if (ProfileProvider.isLogin &&
                             context.read<SettingsProvider>().data!.showCoupon)
                           CouponWidget(),
@@ -94,11 +109,11 @@ class CarPage extends StatelessWidget {
               ],
             ),
           );
-        }
+        },
       ),
-      bottomNavigationBar: car==null?null:CustomBottomNavBarWidget(
-        child: CarBottomNavBarWidget(car: car),
-      ),
+      bottomNavigationBar: car == null
+          ? null
+          : CustomBottomNavBarWidget(child: CarBottomNavBarWidget(car: car)),
     );
   }
 }
