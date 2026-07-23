@@ -7,10 +7,8 @@ class SettingsEntity {
   String? email;
   num tax;
   int? delivery;
-  int userVersion;
-  int userIosVersion;
-  bool mustUpdateUser;
-  bool mustUpdateUserIos;
+  int version;
+  bool mustUpdate;
   bool showCoupon;
   bool showBranches;
   String? terms;
@@ -30,10 +28,8 @@ class SettingsEntity {
     required this.email,
     required this.tax,
     required this.delivery,
-    required this.userVersion,
-    required this.userIosVersion,
-    required this.mustUpdateUser,
-    required this.mustUpdateUserIos,
+    required this.version,
+    required this.mustUpdate,
     required this.showCoupon,
     required this.showBranches,
     required this.terms,

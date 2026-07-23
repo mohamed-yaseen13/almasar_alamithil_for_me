@@ -7,9 +7,12 @@ import 'package:almasar_alamithil/features/sections/presentation/providers/secti
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/constants.dart';
+import '../../../../core/dialog/update_dialog.dart';
 import '../../../../core/helper_function/prefs.dart';
+import '../../../settings/domain/entities/settings_entity.dart';
 
 class SplashProvider extends ChangeNotifier {
   void startApp() async {
@@ -27,15 +30,15 @@ class SplashProvider extends ChangeNotifier {
 
     // await delay(1000);
     // isEndAnimation= true;
-    // var settingsProvider = Provider.of<SettingsProvider>(Constants.globalContext(),listen: false);
-    // SettingsEntity? settings = settingsProvider.settingsEntity;
-    // PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    // if(int.parse(packageInfo.buildNumber)<settings!.version){
-    //   await updateDialog(settings.mustUpdate);
-    //   if(settings.mustUpdate){
-    //     return;
-    //   }
-    // }
+    var settingsProvider = Provider.of<SettingsProvider>(Constants.globalContext(),listen: false);
+    SettingsEntity? settings = settingsProvider.data;
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    if(int.parse(packageInfo.buildNumber)<settings!.version){
+      await updateAppDialog(settings);
+      if(settings.mustUpdate){
+        return;
+      }
+    }
     //     Provider.of<AuthProvider>(Constants.globalContext(),listen: false).getProfile(fromSplash: true);
     // }else{
     //   Provider.of<AuthProvider>(Constants.globalContext(), listen: false).goToLoginPage();

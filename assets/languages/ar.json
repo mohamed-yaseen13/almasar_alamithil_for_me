@@ -36,6 +36,11 @@
     "login_as_driver": "سجل دخول كسائق",
     "login_as_user": "سجل دخول كمستخدم"
   },
+  "update_dialog": {
+    "new_update": "تحديث جديد",
+    "update": "تحديث",
+    "cancel": "إلغاء"
+  },
   "buttons": {
     "delete_account": "حذف الحساب",
     "start_chat": "بدء المحادثة",

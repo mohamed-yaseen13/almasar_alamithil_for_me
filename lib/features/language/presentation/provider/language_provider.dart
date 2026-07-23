@@ -97,8 +97,8 @@ class LanguageProvider extends ChangeNotifier {
   }
 
   static String translate(String key, String value) {
-    // LanguageProvider languageProvider = Provider.of(Constants.globalContext(),listen: false);
-    // return languageProvider.getTranslate(key,value);
+    LanguageProvider languageProvider = Provider.of(Constants.globalContext(),listen: false);
+    return languageProvider.getTranslate(key,value);
     return Translate.translate(key, value);
   }
 

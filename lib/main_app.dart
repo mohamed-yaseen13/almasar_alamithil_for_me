@@ -28,7 +28,7 @@ class MainApp extends StatelessWidget {
               child: Consumer<ThemeProvider>(
                 builder: (context, themeProvider, _) {
                   return MaterialApp(
-                    title: 'المسار الامثل',
+                    title: 'تأجير سيارات',
                     debugShowCheckedModeBanner: false,
                     navigatorObservers: [routeObserver],
                     navigatorKey: Constants.navState,

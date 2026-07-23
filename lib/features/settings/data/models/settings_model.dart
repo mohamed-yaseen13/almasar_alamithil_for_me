@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import '../../domain/entities/settings_entity.dart';
 
@@ -11,10 +13,6 @@ class SettingsModel extends SettingsEntity {
     required super.email,
     required super.tax,
     required super.delivery,
-    required super.userVersion,
-    required super.userIosVersion,
-    required super.mustUpdateUser,
-    required super.mustUpdateUserIos,
     required super.showCoupon,
     required super.showBranches,
     required super.terms,
@@ -23,7 +21,7 @@ class SettingsModel extends SettingsEntity {
     required super.about,
     required super.termsLink,
     required super.privacyLink,
-    required super.aboutLink,
+    required super.aboutLink, required super.version, required super.mustUpdate,
   });
 
   factory SettingsModel.fromJson(Map json) {
@@ -36,10 +34,12 @@ class SettingsModel extends SettingsEntity {
       email: json['email'],
       tax: convertDataToNum(json['tax']),
       delivery: convertStringToIntNull(json['delivery']),
-      userVersion: convertStringToInt(json['user_version']),
-      userIosVersion: convertStringToInt(json['user_ios_version']),
-      mustUpdateUser: convertDataToBool(json['must_update_user']),
-      mustUpdateUserIos: convertDataToBool(json['must_update_user_ios']),
+      version: convertStringToInt(
+        json[Platform.isIOS ? 'user_ios_version' : 'user_version'],
+      ),
+      mustUpdate: convertDataToBool(
+        json[Platform.isIOS ? "must_update_user_ios" : 'must_update_user'],
+      ),
       showCoupon: convertDataToBool(json['show_coupon']),
       showBranches: convertDataToBool(json['show_branches']),
       terms: json['terms'],

@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDsWZE7QTHfV6YLHD1JjtSf5GZwmhBHy-Q',
-    appId: '1:327989563041:android:437606acd7ce33fcfa6ae0',
+    appId: '1:327989563041:android:9cf030bb6a3372f8fa6ae0',
     messagingSenderId: '327989563041',
     projectId: 'almasar-alamithil-5b951',
     storageBucket: 'almasar-alamithil-5b951.firebasestorage.app',
@@ -59,10 +59,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBeXGBtEgRzVaSUHrAegTC0i7UhQ-rf8aM',
-    appId: '1:327989563041:ios:0488e98700741325fa6ae0',
+    appId: '1:327989563041:ios:4a88e734072c97e5fa6ae0',
     messagingSenderId: '327989563041',
     projectId: 'almasar-alamithil-5b951',
     storageBucket: 'almasar-alamithil-5b951.firebasestorage.app',
-    iosBundleId: 'com.zeroonez.almasaralamithilrent',
+    iosBundleId: 'com.zeroonez.almasaralamithil',
   );
 }

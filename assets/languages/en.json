@@ -7,15 +7,15 @@
   },
   "onboarding": {
     "title1": "Discover Your Ideal Car",
-    "sub_title1": "Thousands of cars in one place, easily",
-    "title2": "Car Delivery to Your Doorstep",
+    "sub_title1": "Thousands of cars in one place easily",
+    "title2": "Deliver Your Car to Your Doorstep",
     "sub_title2": "We deliver your order to your doorstep as fast as possible",
     "title3": "Book Your Car in Seconds",
     "sub_title3": "Choose the right time and pay securely",
     "back": "Back"
   },
   "auth": {
-    "hi": "Welcome back!",
+    "hi": "Welcome Back!",
     "enter_phone": "Enter your details to access your account",
     "accept": "I agree to the ",
     "terms": "Terms and Conditions",
@@ -27,14 +27,19 @@
     "full_name": "Full Name",
     "name": "Name",
     "email": "Email",
-    "license": "Driving License",
-    "pick_license": "Choose or take a photo",
+    "license": "Driver's License",
+    "pick_license": "Choose or Take a Photo",
     "logout": "Logout",
     "logout2": "Are you sure you want to logout?",
     "delete_account_title": "Delete Account Permanently!!",
     "delete_account": "Delete Account",
     "login_as_driver": "Login as Driver",
     "login_as_user": "Login as User"
+  },
+  "update_dialog": {
+    "new_update": "New Update",
+    "update": "Update",
+    "cancel": "Cancel"
   },
   "buttons": {
     "delete_account": "Delete Account",
@@ -50,13 +55,13 @@
     "confirm_address": "Confirm Address",
     "save": "Confirm",
     "show_details": "Show Details",
-    "re_order": "Re-order Service",
+    "re_order": "Reorder Service",
     "review": "Review Booking",
     "add_time": "Extend Duration",
     "send": "Send",
     "get_directions": "Get Directions",
     "select_branch": "Select This Branch",
-    "add_balance": "Top Up Balance",
+    "add_balance": "Add Balance",
     "add_address": "Add New Address",
     "save2": "Save",
     "logout": "Logout",
@@ -73,16 +78,16 @@
     "sec": "second"
   },
   "validation": {
-    "number_error": "Invalid number",
+    "number_error": "Invalid Number",
     "phone_required": "Please enter your phone number",
     "must_accept_terms": "You must agree to the terms",
-    "otp_invalid": "Invalid code",
+    "otp_invalid": "Invalid Code",
     "name": "Please enter your name",
     "email": "Please enter your email",
-    "delivery_method_required": "Please select a delivery method",
-    "delivery_date_required": "Please select a car delivery time",
-    "rent_period_required": "Please select the rental period",
-    "delivery_time_required": "Please select pickup time",
+    "delivery_method_required": "Please choose a delivery method",
+    "delivery_date_required": "Please choose a car delivery time",
+    "rent_period_required": "Please choose the rental period",
+    "delivery_time_required": "Please choose a pickup time",
     "balance": "Invalid balance",
     "city_name": "Please enter the region name",
     "area_name": "Please enter the city name",
@@ -114,28 +119,28 @@
     "questions": "FAQ"
   },
   "empty": {
-    "no_notifications": "No notifications",
-    "no_orders": "No orders yet",
-    "no_data": "No data"
+    "no_notifications": "No Notifications",
+    "no_orders": "No Orders Yet",
+    "no_data": "No Data"
   },
   "nav_bar": {
     "home": "Home",
     "favorite": "Favorites",
     "orders": "Bookings",
     "profile": "My Account",
-    "whats": "Connect via WhatsApp"
+    "whats": "Contact via WhatsApp"
   },
   "ad": {
-    "ad": "Book your car with same-day fast delivery"
+    "ad": "Book your car for same-day fast delivery"
   },
   "home": {
     "welcome_user": "Welcome user",
-    "welcome": "Welcome to Almasar Alamtal",
+    "welcome": "Welcome to Al Masr Al Amthal",
     "search": "Search for a car",
     "day": "Daily",
     "month": "Monthly",
     "airport": "Airport",
-    "riyal": "ريال",
+    "riyal": "SAR",
     "per_day": "/ day",
     "per_month": "/ month",
     "station1": "Khashm Al-An Train Station",
@@ -153,7 +158,7 @@
   },
   "see_all": {
     "categories": "Categories",
-    "default_cars": "Midsize Cars"
+    "default_cars": "Mid-size Cars"
   },
   "search": {
     "search_results": "Search Results"
@@ -168,58 +173,60 @@
     "passengers": "Passengers",
     "white": "White",
     "age": "Minimum renter age is 21 years",
-    "license": "Valid driving license",
-    "identity": "Valid ID or residency",
+    "license": "Valid Driver's License",
+    "identity": "Valid ID or Residency",
     "order_conditions": "Booking Conditions",
     "insurance": "Comprehensive insurance with deductible",
     "counter": "350 km free per day",
     "screen": "Screen",
-    "camera": "Rear camera",
+    "camera": "Rear Camera",
     "car_features": "Car Features",
-    "delivery": "Delivery to address",
-    "branch": "Pickup from branch",
+    "delivery": "Delivery to Address",
+    "branch": "Pickup from Branch",
     "receipt_method": "Receipt Method",
     "delivery_date": "Car Pickup Date",
     "rent_period": "Rental Period",
     "delivery_time": "Car Delivery Time",
     "coupon": "Discount Coupon",
-    "saved_money": "num SAR saved successfully!",
+    "saved_money": "Successfully saved num SAR!",
     "accept_terms": "Agree to Terms",
-    "terms": "Please prepare your driving license and ensure it is valid - You will be contacted after booking to send the car delivery location",
+    "terms": "Please have your driver's license ready and ensure it is valid - We will contact you after booking to send the car delivery location",
     "rent_price": "Rental Price",
     "discount": "Discount",
     "tax": "Tax",
     "total": "Total",
-    "total_per_day": "Daily Total",
-    "total_per_month": "Monthly Total",
-    "currency": "ر.س",
+    "total_per_day": "Total per day",
+    "total_per_month": "Total per month",
+    "currency": "SAR",
     "payment": "Payment",
     "delivery_cost": "Delivery Cost",
-    "no_result": "No results",
-    "no_favorite": "No favorite cars"
+    "no_result": "No Results",
+    "no_favorite": "No Favorite Cars"
   },
   "rent_periods": {
     "day_singular": "day",
+    "day_dual": "days",
     "day_plural": "days",
     "month_singular": "month",
+    "month_dual": "months",
     "month_plural": "months"
   },
   "image_picker": {
     "pick": "Choose Image",
     "camera": "Camera",
     "gallery": "Gallery",
-    "change_camera": "Switch Camera"
+    "change_camera": "Change Camera"
   },
   "inputs": {
-    "enter_coupon": "Enter discount code",
+    "enter_coupon": "Enter Discount Code",
     "phone": "Phone Number",
     "full_name": "Full Name",
     "email": "Email",
     "share_your_opinion": "Share your opinion...",
     "problem_type": "Problem Type",
     "important": "Priority",
-    "reason_id": "Issue ID (optional)",
-    "title": "Issue Title",
+    "reason_id": "Problem ID (optional)",
+    "title": "Problem Title",
     "description": "Description..."
   },
   "payment": {
@@ -235,8 +242,8 @@
     "home": "Home",
     "work": "Work",
     "club": "Club",
-    "address": "12 Sayyida Amna Street, Mustafa Kamil",
-    "select_address": "Select delivery address",
+    "address": "12 Sayeda Amna Street, Mustafa Kamel",
+    "select_address": "Select Delivery Address",
     "city": "Region",
     "area": "City",
     "street_name": "Street Name",
@@ -246,8 +253,8 @@
     "favorite_address_name": "Favorite Address Name",
     "address_type": "Address Type",
     "add": "+ Add",
-    "no_addresses": "No saved addresses yet",
-    "tap_to_select_location": "Tap to select location",
+    "no_addresses": "No Saved Addresses Yet",
+    "tap_to_select_location": "Tap to Select Location",
     "location_details": "Address Details",
     "delete_address": "Delete Address",
     "confirm_delete_address": "Are you sure you want to delete this address?"
@@ -259,13 +266,13 @@
     "delivery_time": "Car Delivery Time",
     "date_from": "From",
     "date_to": "To",
-    "total_period": "Total Duration",
+    "total_period": "Total Period",
     "wallet": "Credit Card",
     "apple_pay": "Apple Pay",
     "cash": "Cash on Delivery",
     "payment_method": "Payment Method",
     "additions_cost": "Add-ons Cost",
-    "tax": "Tax (*num*%)",
+    "tax": "VAT (*num*%)",
     "total": "Total Amount: ",
     "now": "Current",
     "past": "Past",
@@ -276,33 +283,33 @@
     "revision": "Under Review",
     "completed": "Completed",
     "cancelled": "Cancelled",
-    "coupon": "(num SAR discount applied) code",
-    "invalid_coupon": "Invalid coupon",
-    "used_coupon": "Used coupon",
+    "coupon": "(Discount of num SAR applied) code",
+    "invalid_coupon": "Invalid Coupon",
+    "used_coupon": "Used Coupon",
     "rent_cost": "Rental Price",
     "discount": "Coupon Discount",
     "delivery_fees": "Delivery Fees",
     "payment_summary": "Cost Summary",
     "order_details": "Booking Details",
-    "prepare_car": "The car is being prepared for delivery at the scheduled time.",
+    "prepare_car": "The car is now being prepared for delivery at the scheduled time.",
     "wait_approval": "Awaiting office approval",
-    "10_march": "March 10",
+    "10_march": "10 March",
     "accepted": "Accepted",
     "car_is_ready": "Booking confirmed and car is ready",
     "way_to_user_description": "On the way to you now",
     "arrived_description": "Driver has arrived at the address",
-    "11_march": "March 11",
+    "11_march": "11 March",
     "on_going_2": "Ongoing",
     "the_car_with_you": "The car is now in your possession",
-    "12_march": "March 12",
+    "12_march": "12 March",
     "wait_return": "Thank you for booking, we hope to see you again",
     "order_status": "Order Status",
     "location": "Pickup and Return Address",
     "order_done": "Booking Successful",
-    "no_orders": "No bookings yet"
+    "no_orders": "No Bookings Yet"
   },
   "review": {
-    "click_to_rate": "Tap to rate",
+    "click_to_rate": "Tap to Rate",
     "experience": "How was your experience?",
     "car_clean": "Car Cleanliness",
     "date": "Punctuality",
@@ -333,11 +340,11 @@
     "dammam": "Dammam",
     "opened_now": "Open Now",
     "crowded": "Slightly Busy",
-    "no_branches": "No branches yet"
+    "no_branches": "No Branches Yet"
   },
   "wallet": {
     "wallet_balance": "Wallet Balance",
-    "add_balance": "Top Up Wallet",
+    "add_balance": "Add Balance",
     "add_balance2": "Add balance to your wallet",
     "charge": "Add Balance",
     "buy": "Booking",
@@ -347,15 +354,15 @@
     "for_admin": "Administrative Fees"
   },
   "banner": {
-    "title": "20% Discount",
-    "subtitle": "on your first booking today"
+    "title": "20% Off",
+    "subtitle": "On your first booking today"
   },
   "question": {
     "login_question": "How to create an account?",
     "login_desc": "Open the app to get started and follow the steps. No fees are assumed until you can create or manage your account.",
     "cancel_order_question": "How to cancel a booking through the app?",
-    "order_trace_question": "How can I track my order status with the delivery person?",
-    "select_time_question": "Can I select a specific pickup time?",
+    "order_trace_question": "How can I track the order status with the delivery person?",
+    "select_time_question": "Can I specify a specific pickup time?",
     "questions": "Top Questions",
     "cancel_order": "Cancel Booking",
     "delivery_period": "Delivery Time",
@@ -376,7 +383,7 @@
   "success": {
     "success_reservation": "Booking Successful",
     "success_transaction": "Payment Successful",
-    "success_reservation_extend": "Booking extension successful",
+    "success_reservation_extend": "Booking period extended successfully",
     "success_address": "Address saved successfully"
   },
   "ticket": {
@@ -396,15 +403,15 @@
     "completed": "Completed"
   },
   "chat": {
-    "new_message": "New message",
+    "new_message": "New Message",
     "chat": "Chat",
-    "no_messages": "No conversations",
+    "no_messages": "No Chats",
     "today": "Today",
     "messages": "Messages",
-    "search_chats": "Search conversations",
+    "search_chats": "Search Chats",
     "send": "Send",
-    "write_message": "Write a message...",
-    "start_chat": "Start chat",
+    "write_message": "Write a message......",
+    "start_chat": "Start Chat",
     "user_chat": "User",
     "online": "Online"
   }
