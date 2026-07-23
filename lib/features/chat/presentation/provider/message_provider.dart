@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 import 'package:camera/camera.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -64,7 +63,9 @@ class MessageProvider extends ChangeNotifier {
     image = await chooseMedia<XFile>();
 
     if (image != null) {
-      navP(ImagePreviewWidget(img: image, showSendButton: true,isTicket: false,));
+      navP(
+        ImagePreviewWidget(img: image, showSendButton: true, isTicket: false),
+      );
     }
   }
 
@@ -74,7 +75,6 @@ class MessageProvider extends ChangeNotifier {
     controller.clear();
     notifyListeners();
   }
-
 
   Future addMessage({dynamic file, required String type, int? sec}) async {
     Either<DioException, bool> response;
@@ -90,7 +90,7 @@ class MessageProvider extends ChangeNotifier {
 
     data['chat_id'] = chatEntity!.id;
     data['type'] = type;
-    data['sender'] =  'user' ;
+    data['sender'] = 'user';
     controller.clear();
     // chatEntity?.messages.insert(0,MessageModel(sender: data['sender'], message: file?.path??data['message'],
     //     date: DateTime.now(), id: 0,chatId: chatEntity!.id,type: type,isFile: true, fileSize: size,
@@ -123,10 +123,7 @@ class MessageProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future getMessages({
-    required Map<String, dynamic> apiData,
-  }) async
-  {
+  Future getMessages({required Map<String, dynamic> apiData}) async {
     Map<String, dynamic> data = {};
     Either<DioException, ChatEntity> response;
     data.addAll(apiData);
@@ -136,12 +133,18 @@ class MessageProvider extends ChangeNotifier {
         showToast(l.message!);
       },
       (r) {
-
         chatEntity = r;
-        ChatsProvider chatsProvider = Provider.of(Constants.globalContext(),listen: false);
-        int index=chatsProvider.chats?.indexWhere((element) => element.id == chatEntity!.id)??-1;
-        if(index!=-1){
-          chatsProvider.chats?[index].unReadCount=0;
+        ChatsProvider chatsProvider = Provider.of(
+          Constants.globalContext(),
+          listen: false,
+        );
+        int index =
+            chatsProvider.chats?.indexWhere(
+              (element) => element.id == chatEntity!.id,
+            ) ??
+            -1;
+        if (index != -1) {
+          chatsProvider.chats?[index].unReadCount = 0;
           chatsProvider.notifyListeners();
         }
         startSocketConnection();
@@ -150,17 +153,14 @@ class MessageProvider extends ChangeNotifier {
     );
   }
 
-  void refresh({required Map<String, dynamic> apiData,}) {
+  void refresh({required Map<String, dynamic> apiData}) {
     clear();
     getMessages(apiData: apiData);
   }
 
   int id = 0;
   String type = "";
-  void goToMessagePage({
-    required Map<String, dynamic> data
-  })
-  {
+  void goToMessagePage({required Map<String, dynamic> data}) {
     isInPage = true;
     refresh(apiData: data);
     navP(
@@ -188,53 +188,54 @@ class MessageProvider extends ChangeNotifier {
     isSocketConnected = true;
     socket.stream.listen(
       (event) {
-        try {
-          final data = jsonDecode(event);
-          if (data["event"] == "pusher:connection_established") {
-            final subscribeData = {
-              "event": "pusher:subscribe",
-              "data": {"channel": "chat_${chatEntity?.id}"},
-            };
-            socket.sink.add(jsonEncode(subscribeData));
+        final data = jsonDecode(event);
+        if (data["event"] == "pusher:connection_established") {
+          final subscribeData = {
+            "event": "pusher:subscribe",
+            "data": {"channel": "chat_${chatEntity?.id}"},
+          };
+          socket.sink.add(jsonEncode(subscribeData));
 
-            socketTimer = Timer.periodic(const Duration(seconds: 25), (_) {
-              socket.sink.add(jsonEncode({"event": "pusher:ping"}));
-            });
+          socketTimer = Timer.periodic(const Duration(seconds: 25), (_) {
+            socket.sink.add(jsonEncode({"event": "pusher:ping"}));
+          });
+        }
+        if (data["event"] == "pusher:ping") {
+          final pongResponse = {"event": "pusher:pong"};
+          socket.sink.add(jsonEncode(pongResponse));
+        }
 
-          }
-          if (data["event"] == "pusher:ping") {
-            final pongResponse = {"event": "pusher:pong"};
-            socket.sink.add(jsonEncode(pongResponse));
-          }
+        if (data["event"] == "new_message") {
+          final messageData = jsonDecode(data["data"])["message"];
+          chatEntity?.messages.insert(0, MessageModel.fromJson(messageData));
+          // playSuccessSound(path: 'new_message.mp4');
 
-          if (data["event"] == "new_message") {
-            final messageData = jsonDecode(data["data"])["message"];
-            chatEntity?.messages.insert(0, MessageModel.fromJson(messageData));
-            // playSuccessSound(path: 'new_message.mp4');
-
-            notifyListeners();
-          }
-
-        } catch (e) {}
-      },onError: (error) async{
-      isSocketConnected = false;
-      closeConnection();
-      debugPrint('socket error ');
-      debugPrint(error.toString());
-      await delay(1000);
-      if(isInPage){
-        startSocketConnection();
-      }
-    }, onDone: () async{
-      isSocketConnected = false;
-      closeConnection();
-      debugPrint('socket error ');
-      await delay(1000);
-      if(isInPage){
-        startSocketConnection();
-      }
-    },cancelOnError: true);
+          notifyListeners();
+        }
+      },
+      onError: (error) async {
+        isSocketConnected = false;
+        closeConnection();
+        debugPrint('socket error ');
+        debugPrint(error.toString());
+        await delay(1000);
+        if (isInPage) {
+          startSocketConnection();
+        }
+      },
+      onDone: () async {
+        isSocketConnected = false;
+        closeConnection();
+        debugPrint('socket error ');
+        await delay(1000);
+        if (isInPage) {
+          startSocketConnection();
+        }
+      },
+      cancelOnError: true,
+    );
   }
+
   bool isInPage = false;
 
   void closeConnection() {

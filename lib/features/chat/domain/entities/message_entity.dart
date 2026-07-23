@@ -4,23 +4,22 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:voice_message_package/voice_message_package.dart';
-
 import '../../../../core/constants/constants.dart';
 import '../../presentation/provider/message_provider.dart';
 
 class MessageEntity extends Equatable {
-  int id;
-  int chatId;
-  String? type;
-  String? sender;
-  String message;
-  DateTime date;
-  bool isFile;
-  double? fileSize;
-  double? duration;
-  VoiceController? voiceController;
+  final int id;
+  final int chatId;
+  final String? type;
+  final String? sender;
+  final String message;
+  final DateTime date;
+  final bool isFile;
+  final double? fileSize;
+  final double? duration;
+  final VoiceController? voiceController;
 
-  MessageEntity({
+  const MessageEntity({
     required this.id,
     required this.date,
     required this.type,
@@ -34,23 +33,19 @@ class MessageEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [
-    id,
-    sender,
-    type,
-    message,
-    chatId,
-  ];
+  List<Object?> get props => [id, sender, type, message, chatId];
 
   bool fromMe() {
-    String type = Constants.globalContext().read<MessageProvider>().chatEntity?.type()??"user";
+    String type =
+        Constants.globalContext().read<MessageProvider>().chatEntity?.type() ??
+        "user";
     return sender == type;
   }
 
-
-
   ImageProvider imageProvider() {
-    return (isFile ? FileImage(File(message)) : CachedNetworkImageProvider(message))
+    return (isFile
+            ? FileImage(File(message))
+            : CachedNetworkImageProvider(message))
         as ImageProvider;
   }
 }

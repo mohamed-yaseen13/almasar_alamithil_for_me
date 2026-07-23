@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'package:voice_message_package/voice_message_package.dart';
-import '../../../../core/Theme/app_color.dart';
 import '../../../../core/Theme/app_theme.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/helper_function/navigation.dart';
@@ -50,7 +49,7 @@ class _MessageWidgetState extends State<MessageWidget> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     color: (!fromMe)
-                        ? context.colors.onSurface.withOpacity(0.05)
+                        ? context.colors.onSurface.withAlpha(13)
                         : context.colors.primary,
                   ),
                   child: Padding(
@@ -65,11 +64,12 @@ class _MessageWidgetState extends State<MessageWidget> {
                             ? context.colors.onSurface
                             : context.colors.onPrimary,
                       ),
-                      textAlign: Provider.of<LanguageProvider>(
-                        context,
-                        listen: false,
-                      ).appLocal.languageCode ==
-                          'en'
+                      textAlign:
+                          Provider.of<LanguageProvider>(
+                                context,
+                                listen: false,
+                              ).appLocal.languageCode ==
+                              'en'
                           ? TextAlign.end
                           : TextAlign.start,
                     ),
@@ -83,7 +83,7 @@ class _MessageWidgetState extends State<MessageWidget> {
             width: Constants.isTablet ? .50.sw : null,
             child: VoiceMessageView(
               backgroundColor: !(widget.messageEntity.fromMe())
-                  ? context.colors.onSurface.withOpacity(0.08)
+                  ? context.colors.onSurface.withAlpha(20)
                   : context.colors.primary,
               controller: widget.messageEntity.voiceController!,
               innerPadding: 12,

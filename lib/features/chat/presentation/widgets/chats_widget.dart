@@ -18,31 +18,30 @@ class ChatsWidget extends StatelessWidget {
       onTap: () {
         Map<String, dynamic> data = {};
         data["order_id"] = chatEntity.orderId;
-        Provider.of<MessageProvider>(context, listen: false)
-            .goToMessagePage(data: data);
+        Provider.of<MessageProvider>(
+          context,
+          listen: false,
+        ).goToMessagePage(data: data);
       },
       child: Container(
-        decoration: BoxDecoration(
-          color: context.colors.surface,
-        ),
-        padding: EdgeInsets.symmetric(
-          vertical: 0.01.sh,
-          horizontal: 0.04.sw,
-        ),
+        decoration: BoxDecoration(color: context.colors.surface),
+        padding: EdgeInsets.symmetric(vertical: 0.01.sh, horizontal: 0.04.sw),
         margin: EdgeInsets.symmetric(vertical: 0.005.sh),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if(chatEntity.user!=null)...[
+            if (chatEntity.user != null) ...[
               Container(
                 width: 0.12.sw,
                 height: 0.12.sw,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: context.colors.onSurface.withOpacity(0.08), width: 2),
+                  border: Border.all(
+                    color: context.colors.onSurface.withAlpha(20),
+                    width: 2,
+                  ),
                   image: DecorationImage(
-                    image: CachedNetworkImageProvider(
-                        chatEntity.user!.image!),
+                    image: CachedNetworkImageProvider(chatEntity.user!.image!),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -54,26 +53,29 @@ class ChatsWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if(chatEntity.user!=null)Row(
-                    children: [
-                      Text(
-                        chatEntity.user!.name??"",
-                        style: context.text.bodyMedium,
-                      ),
-                      Spacer(),
-                      Text(
-                        getDiffTime(chatEntity.date!),
-                        style: context.text.bodyMedium,
-                      ),
-                    ],
-                  ),
+                  if (chatEntity.user != null)
+                    Row(
+                      children: [
+                        Text(
+                          chatEntity.user!.name ?? "",
+                          style: context.text.bodyMedium,
+                        ),
+                        Spacer(),
+                        Text(
+                          getDiffTime(chatEntity.date!),
+                          style: context.text.bodyMedium,
+                        ),
+                      ],
+                    ),
                   Row(
                     children: [
                       Expanded(
                         child: Text(
                           chatEntity.lastMessageString(),
                           maxLines: 1,
-                          style: context.text.bodyMedium!.copyWith(color: context.colors.onSecondary),
+                          style: context.text.bodyMedium!.copyWith(
+                            color: context.colors.onSecondary,
+                          ),
                         ),
                       ),
                       if (chatEntity.unReadCount != 0)
@@ -87,8 +89,9 @@ class ChatsWidget extends StatelessWidget {
                           child: Center(
                             child: Text(
                               "${chatEntity.unReadCount}",
-                              style:
-                              context.text.bodyMedium!.copyWith(color: context.colors.onError),
+                              style: context.text.bodyMedium!.copyWith(
+                                color: context.colors.onError,
+                              ),
                             ),
                           ),
                         ),

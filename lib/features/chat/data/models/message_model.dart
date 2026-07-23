@@ -6,18 +6,24 @@ import '../../domain/entities/message_entity.dart';
 import '../../presentation/provider/message_provider.dart';
 
 class MessageModel extends MessageEntity {
-  MessageModel({required super.id, required super.date,
-    required super.type, required super.message, required super.chatId, required super.isFile, required super.fileSize,
+  const MessageModel({
+    required super.id,
+    required super.date,
+    required super.type,
+    required super.message,
+    required super.chatId,
+    required super.isFile,
+    required super.fileSize,
     required super.sender,
-    required super.duration, required super.voiceController});
+    required super.duration,
+    required super.voiceController,
+  });
 
-
-  factory MessageModel.fromJson(Map data){
+  factory MessageModel.fromJson(Map data) {
     VoiceController? voiceController;
-    if(data['type']=='audio'){
+    if (data['type'] == 'audio') {
       voiceController = VoiceController(
-        audioSrc:
-        data['message'],
+        audioSrc: data['message'],
         onComplete: () {
           /// do something on complete
         },
@@ -25,25 +31,32 @@ class MessageModel extends MessageEntity {
           /// do something on pause
         },
         onPlaying: () {
-          Provider.of<MessageProvider>(Constants.globalContext(),listen: false).
-          stopAllControllers(data['message']);
+          Provider.of<MessageProvider>(
+            Constants.globalContext(),
+            listen: false,
+          ).stopAllControllers(data['message']);
         },
         onError: (err) {
           /// do something on error
-        }, isFile: false,
+        },
+        isFile: false,
 
-        maxDuration: Duration(seconds: convertDataToDouble(data['duration']).toInt()),
+        maxDuration: Duration(
+          seconds: convertDataToDouble(data['duration']).toInt(),
+        ),
       );
     }
-    return MessageModel(id: data['id'], sender: data['sender'],
-        date: DateTime.parse(data['created_at']),
-        isFile: false,
-        voiceController: voiceController,
-        duration: convertDataToDouble(data['duration']),
-        fileSize: convertDataToDouble(data['file_size']),
-        type: data['type'], message: data['message'], chatId: convertStringToInt(data['chat_id']),);
+    return MessageModel(
+      id: data['id'],
+      sender: data['sender'],
+      date: DateTime.parse(data['created_at']),
+      isFile: false,
+      voiceController: voiceController,
+      duration: convertDataToDouble(data['duration']),
+      fileSize: convertDataToDouble(data['file_size']),
+      type: data['type'],
+      message: data['message'],
+      chatId: convertStringToInt(data['chat_id']),
+    );
   }
-
 }
-
-

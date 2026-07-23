@@ -5,30 +5,39 @@ import 'package:flutter/cupertino.dart';
 import 'package:voice_message_package/voice_message_package.dart';
 
 class SupportMessageEntity extends Equatable {
-  int id;
-  int supportId;
-  String type;
-  String message;
-  bool fromAdmin;
-  DateTime date;
-  bool isFile;
-  double? duration;
-  VoiceController? voiceController;
+  final int id;
+  final int supportId;
+  final String type;
+  final String message;
+  final bool fromAdmin;
+  final DateTime date;
+  final bool isFile;
+  final double? duration;
+  final VoiceController? voiceController;
 
-  SupportMessageEntity(
-      {required this.id, required this.date, required this.type,
-        required this.message, required this.isFile, required this.duration,
-        required this.voiceController, required this.supportId, required this.fromAdmin});
+  const SupportMessageEntity({
+    required this.id,
+    required this.date,
+    required this.type,
+    required this.message,
+    required this.isFile,
+    required this.duration,
+    required this.voiceController,
+    required this.supportId,
+    required this.fromAdmin,
+  });
 
   @override
-  List<Object?> get props => [id, type, fromAdmin,message, duration];
+  List<Object?> get props => [id, type, fromAdmin, message, duration];
 
-  bool fromMe(){
+  bool fromMe() {
     return !fromAdmin;
   }
 
-  ImageProvider imageProvider(){
-    return (isFile?FileImage(File(message)):CachedNetworkImageProvider(message)) as ImageProvider;
+  ImageProvider imageProvider() {
+    return (isFile
+            ? FileImage(File(message))
+            : CachedNetworkImageProvider(message))
+        as ImageProvider;
   }
-
 }
