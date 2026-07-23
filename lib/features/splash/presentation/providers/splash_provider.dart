@@ -18,10 +18,10 @@ class SplashProvider extends ChangeNotifier {
   void startApp() async {
     Constants.globalContext().read<HomeCarProvider>().refresh();
     Constants.globalContext().read<SectionProvider>().refresh();
-    Constants.globalContext().read<SettingsProvider>().refresh();
+
     await Future.wait([
       Constants.globalContext().read<BannersProvider>().refresh(),
-
+      Constants.globalContext().read<SettingsProvider>().refresh(),
     ]);
 
     Constants.globalContext().read<StationProvider>().refresh();
