@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -26,7 +25,7 @@ class MessagePage extends StatelessWidget {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(LanguageProvider.translate('chat', 'chat')),),
+        appBar: AppBar(title: Text(LanguageProvider.translate('chat', 'chat'))),
         body: SafeArea(
           child: SizedBox(
             width: 1.sw,

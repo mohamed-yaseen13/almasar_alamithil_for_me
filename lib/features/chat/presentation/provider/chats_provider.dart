@@ -9,7 +9,7 @@ import '../../domain/entities/chat_entity.dart';
 import '../../domain/use_cases/chat_usecases.dart';
 import '../pages/chats_page.dart';
 
-class ChatsProvider extends ChangeNotifier implements PaginationClass{
+class ChatsProvider extends ChangeNotifier implements PaginationClass {
   final ChatUseCases chatUseCases;
   ChatsProvider(this.chatUseCases);
 
@@ -17,40 +17,47 @@ class ChatsProvider extends ChangeNotifier implements PaginationClass{
 
   @override
   int pageIndex = 1;
-  void clear(){
+  void clear() {
     chats = null;
     paginationStarted = false;
     paginationFinished = false;
     pageIndex = 1;
   }
-  Future getChats()async{
 
-    Map<String,dynamic> data = {};
+  Future getChats() async {
+    Map<String, dynamic> data = {};
     data['page'] = pageIndex;
-    Either<DioException,List<ChatEntity>> value = await ChatUseCases(sl()).getChats(data);
-    value.fold((l) {
-      showToast(l.message!);
-    }, (r) {
-      pageIndex++;
-      chats ??=[];
-      chats?.addAll(r);
-      if(r.isEmpty){
-        paginationFinished = true;
-      }
-    });
+    Either<DioException, List<ChatEntity>> value = await ChatUseCases(
+      sl(),
+    ).getChats(data);
+    value.fold(
+      (l) {
+        showToast(l.message!);
+      },
+      (r) {
+        pageIndex++;
+        chats ??= [];
+        chats?.addAll(r);
+        if (r.isEmpty) {
+          paginationFinished = true;
+        }
+      },
+    );
     paginationStarted = false;
     notifyListeners();
   }
-  void goToChatPage(){
+
+  void goToChatPage() {
     refresh();
     navP(ChatsPage());
   }
 
-  void refresh(){
+  void refresh() {
     clear();
     getChats();
     notifyListeners();
   }
+
   @override
   bool paginationFinished = false;
 
@@ -59,9 +66,12 @@ class ChatsProvider extends ChangeNotifier implements PaginationClass{
 
   @override
   void pagination() {
-    controller.addListener(() async{
-      if(controller.position.atEdge&&controller.position.pixels>50){
-        if(!paginationFinished&&!paginationStarted&&chats!=null&&chats!.isNotEmpty){
+    controller.addListener(() async {
+      if (controller.position.atEdge && controller.position.pixels > 50) {
+        if (!paginationFinished &&
+            !paginationStarted &&
+            chats != null &&
+            chats!.isNotEmpty) {
           paginationStarted = true;
           notifyListeners();
           await getChats();
@@ -72,5 +82,4 @@ class ChatsProvider extends ChangeNotifier implements PaginationClass{
 
   @override
   ScrollController controller = ScrollController();
-
 }

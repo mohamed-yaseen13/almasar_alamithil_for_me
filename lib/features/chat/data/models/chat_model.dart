@@ -1,7 +1,4 @@
-
-
 import 'package:almasar_alamithil/features/driver/data/models/driver_model.dart';
-
 import '../../../../core/helper_function/convert.dart';
 import '../../../auth/data/models/user_model.dart';
 import '../../domain/entities/chat_entity.dart';
@@ -14,12 +11,13 @@ class ChatModel extends ChatEntity {
     required super.messages,
     required super.date,
     required super.unReadCount,
-    required super.userId, required super.orderId, required super.user, required super.driver,
-
-
+    required super.userId,
+    required super.orderId,
+    required super.user,
+    required super.driver,
   });
 
-  factory ChatModel.fromJson(Map<String,dynamic> data) {
+  factory ChatModel.fromJson(Map<String, dynamic> data) {
     MessageModel? lastMessage;
     if (data.containsKey('last_message') && data['last_message'] != null) {
       lastMessage = MessageModel.fromJson(data['last_message']);
@@ -31,8 +29,13 @@ class ChatModel extends ChatEntity {
         messages.add(MessageModel.fromJson(i));
       }
     }
-    UserModel? user =data.containsKey('user') && data['user'] != null? UserModel.fromJson(data['user']) : null;
-    DriverModel? driverModel = data.containsKey('driver') && data['driver'] != null? DriverModel.fromJson(data['driver']) : null;
+    UserModel? user = data.containsKey('user') && data['user'] != null
+        ? UserModel.fromJson(data['user'])
+        : null;
+    DriverModel? driverModel =
+        data.containsKey('driver') && data['driver'] != null
+        ? DriverModel.fromJson(data['driver'])
+        : null;
 
     return ChatModel(
       id: data['id'],
@@ -48,9 +51,9 @@ class ChatModel extends ChatEntity {
   }
 }
 
-class ChatAdModel extends ChatAdEntity{
-  ChatAdModel({required super.id,required super.title,required super.type});
-  factory ChatAdModel.fromJson(Map<String,dynamic> data){
+class ChatAdModel extends ChatAdEntity {
+  ChatAdModel({required super.id, required super.title, required super.type});
+  factory ChatAdModel.fromJson(Map<String, dynamic> data) {
     return ChatAdModel(
       id: data['id'],
       title: data['title'],

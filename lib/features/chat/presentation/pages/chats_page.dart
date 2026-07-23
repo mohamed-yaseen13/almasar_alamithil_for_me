@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +15,7 @@ class ChatsPage extends StatelessWidget {
     ChatsProvider chatsProvider = Provider.of(context);
     chatsProvider.pagination();
     return RefreshIndicator(
-      onRefresh: ()async{
+      onRefresh: () async {
         chatsProvider.refresh();
       },
       child: Scaffold(
@@ -32,15 +31,26 @@ class ChatsPage extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             child: Column(
               children: [
-                if(chatsProvider.chats?.isEmpty??false) const EmptyAnimationWidget(gif: AppLottie.empty, title: 'no_data'),
-                ...List.generate(chatsProvider.chats?.length??1, (index) {
-                  if(chatsProvider.chats==null){
-                    return Center(child: LoadingAnimationWidget(gif: AppLottie.loading, width: .90.sw, height: .40.sh,topPadding: 0,));
+                if (chatsProvider.chats?.isEmpty ?? false)
+                  const EmptyAnimationWidget(
+                    gif: AppLottie.empty,
+                    title: 'no_data',
+                  ),
+                ...List.generate(chatsProvider.chats?.length ?? 1, (index) {
+                  if (chatsProvider.chats == null) {
+                    return Center(
+                      child: LoadingAnimationWidget(
+                        gif: AppLottie.loading,
+                        width: .90.sw,
+                        height: .40.sh,
+                        topPadding: 0,
+                      ),
+                    );
                   }
-                  return ChatsWidget(chatEntity: chatsProvider.chats![index],);
+                  return ChatsWidget(chatEntity: chatsProvider.chats![index]);
                 }),
-                SizedBox(height: .12.sh,),
-                SizedBox(height: 50.h,),
+                SizedBox(height: .12.sh),
+                SizedBox(height: 50.h),
               ],
             ),
           ),

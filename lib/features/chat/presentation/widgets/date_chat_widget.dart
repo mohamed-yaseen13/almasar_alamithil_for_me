@@ -1,8 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-
 import '../../../../core/Theme/app_theme.dart';
 import '../../domain/entities/message_entity.dart';
 

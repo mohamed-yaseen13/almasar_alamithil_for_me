@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../core/Theme/app_theme.dart';
 import '../../../../core/helper_function/convert.dart';
 import '../../domain/entities/chat_entity.dart';

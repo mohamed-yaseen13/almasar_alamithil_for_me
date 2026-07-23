@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -21,7 +20,10 @@ class MessagesWidget extends StatelessWidget {
         builder: (context) {
           if (messageProvider.chatEntity!.messages.isEmpty) {
             // return const Center(child: Text("no_messages"));
-            return const EmptyAnimationWidget(gif: AppLottie.empty, title: 'no_data');
+            return const EmptyAnimationWidget(
+              gif: AppLottie.empty,
+              title: 'no_data',
+            );
           }
           return ListView(
             reverse: true,
@@ -74,7 +76,8 @@ class MessagesWidget extends StatelessWidget {
                                   .split(' ')
                                   .first))))
                         DateChatWidget(
-                          messageEntity: messageProvider.chatEntity!.messages[i - 1],
+                          messageEntity:
+                              messageProvider.chatEntity!.messages[i - 1],
                         ),
                     ],
                   ),
