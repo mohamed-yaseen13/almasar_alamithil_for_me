@@ -6,6 +6,7 @@ import 'package:almasar_alamithil/core/helper_function/extensions.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/pages/favorite_page.dart';
@@ -32,12 +33,18 @@ class NavBarProvider extends ChangeNotifier {
   int currentIndex = 0;
 
   List<NavItemEntity> navItems = [
-    NavItemEntity(title: "home", icon: AppImages.navHomeIcon, page: HomePage()),
-    NavItemEntity(
-      title: "favorite",
-      icon: AppImages.navFavoriteIcon,
-      page: FavoritePage(),
-    ),
+    if (Constants.globalContext().read<LoginProvider>().isUser)
+      NavItemEntity(
+        title: "home",
+        icon: AppImages.navHomeIcon,
+        page: HomePage(),
+      ),
+    if (Constants.globalContext().read<LoginProvider>().isUser)
+      NavItemEntity(
+        title: "favorite",
+        icon: AppImages.navFavoriteIcon,
+        page: FavoritePage(),
+      ),
     NavItemEntity(
       title: "orders",
       icon: AppImages.navOrdersIcon,
@@ -65,8 +72,12 @@ class NavBarProvider extends ChangeNotifier {
     }
 
     if (index == 2) {
-      Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
-      Constants.globalContext().read<OrdersProvider>().goToPage({'page': 1});
+      if (Constants.globalContext().read<LoginProvider>().isUser) {
+        Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
+        Constants.globalContext().read<OrdersProvider>().goToPage({'page': 1});
+      } else {
+        // driver
+      }
     }
     notifyListeners();
   }

@@ -12,7 +12,7 @@ import 'package:almasar_alamithil/core/helper_function/text_form_field_validatio
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
 import 'package:almasar_alamithil/features/driver/domain/entities/driver_entity.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -23,7 +23,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
-extension DriverProfileOperations on DriverProvider {
+extension DriverProfileOperations on DriverProfileProvider {
   Future<void> pickDriverImage() async {
     final XFile? pickedFile = await chooseMedia<XFile>();
     if (pickedFile != null) {

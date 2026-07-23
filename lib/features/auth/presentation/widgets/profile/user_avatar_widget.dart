@@ -1,8 +1,8 @@
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_inputs_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_operations.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_operations.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +17,7 @@ class UserAvatarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final profileProvider = context.read<ProfileProvider>();
     final loginProvider = context.read<LoginProvider>();
-    final driverProvider = context.read<DriverProvider>();
+    final driverProvider = context.read<DriverProfileProvider>();
 
     return CircleAvatar(
       foregroundImage: loginProvider.isUser

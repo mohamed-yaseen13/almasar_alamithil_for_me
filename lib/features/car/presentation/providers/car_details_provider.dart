@@ -2,7 +2,7 @@ import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_inputs_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/domain/usecases/car_use_cases.dart';

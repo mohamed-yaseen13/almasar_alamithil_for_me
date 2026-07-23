@@ -4,8 +4,8 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/login/log
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/login/login_form_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/login/login_welcome_widget.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_operations.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_operations.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -18,7 +18,7 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loginProvider = context.watch<LoginProvider>();
-    final driverProvider = context.watch<DriverProvider>();
+    final driverProvider = context.watch<DriverProfileProvider>();
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w),
@@ -28,6 +28,20 @@ class LoginPage extends StatelessWidget {
             LanguageProvider.translate('auth', 'hi'),
             style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
           ),
+          actions: [
+            InkWell(
+              onTap: () => loginProvider.changeType(),
+              child: Text(
+                LanguageProvider.translate(
+                  'auth',
+                  loginProvider.isUser ? 'login_as_driver' : "login_as_user",
+                ),
+                style: context.text.bodyMedium!.copyWith(
+                  color: context.colors.primary,
+                ),
+              ),
+            ),
+          ],
         ),
         body: SingleChildScrollView(
           child: Column(

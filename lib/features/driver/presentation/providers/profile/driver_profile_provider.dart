@@ -1,12 +1,12 @@
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../domain/entities/driver_entity.dart';
-import '../../domain/usecases/driver_use_cases.dart';
+import '../../../domain/entities/driver_entity.dart';
+import '../../../domain/usecases/driver_use_cases.dart';
 
-class DriverProvider extends ChangeNotifier {
+class DriverProfileProvider extends ChangeNotifier {
   final DriverUseCases useCase;
-  DriverProvider(this.useCase);
+  DriverProfileProvider(this.useCase);
 
   List<TextFieldModel> driverInputs = [];
   final formKey = GlobalKey<FormState>();

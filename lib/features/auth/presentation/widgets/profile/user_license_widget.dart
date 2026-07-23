@@ -1,5 +1,5 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_inputs_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';

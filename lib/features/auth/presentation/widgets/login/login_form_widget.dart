@@ -4,7 +4,7 @@ import 'package:almasar_alamithil/core/widgets/list_text_field_widget.dart';
 import 'package:almasar_alamithil/core/widgets/validation_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
@@ -20,12 +20,14 @@ class LoginFormWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loginProvider = context.watch<LoginProvider>();
-    final driverProvider = context.watch<DriverProvider>();
+    final driverProvider = context.watch<DriverProfileProvider>();
 
     final style = context.text.bodyMedium;
 
     return Form(
-      key: loginProvider.formKey,
+      key: loginProvider.isUser
+          ? loginProvider.formKey
+          : driverProvider.formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

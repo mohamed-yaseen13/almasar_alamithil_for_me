@@ -3,8 +3,8 @@ import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/auth/presentation/pages/login_page.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_operations.dart';
-import 'package:almasar_alamithil/features/driver/presentation/providers/driver_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_operations.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -33,7 +33,7 @@ class LoginProvider extends ChangeNotifier {
 
   void goTo() {
     initLoginInputs();
-    Constants.globalContext().read<DriverProvider>().initDriverInputs();
+    Constants.globalContext().read<DriverProfileProvider>().initDriverInputs();
     navP(LoginPage());
   }
 }

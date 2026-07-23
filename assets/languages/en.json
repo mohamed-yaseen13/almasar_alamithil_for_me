@@ -32,7 +32,9 @@
     "logout": "Logout",
     "logout2": "Are you sure you want to logout?",
     "delete_account_title": "Delete Account Permanently!!",
-    "delete_account": "Delete Account"
+    "delete_account": "Delete Account",
+    "login_as_driver": "Login as Driver",
+    "login_as_user": "Login as User"
   },
   "buttons": {
     "start_chat": "Start Chat",

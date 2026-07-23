@@ -32,7 +32,9 @@
     "logout": "تسجيل الخروج",
     "logout2": "هل أنت متأكد من تسجيل الخروج؟",
     "delete_account_title": "حذف الحساب كليا!!",
-    "delete_account": "حذف السحاب"
+    "delete_account": "حذف السحاب",
+    "login_as_driver": "سجل دخول كسائق0",
+    "login_as_user": "سجل دخول كمستخدم"
   },
   "buttons": {
     "start_chat": "بدء المحادثة",

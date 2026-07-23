@@ -58,38 +58,42 @@ class SettingsProvider extends ChangeNotifier {
 
   List<ProfileSettingEntity> get profileSettings {
     final context = Constants.globalContext();
+    final loginProvider = context.read<LoginProvider>();
     return [
-      ProfileSettingEntity(
-        icon: AppImages.profileIcon,
-        name: 'profile',
-        onTap: () {
-          checkGuest(() {
-            context.read<ProfileProvider>().goTo(text: 'profile');
-          });
-        },
-      ),
-      if (data?.showBranches ?? false)
+      if (loginProvider.isUser)
         ProfileSettingEntity(
-          icon: AppImages.branchesIcon,
-          name: 'branches',
+          icon: AppImages.profileIcon,
+          name: 'profile',
           onTap: () {
-            context.read<BranchProvider>().goToPage();
+            checkGuest(() {
+              context.read<ProfileProvider>().goTo(text: 'profile');
+            });
           },
         ),
-      ProfileSettingEntity(
-        icon: AppImages.walletSettingsIcon,
-        name: 'wallet',
-        onTap: () {
-          checkGuest(() {
-            context.read<WalletProvider>().goToPage({'page': 1});
-          });
-        },
-      ),
+      if (data?.showBranches ?? false)
+        if (loginProvider.isUser)
+          ProfileSettingEntity(
+            icon: AppImages.branchesIcon,
+            name: 'branches',
+            onTap: () {
+              context.read<BranchProvider>().goToPage();
+            },
+          ),
+      if (loginProvider.isUser)
+        ProfileSettingEntity(
+          icon: AppImages.walletSettingsIcon,
+          name: 'wallet',
+          onTap: () {
+            checkGuest(() {
+              context.read<WalletProvider>().goToPage({'page': 1});
+            });
+          },
+        ),
       ProfileSettingEntity(
         icon: AppImages.languageIcon,
         name: 'language',
         onTap: () {
-          Constants.globalContext().read<LanguageProvider>().goTo();
+          context.read<LanguageProvider>().goTo();
         },
       ),
       ProfileSettingEntity(
@@ -101,15 +105,16 @@ class SettingsProvider extends ChangeNotifier {
           });
         },
       ),
-      ProfileSettingEntity(
-        icon: AppImages.supportIcon,
-        name: 'support',
-        onTap: () {
-          checkGuest(() {
-            context.read<TicketsProvider>().goToTicketsPage();
-          });
-        },
-      ),
+      if (context.read<LoginProvider>().isUser)
+        ProfileSettingEntity(
+          icon: AppImages.supportIcon,
+          name: 'support',
+          onTap: () {
+            checkGuest(() {
+              context.read<TicketsProvider>().goToTicketsPage();
+            });
+          },
+        ),
       ProfileSettingEntity(
         icon: AppImages.privacyIcon,
         name: 'privacy',
@@ -143,7 +148,7 @@ class SettingsProvider extends ChangeNotifier {
         name: !ProfileProvider.isLogin ? 'login' : 'logout',
         onTap: () async {
           if (!ProfileProvider.isLogin) {
-            context.read<LoginProvider>().goTo();
+            loginProvider.goTo();
             return;
           }
           await bottomSheetDialog(LogoutBottomSheet());

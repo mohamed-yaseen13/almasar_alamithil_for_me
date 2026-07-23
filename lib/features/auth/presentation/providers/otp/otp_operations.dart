@@ -49,16 +49,6 @@ extension OtpOperations on OtpProvider {
     data["otp"] = otpController.text.trim();
     data["token"] = await FirebaseMessaging.instance.getToken() ?? '123';
     data["phone"] = phone;
-
-    // if (isOrder) {
-    //   data['name'] = Constants.globalContext()
-    //       .read<ProfileProvider>()
-    //       .userInputs
-    //       .firstWhere((e) => e.key == 'name')
-    //       .controller
-    //       .text;
-    // }
-
     loading();
     final response = await authUseCases.checkCode(data);
     navPopLoading();

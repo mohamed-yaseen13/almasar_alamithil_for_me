@@ -6,7 +6,7 @@ import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/auth/domain/entities/user_entity.dart';
 import 'package:almasar_alamithil/features/auth/domain/usecases/auth_use_cases.dart';
 import 'package:almasar_alamithil/features/auth/presentation/pages/profile_page.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_inputs_operations.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
