@@ -23,7 +23,7 @@ class CarPriceRowWidget extends StatelessWidget {
         // Spacer(),
         Container(
           // width: 105.w,
-          height: 18.h,
+          // height: 18.h,
           decoration: BoxDecoration(
             color: context.colors.primary,
             borderRadius: BorderRadius.circular(6.r),
@@ -43,8 +43,8 @@ class CarPriceRowWidget extends StatelessWidget {
                         SizedBox(width: 2.w),
                         SvgWidget(
                           svg: AppImages.walletCurrencyIcon,
-                          height: 8.h,
-                          width: 20.w,
+
+                          width: 8.w,
                           fit: BoxFit.cover,
                         ),
                       ],
@@ -66,8 +66,8 @@ class CarPriceRowWidget extends StatelessWidget {
               SizedBox(width: 2.w),
               SvgWidget(
                 svg: AppImages.walletCurrencyIcon,
-                height: 8.h,
-                width: 20.w,
+                width: 8.w,
+
                 fit: BoxFit.cover,
               ),
               Text(car.perText, style: style),

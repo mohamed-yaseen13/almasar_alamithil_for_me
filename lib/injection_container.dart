@@ -65,6 +65,10 @@ import 'package:almasar_alamithil/features/zone/domain/repositories/zone_repo.da
 import 'package:almasar_alamithil/features/zone/domain/usecases/zone_use_cases.dart';
 import 'package:get_it/get_it.dart';
 
+import 'features/chat/data/data_sources/remote.dart';
+import 'features/chat/data/repositories/chat_repository_impl.dart';
+import 'features/chat/domain/repositories/chat_repository.dart';
+import 'features/chat/domain/use_cases/chat_usecases.dart';
 import 'features/tickets/data/datasources/remote_tickets_data_source.dart';
 import 'features/tickets/data/repositories/tickets_repo_impl.dart';
 import 'features/tickets/domain/repositories/tickets_repository.dart';
@@ -160,4 +164,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<RemoteTicketsDataSource>(RemoteTicketsDataSource(sl.get()));
   sl.registerSingleton<TicketsRepository>(TicketsRepoImpl(sl.get()));
   sl.registerSingleton<TicketsUseCase>(TicketsUseCase(sl.get()));
+
+  // Chat
+  sl.registerSingleton<ChatRemoteDataSources>(ChatRemoteDataSources(sl.get()));
+  sl.registerSingleton<ChatRepository>(ChatRepositoryImpl(sl.get()));
+  sl.registerSingleton<ChatUseCases>(ChatUseCases(sl.get()));
 }

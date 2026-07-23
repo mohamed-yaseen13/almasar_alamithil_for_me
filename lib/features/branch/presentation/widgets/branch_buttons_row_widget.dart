@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/dialog_maps.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/theme/app_theme.dart';
@@ -20,39 +21,45 @@ class BranchButtonsRowWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        ButtonWidget(
-          onTap: () {
-            openDialogMapsSheet(entity.lat, entity.lng);
-          },
-          text: 'get_directions',
-          width: 142.w,
-          color: Colors.white,
-          borderRadius: 20.r,
-          borderColor: context.colors.primary,
-          textStyle: context.text.headlineLarge!.copyWith(
-            fontSize: 14.sp,
-            color: context.colors.primary,
-          ),
-        ),
-        Material(
-          elevation: 5,
-          shadowColor: context.colors.primary,
-          borderRadius: BorderRadius.circular(20.r),
+        Expanded(
           child: ButtonWidget(
             onTap: () {
-              context.read<BranchSelectorProvider>().onSelect(entity);
-              if (context.read<CarDetailsProvider>().amIInCarPage == false) {
-                context.read<CarsProvider>().goToPage({'type': 'day'});
-              } else {
-                navPop();
-              }
+              openDialogMapsSheet(entity.lat, entity.lng);
             },
-            text: 'select_branch',
-            width: 142.w,
+            text: 'get_directions',
+            boxFit: BoxFit.scaleDown,
+            color: Colors.white,
             borderRadius: 20.r,
+            borderColor: context.colors.primary,
             textStyle: context.text.headlineLarge!.copyWith(
-              fontSize: 14.sp,
-              color: Colors.white,
+              fontSize: Constants.isTablet?12.sp: 14.sp,
+              color: context.colors.primary,
+            ),
+          ),
+        ),
+        SizedBox(width: 10.w,),
+        Expanded(
+          child: Material(
+            elevation: 5,
+            shadowColor: context.colors.primary,
+            borderRadius: BorderRadius.circular(20.r),
+            child: ButtonWidget(
+              onTap: () {
+                context.read<BranchSelectorProvider>().onSelect(entity);
+                if (context.read<CarDetailsProvider>().amIInCarPage == false) {
+                  context.read<CarsProvider>().goToPage({'type': 'day'});
+                } else {
+                  navPop();
+                }
+              },
+              text: 'select_branch',
+
+
+              borderRadius: 20.r,
+              textStyle: context.text.headlineLarge!.copyWith(
+                fontSize: 14.sp,
+                color: Colors.white,
+              ),
             ),
           ),
         ),

@@ -60,7 +60,7 @@ class CarPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CarDetailsWidget(car: car),
-                        if (car.active == false)
+                        if (!car.active&&car.notActiveReason!=null)
                           Text(
                             car.notActiveReason!,
                             style: context.text.bodyMedium!.copyWith(

@@ -9,7 +9,7 @@ class SectionsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.read<SectionProvider>();
+    final provider = context.watch<SectionProvider>();
 
     return Builder(
       builder: (context) {

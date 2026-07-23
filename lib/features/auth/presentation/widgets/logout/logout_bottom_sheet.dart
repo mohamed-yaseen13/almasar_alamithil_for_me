@@ -10,8 +10,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class LogoutBottomSheet extends StatelessWidget {
-  const LogoutBottomSheet({super.key});
-
+  const LogoutBottomSheet({super.key, required this.title, required this.description, required this.image, required this.cancelText, required this.confirmText, required this.confirm});
+  final String title,description,image,cancelText,confirmText;
+  final VoidCallback confirm;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -20,32 +21,29 @@ class LogoutBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
-            AppImages.logoutImage,
+            image,
             width: 79.w,
             height: 87.h,
             fit: BoxFit.cover,
           ),
           SizedBox(height: 12.h),
           Text(
-            LanguageProvider.translate('auth', 'logout'),
+            title,
             style: context.text.titleMedium!.copyWith(
               fontWeight: FontWeight.w700,
             ),
           ),
           SizedBox(height: 12.h),
           Text(
-            LanguageProvider.translate('auth', 'logout2'),
+            description,
             style: context.text.bodyMedium,
           ),
 
           SizedBox(height: 12.h),
           TextButton(
-            onPressed: () {
-              navPop();
-              context.read<ProfileProvider>().logout();
-            },
+            onPressed: confirm,
             child: Text(
-              LanguageProvider.translate('buttons', 'logout'),
+              LanguageProvider.translate('buttons', confirmText),
               style: context.text.titleMedium!.copyWith(
                 fontSize: 16.sp,
                 color: context.colors.primary,
@@ -60,7 +58,7 @@ class LogoutBottomSheet extends StatelessWidget {
               onTap: () {
                 navPop();
               },
-              text: 'cancel',
+              text: cancelText,
               color: Color(0xFFFE5E48),
               textStyle: context.text.headlineLarge!.copyWith(
                 fontSize: 16.sp,

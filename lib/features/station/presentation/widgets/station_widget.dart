@@ -38,7 +38,7 @@ class StationWidget extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               ...[
                 Container(
@@ -59,16 +59,21 @@ class StationWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 12.w),
-                Flexible(
-                  child: Text(
-                    LanguageProvider.translate('home', entity.name),
-                    style: context.text.titleMedium,
-                    softWrap: true,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      LanguageProvider.translate('home', entity.name),
+                      style: context.text.titleMedium,
+                      softWrap: true,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
                   ),
                 ),
               ],
+              SizedBox(width: 5.w,),
               isSelected
                   ? SvgWidget(svg: AppImages.stationSelectedIcon)
                   : Icon(Icons.arrow_forward_ios_rounded, size: 12.sp),

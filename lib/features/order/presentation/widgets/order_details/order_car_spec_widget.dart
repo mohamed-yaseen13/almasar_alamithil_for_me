@@ -10,7 +10,6 @@ class OrderCarSpecWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 24.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.r),
         color: Color(0xFFE8E8EA),

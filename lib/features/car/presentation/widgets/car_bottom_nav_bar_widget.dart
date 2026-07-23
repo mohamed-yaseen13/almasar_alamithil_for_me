@@ -52,6 +52,7 @@ class CarBottomNavBarWidget extends StatelessWidget {
                             car.finalPrice.toStringAsFixed(2),
                         style: context.text.headlineLarge!.copyWith(
                           color: context.colors.primary,
+                          height: 1
                         ),
                       ),
                       SvgWidget(

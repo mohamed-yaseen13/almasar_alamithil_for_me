@@ -15,8 +15,10 @@ class ButtonWidget extends StatelessWidget {
   final bool widgetAfterText, takeSmallestWidth, withShadow;
   final bool? isSpaceBetween;
   final double? spacing;
+  final BoxFit boxFit;
 
   const ButtonWidget({
+    this.boxFit = BoxFit.none,
     this.spacing,
     this.widget,
     this.width,
@@ -69,14 +71,17 @@ class ButtonWidget extends StatelessWidget {
                 : MainAxisAlignment.center,
             children: [
               if (!widgetAfterText) widget ?? const SizedBox(),
-              Text(
-                LanguageProvider.translate("buttons", text),
-                style:
-                    textStyle ??
-                    textTheme.bodyMedium?.copyWith(
-                      color: colors.onPrimary,
-                      fontSize: 16.sp,
-                    ),
+              FittedBox(
+                fit: boxFit,
+                child: Text(
+                  LanguageProvider.translate("buttons", text),
+                  style:
+                      textStyle ??
+                      textTheme.bodyMedium?.copyWith(
+                        color: colors.onPrimary,
+                        fontSize: 16.sp,
+                      ),
+                ),
               ),
               if (isSpaceBetween == true) const SizedBox(),
               if (widgetAfterText) widget ?? const SizedBox(),

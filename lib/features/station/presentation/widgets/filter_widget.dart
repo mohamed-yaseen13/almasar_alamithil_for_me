@@ -17,32 +17,35 @@ class FilterWidget extends StatelessWidget {
     final stationFilterProvider = context.read<StationFilterProvider>();
     final isSelected = stationFilterProvider.isSelected(filter);
 
-    return InkWell(
-      onTap: () {
-        stationFilterProvider.onSelect(filter);
-      },
-      child: Container(
-        width: 162.w,
-        height: 40.h,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12.r),
-          color: isSelected ? context.colors.primary : Colors.transparent,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgWidget(
-              svg: filter.icon,
-              color: isSelected ? Colors.white : context.colors.secondary,
-            ),
-            SizedBox(width: 8.w),
-            Text(
-              LanguageProvider.translate('home', filter.name),
-              style: context.text.bodyMedium!.copyWith(
+    return Expanded(
+      child: InkWell(
+        onTap: () {
+          stationFilterProvider.onSelect(filter);
+        },
+        child: Container(
+
+          height: 40.h,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: isSelected ? context.colors.primary : Colors.transparent,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgWidget(
+                svg: filter.icon,
                 color: isSelected ? Colors.white : context.colors.secondary,
+                width: 20,
               ),
-            ),
-          ],
+              SizedBox(width: 8.w),
+              Text(
+                LanguageProvider.translate('home', filter.name),
+                style: context.text.bodyMedium!.copyWith(
+                  color: isSelected ? Colors.white : context.colors.secondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

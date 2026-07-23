@@ -37,6 +37,7 @@
     "login_as_user": "Login as User"
   },
   "buttons": {
+    "delete_account": "Delete Account",
     "start_chat": "Start Chat",
     "start_now": "Start Now",
     "skip": "Skip",
@@ -392,5 +393,18 @@
     "closed": "Closed",
     "pending": "Pending",
     "completed": "Completed"
+  },
+  "chat": {
+    "new_message": "New message",
+    "chat": "Chat",
+    "no_messages": "No conversations",
+    "today": "Today",
+    "messages": "Messages",
+    "search_chats": "Search conversations",
+    "send": "Send",
+    "write_message": "Write a message...",
+    "start_chat": "Start chat",
+    "user_chat": "User",
+    "online": "Online"
   }
 }

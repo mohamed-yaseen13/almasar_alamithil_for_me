@@ -63,6 +63,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '327989563041',
     projectId: 'almasar-alamithil-5b951',
     storageBucket: 'almasar-alamithil-5b951.firebasestorage.app',
-    iosBundleId: 'com.zeroonez.almasarAlamithil',
+    iosBundleId: 'com.zeroonez.almasaralamithilrent',
   );
 }

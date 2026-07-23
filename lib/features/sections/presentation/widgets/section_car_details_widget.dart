@@ -46,7 +46,7 @@ class SectionCarDetailsWidget extends StatelessWidget {
           SizedBox(height: 8.h),
           ButtonWidget(
             width: 140.w,
-            height: 30.h,
+            height: 35.h,
             borderRadius: 7.r,
             onTap: () {
               context.read<CarDetailsProvider>().goToPage({'car_id': car.id});

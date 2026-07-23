@@ -42,7 +42,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                   color: provider.favoriteIds.contains(car!.id)
                       ? Colors.red
                       : Colors.black,
-                  size: 24.sp,
+                  size: 25,
                 ),
               ),
               SizedBox(width: 24.w),

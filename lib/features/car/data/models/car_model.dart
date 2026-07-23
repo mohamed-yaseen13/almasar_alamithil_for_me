@@ -82,7 +82,7 @@ class CarModel extends CarEntity {
       images: images,
       features: features,
       brandModel: brandModel,
-      active: convertDataToBool(json['acive']),
+      active: convertDataToBool(json['active']),
       notActiveReason: json['not_active_reason'],
     );
   }

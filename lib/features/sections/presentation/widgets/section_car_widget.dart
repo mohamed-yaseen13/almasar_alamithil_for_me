@@ -20,7 +20,7 @@ class SectionCarWidget extends StatelessWidget {
       },
       child: Container(
         width: 164.w,
-        height: 205.h,
+        // height: 205.h,
         decoration: BoxDecoration(
           border: Border.all(color: context.colors.primary),
           borderRadius: BorderRadius.circular(15.r),
@@ -30,6 +30,7 @@ class SectionCarWidget extends StatelessWidget {
             SectionCarImageWidget(car: car),
             SizedBox(height: 8.h),
             SectionCarDetailsWidget(car: car),
+            SizedBox(height: 8.h),
           ],
         ),
       ),

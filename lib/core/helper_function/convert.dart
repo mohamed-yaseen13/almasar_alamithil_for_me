@@ -460,3 +460,11 @@ String formatPrice(num price) {
     return priceFormatted;
   }
 }
+
+String formatTimeToAm(DateTime dateTime) {
+  // Create a formatter for the time pattern
+  final timeFormatter = DateFormat('h:mm a', Provider.of<LanguageProvider>(Constants.globalContext()).appLocal.languageCode);
+
+  // Format the DateTime object to a string
+  return timeFormatter.format(dateTime);
+}

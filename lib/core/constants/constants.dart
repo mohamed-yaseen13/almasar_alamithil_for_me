@@ -4,7 +4,7 @@ class Constants {
   static const String baseUri = 'https://api.almasaralamithil.com/';
 
   static const String webSocketLink =
-      'wss://api.tajeer.cloud/app/d6jhrfdqasdssnhnfoymotajjer?protocol=7&client=js&version=8.4.0&flash=false';
+      'wss://api.almasaralamithil.com/app/uskojsek8dinalmsaralamthalryioyq9n?protocol=7&client=js&version=8.4.0&flash=false';
   static const String domain = '${baseUri}api/';
   //! for navigation
   static final GlobalKey<NavigatorState> navState = GlobalKey<NavigatorState>();

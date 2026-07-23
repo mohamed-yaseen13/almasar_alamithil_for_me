@@ -3,6 +3,7 @@ import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
+import 'package:almasar_alamithil/core/helper_function/contact.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
@@ -151,7 +152,17 @@ class SettingsProvider extends ChangeNotifier {
             loginProvider.goTo();
             return;
           }
-          await bottomSheetDialog(LogoutBottomSheet());
+          await bottomSheetDialog(LogoutBottomSheet(
+            title: LanguageProvider.translate('auth', 'logout'),
+            description: LanguageProvider.translate('auth', 'logout2'),
+            image: AppImages.logoutImage,
+            confirmText: 'logout',
+            cancelText: 'cancel',
+            confirm: (){
+              navPop();
+              context.read<ProfileProvider>().logout();
+            },
+          ));
         },
       ),
       if (ProfileProvider.isLogin)
@@ -159,8 +170,18 @@ class SettingsProvider extends ChangeNotifier {
           icon: AppImages.deleteAccountIcon,
           name: 'delete_account',
           onTap: () async {
-            if (!ProfileProvider.isLogin) return;
-            context.read<ProfileProvider>().confirmDeleteAccount();
+            await bottomSheetDialog(LogoutBottomSheet(
+              title: LanguageProvider.translate('auth', 'delete_account_title'),
+              description: LanguageProvider.translate('auth', 'delete_account'),
+              image: AppImages.logoutImage,
+              confirmText: 'delete_account',
+              cancelText: 'cancel',
+              confirm: (){
+                navPop();
+                context.read<ProfileProvider>().deleteAccount();
+              },
+            ));
+            // context.read<ProfileProvider>().confirmDeleteAccount();
           },
         ),
     ];

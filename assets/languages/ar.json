@@ -37,12 +37,13 @@
     "login_as_user": "سجل دخول كمستخدم"
   },
   "buttons": {
+    "delete_account": "حذف الحساب",
     "start_chat": "بدء المحادثة",
     "start_now": "ابدأ الان",
     "skip": "تخطي",
     "login": "تسجيل الدخول",
     "confirm": "تأكيد",
-    "order_now": "حجز الآن",
+    "order_now": "احجز الآن",
     "order": "احجز الآن",
     "apply": "تطبيق",
     "pay_now": "ادفع الآن",
@@ -394,5 +395,18 @@
     "closed": "مغلق",
     "pending": "معلق",
     "completed": "مكتمل"
+  },
+  "chat": {
+    "new_message": "رساله جديدة",
+    "chat": "المحادثة",
+    "no_messages": "لا يوجد محادثات",
+    "today": "اليوم",
+    "messages": "مراسله",
+    "search_chats": "ابحث في المحادثات",
+    "send": "ارسال",
+    "write_message": "اكتب الرساله......",
+    "start_chat": "بدء المحادثة",
+    "user_chat": "مستخدم",
+    "online": "متصل"
   }
 }

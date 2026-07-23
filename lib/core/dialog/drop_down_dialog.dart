@@ -186,13 +186,15 @@ Future showDropDownDialog<T extends DropDownClass>(T dropDownClass) async {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            ButtonWidget(
-                              onTap: () async {
-                                navPop();
-                                await dropDownClass.onTap(selected);
-                              },
-                              text: 'save',
-                              // optional: add dynamic button color from theme
+                            Expanded(
+                              child: ButtonWidget(
+                                onTap: () async {
+                                  navPop();
+                                  await dropDownClass.onTap(selected);
+                                },
+                                text: 'save',
+                                // optional: add dynamic button color from theme
+                              ),
                             ),
                           ],
                         ),

@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class ContactHelper{
+class ContactHelper {
   static void launchLink(String link) async {
     await launchUrl(Uri.parse(link));
   }
 
-  static void openWhatsApp(String phone,String phoneCode) {
+  static void openWhatsApp(String phone, [String? phoneCode = '966']) {
     if (phone.startsWith('+')) {
       phone = phone.substring(1);
     }
@@ -20,7 +20,7 @@ class ContactHelper{
     launchLink('https://telegram.me/$phone');
   }
 
-  static void callPhone(String phone,String phoneCode) {
+  static void callPhone(String phone, [String? phoneCode = '966']) {
     if (phone.startsWith('0')) {
       phone = phone.substring(1);
     }
@@ -29,19 +29,12 @@ class ContactHelper{
   }
 
   void sendEmail(String email) async {
-    final Uri emailLaunchUri = Uri(
-      scheme: 'mailto',
-      path: email,
-    );
+    final Uri emailLaunchUri = Uri(scheme: 'mailto', path: email);
 
     if (await canLaunchUrl(emailLaunchUri)) {
-      await launchUrl(
-        emailLaunchUri,
-        mode: LaunchMode.externalApplication,
-      );
+      await launchUrl(emailLaunchUri, mode: LaunchMode.externalApplication);
     } else {
       debugPrint('Could not launch email client');
     }
-
   }
 }

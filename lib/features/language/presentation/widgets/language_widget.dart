@@ -18,7 +18,6 @@ class LanguageWidget extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      height: 56.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: Color(0xFFA1A4A7).withAlpha(25), width: 2.w),
@@ -37,7 +36,7 @@ class LanguageWidget extends StatelessWidget {
           ),
           CheckBoxWidget(
             width: 20.w,
-            height: 40.h,
+            height: 20.w,
             check: isSelected,
             onChange: (value) {
               languageSelectorProvider.onSelect(entity);

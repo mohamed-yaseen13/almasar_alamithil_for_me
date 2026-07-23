@@ -27,19 +27,22 @@ class LanguagesPage extends StatelessWidget {
             style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
           ),
           LanguagesListWidget(),
-          ButtonWidget(
-            onTap: () {
-              if (languageProvider.appLocal ==
-                  languageSelectorProvider.selectedEntity!.locale) {
-                navPop();
-                return;
-              }
-              languageProvider.setLanguage(
-                languageSelectorProvider.selectedEntity!.locale,
-              );
-              languageProvider.changeLanguage();
-            },
-            text: 'save',
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: ButtonWidget(
+              onTap: () {
+                if (languageProvider.appLocal ==
+                    languageSelectorProvider.selectedEntity!.locale) {
+                  navPop();
+                  return;
+                }
+                languageProvider.setLanguage(
+                  languageSelectorProvider.selectedEntity!.locale,
+                );
+                languageProvider.changeLanguage();
+              },
+              text: 'save',
+            ),
           ),
         ],
       ),

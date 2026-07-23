@@ -41,6 +41,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/Theme/theme_provider.dart';
 import 'core/models/progress_provider.dart';
+import 'features/chat/presentation/provider/chats_provider.dart';
+import 'features/chat/presentation/provider/message_provider.dart';
 import 'features/language/presentation/provider/language_provider.dart';
 import 'features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'features/splash/presentation/providers/splash_provider.dart';
@@ -108,6 +110,9 @@ class AppProviders extends StatelessWidget {
         ),
         ChangeNotifierProvider(create: (_) => TicketsProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => LanguageSelectorProvider()),
+
+        ChangeNotifierProvider(create: (_) => ChatsProvider(sl())),
+        ChangeNotifierProvider(create: (_) => MessageProvider(sl())),
       ],
       child: child,
     );

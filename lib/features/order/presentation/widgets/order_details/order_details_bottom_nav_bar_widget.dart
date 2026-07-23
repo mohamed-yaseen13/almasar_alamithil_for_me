@@ -66,7 +66,7 @@ class OrderDetailsBottomNavBarWidget extends StatelessWidget {
               child: SvgWidget(svg: AppImages.dateToIcon),
             ),
           )
-        : order.status == OrderStatus.completed && order.rate == false
+        : (order.status == OrderStatus.completed && order.rate == false)
         ? ButtonWidget(
             onTap: () {
               context.read<ReviewProvider>().goTo(order);
