@@ -27,6 +27,7 @@ class AppImages {
       "assets/icons/nav/nav_favorite_icon.svg";
   static const String navOrdersIcon = "assets/icons/nav/nav_orders_icon.svg";
   static const String navProfileIcon = "assets/icons/nav/nav_profile_icon.svg";
+  static const String whatsppIcon = "assets/icons/nav/whatsapp_icon.svg";
 
   // Home
   static const String notificationIcon =

@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
+import 'package:almasar_alamithil/core/widgets/whatsapp_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,7 @@ class NavView extends StatelessWidget {
           }),
         ),
       ),
+      floatingActionButton: WhatsappWidget(),
     );
   }
 }

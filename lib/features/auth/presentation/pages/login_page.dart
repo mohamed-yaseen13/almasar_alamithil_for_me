@@ -28,20 +28,20 @@ class LoginPage extends StatelessWidget {
             LanguageProvider.translate('auth', 'hi'),
             style: context.text.headlineLarge!.copyWith(fontSize: 20.sp),
           ),
-          actions: [
-            InkWell(
-              onTap: () => loginProvider.changeType(),
-              child: Text(
-                LanguageProvider.translate(
-                  'auth',
-                  loginProvider.isUser ? 'login_as_driver' : "login_as_user",
-                ),
-                style: context.text.bodyMedium!.copyWith(
-                  color: context.colors.primary,
-                ),
-              ),
-            ),
-          ],
+          // actions: [
+          //   InkWell(
+          //     onTap: () => loginProvider.changeType(),
+          //     child: Text(
+          //       LanguageProvider.translate(
+          //         'auth',
+          //         loginProvider.isUser ? 'login_as_driver' : "login_as_user",
+          //       ),
+          //       style: context.text.bodyMedium!.copyWith(
+          //         color: context.colors.primary,
+          //       ),
+          //     ),
+          //   ),
+          // ],
         ),
         body: SingleChildScrollView(
           child: Column(

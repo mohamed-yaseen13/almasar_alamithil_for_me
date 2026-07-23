@@ -122,7 +122,8 @@
     "home": "Home",
     "favorite": "Favorites",
     "orders": "Bookings",
-    "profile": "My Account"
+    "profile": "My Account",
+    "whats": "Connect via WhatsApp"
   },
   "ad": {
     "ad": "Book your car with same-day fast delivery"
