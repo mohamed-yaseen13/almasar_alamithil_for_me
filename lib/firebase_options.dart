@@ -50,19 +50,18 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDsWZE7QTHfV6YLHD1JjtSf5GZwmhBHy-Q',
-    appId: '1:327989563041:android:9cf030bb6a3372f8fa6ae0',
-    messagingSenderId: '327989563041',
-    projectId: 'almasar-alamithil-5b951',
-    storageBucket: 'almasar-alamithil-5b951.firebasestorage.app',
+    apiKey: 'AIzaSyDgRemNuBKpgR9EA8NGY_X3GRJgRRYKFyA',
+    appId: '1:719262302584:android:770b1ebc6728874e12088d',
+    messagingSenderId: '719262302584',
+    projectId: 'almasar-alamithil-1',
+    storageBucket: 'almasar-alamithil-1.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBeXGBtEgRzVaSUHrAegTC0i7UhQ-rf8aM',
-    appId: '1:327989563041:ios:4a88e734072c97e5fa6ae0',
-    messagingSenderId: '327989563041',
-    projectId: 'almasar-alamithil-5b951',
-    storageBucket: 'almasar-alamithil-5b951.firebasestorage.app',
+    apiKey: 'AIzaSyA9FfqpSk_52QeDgCZQ54lUougi6AMpBiY',
+    appId: '1:719262302584:ios:9cec18fd1a5ff40e12088d',
+    messagingSenderId: '719262302584',
+    projectId: 'almasar-alamithil-1',
+    storageBucket: 'almasar-alamithil-1.firebasestorage.app',
     iosBundleId: 'com.zeroonez.almasaralamithil',
   );
 }
