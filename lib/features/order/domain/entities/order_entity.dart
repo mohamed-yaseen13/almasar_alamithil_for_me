@@ -2,6 +2,8 @@ import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
+import 'package:almasar_alamithil/core/models/location_class.dart';
+import 'package:almasar_alamithil/core/models/user_info_class.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
@@ -48,6 +50,7 @@ class OrderEntity {
   bool? rate;
   DateTime startAt, endAt;
   List<String> features;
+  UserInfoClass? userInfoClass;
 
   OrderEntity({
     required this.id,
@@ -64,6 +67,7 @@ class OrderEntity {
     required this.type,
     required this.time,
     required this.coupon,
+    required this.userInfoClass,
     required this.price,
     required this.subTotal,
     required this.discount,
@@ -90,6 +94,11 @@ class OrderEntity {
 
   String get location {
     return station?.name ?? address?.streetName ?? branch?.address ?? '';
+  }
+
+
+  LocationClass get locationClass {
+    return (station??branch??address)!;
   }
 
   String get couponString {

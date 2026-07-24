@@ -1,9 +1,13 @@
+import '../../../../core/models/location_class.dart';
 import '../../../zone/domain/entities/area_entity.dart';
 
-class AddressEntity {
+class AddressEntity implements LocationClass{
+  @override
   int id;
   int userId;
+  @override
   double lat;
+  @override
   double lng;
   String addressName;
   String streetName;
@@ -28,4 +32,12 @@ class AddressEntity {
     required this.googleMapLocation,
     required this.area,
   });
+
+  @override
+  String get name => streetName;
+
+  @override
+  set name(String value) {
+
+  }
 }

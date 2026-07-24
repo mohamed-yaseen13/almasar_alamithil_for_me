@@ -23,30 +23,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../request_permission/background_provider.dart';
+
 extension DriverProfileOperations on DriverProfileProvider {
-  Future<void> pickDriverImage() async {
-    final XFile? pickedFile = await chooseMedia<XFile>();
-    if (pickedFile != null) {
-      updateImage(pickedFile);
-    }
-  }
-
-  void updateImage(XFile image) {
-    this.image = image;
-    rebuild();
-  }
-
-  ImageProvider<Object> showDriverImage() {
-    if (image != null) {
-      return FileImage(File(image!.path));
-    } else if (driverEntity != null &&
-        driverEntity!.image != null &&
-        driverEntity!.image!.isNotEmpty) {
-      return CachedNetworkImageProvider(driverEntity!.image!);
-    } else {
-      return AssetImage(AppImages.userImagePlaceHolder);
-    }
-  }
 
   ImageProvider<Object> showAvataImage() {
     if (driverEntity != null &&
@@ -122,12 +101,7 @@ extension DriverProfileOperations on DriverProfileProvider {
     for (var i in driverInputs) {
       data[i.key] = i.controller.text;
     }
-    if (image != null) {
-      data['image'] = await MultipartFile.fromFile(
-        image!.path,
-        filename: image!.name,
-      );
-    }
+    data['token'] = await FirebaseMessaging.instance.getToken()??"123";
     loading();
     var response = await useCase.login(data);
     navPopLoading();
@@ -143,19 +117,15 @@ extension DriverProfileOperations on DriverProfileProvider {
 
   void successLogin({
     required DriverEntity driverEntity,
-    bool isOrder = false,
   }) async {
     this.driverEntity = driverEntity;
     rebuild();
+    sharedPreferences.setString('user_type', 'driver');
     if (driverEntity.token != null) {
       ApiHandel.getInstance.updateHeader(driverEntity.token!);
       sharedPreferences.setString('token', driverEntity.token!);
     }
-    if (isOrder) {
-      navPop();
-    } else {
-      Constants.globalContext().read<NavBarProvider>().goTo();
-    }
+    Constants.globalContext().read<NavBarProvider>().goTo();
   }
 
   Future<void> getProfile() async {
@@ -182,7 +152,11 @@ extension DriverProfileOperations on DriverProfileProvider {
   void successLogout() {
     driverEntity = null;
     sharedPreferences.remove('token');
+    sharedPreferences.remove('user_type');
     rebuild();
     Constants.globalContext().read<NavBarProvider>().setIndex(0);
+    var backGround = Provider.of<BackgroundProvider>(Constants.globalContext(),listen: false);
+    backGround.inPage = false;
+    backGround.closeConnection();
   }
 }

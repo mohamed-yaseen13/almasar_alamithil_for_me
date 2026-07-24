@@ -1,7 +1,10 @@
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
+import 'package:almasar_alamithil/core/models/user_info_class.dart';
 import 'package:almasar_alamithil/features/address/data/models/address_model.dart';
+import 'package:almasar_alamithil/features/auth/data/models/user_model.dart';
 import 'package:almasar_alamithil/features/branch/data/models/branch_model.dart';
 import 'package:almasar_alamithil/features/car/data/models/car_model.dart';
+import 'package:almasar_alamithil/features/driver/data/models/driver_model.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_status.dart';
 import 'package:almasar_alamithil/features/station/data/models/station_model.dart';
@@ -40,7 +43,7 @@ class OrderModel extends OrderEntity {
     required super.station,
     required super.address,
     required super.branch,
-    required super.rate, required super.startAt, required super.endAt, required super.features,
+    required super.rate, required super.startAt, required super.endAt, required super.features, required super.userInfoClass,
   });
 
   factory OrderModel.fromJson(Map json) {
@@ -68,6 +71,16 @@ class OrderModel extends OrderEntity {
     if (json.containsKey('delivery_cost')) {
       deliveryCost = convertDataToNumNull(json['delivery_cost']);
     }
+    UserModel? user;
+    if (json.containsKey('user') && json['user'] != null) {
+      user = UserModel.fromJson(json['user']);
+    }
+    DriverModel? driver;
+
+    if (json.containsKey('driver') && json['driver'] != null) {
+      driver = DriverModel.fromJson(json['driver']);
+    }
+    UserInfoClass? userInfoClass = (user??driver);
 
     final finalDuration =
         convertStringToIntNull(json['extend_duration']) == null
@@ -122,7 +135,8 @@ class OrderModel extends OrderEntity {
       address: address,
       branch: branch,
       rate: isRated,
-      features: features
+      features: features,
+      userInfoClass: userInfoClass,
     );
   }
 }

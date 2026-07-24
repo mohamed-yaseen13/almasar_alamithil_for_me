@@ -36,39 +36,41 @@ class LoginFormWidget extends StatelessWidget {
                 ? loginProvider.loginInputs
                 : driverProvider.driverInputs,
           ),
-          SizedBox(height: 12.h),
-          Row(
-            children: [
-              CheckBoxWidget(
-                check: loginProvider.isAcceptTerms,
-                onChange: (value) {
-                  loginProvider.toggleAcceptTerms();
-                },
-              ),
-              SizedBox(width: 12.w),
-              Text(LanguageProvider.translate('auth', 'accept'), style: style),
-              InkWell(
-                onTap: () {
-                  SettingsEntity settings = context
-                      .read<SettingsProvider>()
-                      .data!;
-                  navP(WebViewPage(title: 'terms', link: settings.termsLink!));
-                },
-                child: Text(
-                  LanguageProvider.translate('auth', 'terms'),
-                  style: style!.copyWith(color: context.colors.primary),
+          if(loginProvider.isUser)...[
+            SizedBox(height: 12.h),
+            Row(
+              children: [
+                CheckBoxWidget(
+                  check: loginProvider.isAcceptTerms,
+                  onChange: (value) {
+                    loginProvider.toggleAcceptTerms();
+                  },
                 ),
-              ),
-            ],
-          ),
-          ValidationWidget(
-            conditions: [
-              {
-                'value': loginProvider.isAcceptTerms == false,
-                'text': "must_accept_terms",
-              },
-            ],
-          ),
+                SizedBox(width: 12.w),
+                Text(LanguageProvider.translate('auth', 'accept'), style: style),
+                InkWell(
+                  onTap: () {
+                    SettingsEntity settings = context
+                        .read<SettingsProvider>()
+                        .data!;
+                    navP(WebViewPage(title: 'terms', link: settings.termsLink!));
+                  },
+                  child: Text(
+                    LanguageProvider.translate('auth', 'terms'),
+                    style: style!.copyWith(color: context.colors.primary),
+                  ),
+                ),
+              ],
+            ),
+            ValidationWidget(
+              conditions: [
+                {
+                  'value': loginProvider.isAcceptTerms == false,
+                  'text': "must_accept_terms",
+                },
+              ],
+            ),
+          ],
         ],
       ),
     );

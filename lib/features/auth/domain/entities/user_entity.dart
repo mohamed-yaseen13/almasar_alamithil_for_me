@@ -1,7 +1,13 @@
-class UserEntity {
-  int? id;
+import 'package:almasar_alamithil/core/models/user_info_class.dart';
+
+class UserEntity implements UserInfoClass{
+  @override
+  int id;
+  @override
   String? name;
+  @override
   String phone;
+  @override
   String? image;
   String? email;
   num wallet;
@@ -18,4 +24,12 @@ class UserEntity {
     required this.idCard,
     required this.token,
   });
+  @override
+  bool isUser = true;
+
+  @override
+  double? lat;
+
+  @override
+  double? lng;
 }

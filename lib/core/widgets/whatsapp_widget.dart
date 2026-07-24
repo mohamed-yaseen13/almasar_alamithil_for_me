@@ -21,7 +21,7 @@ class WhatsappWidget extends StatelessWidget {
     }
     return InkWell(
       onTap: (){
-        ContactHelper.openWhatsApp(whats);
+        ContactHelper.openWhatsApp(whats,'');
       },
       child: Container(
         decoration: BoxDecoration(

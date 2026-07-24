@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
 import '../../../../order/presentation/providers/create_order/create_order_provider.dart';
 import '../../../../order/presentation/providers/create_order/create_order_submit_operations.dart';
+import '../../../../request_permission/background_provider.dart';
 
 extension ProfileOperations on ProfileProvider {
   void submit() {
@@ -69,6 +70,7 @@ extension ProfileOperations on ProfileProvider {
     required UserEntity userEntity,
     bool isOrder = false,
   }) async {
+    sharedPreferences.setString('user_type', 'user');
     this.userEntity = userEntity;
     rebuild();
     if (userEntity.token != null) {
@@ -109,6 +111,7 @@ extension ProfileOperations on ProfileProvider {
         log('REFRESH TOKEN FAILED: ${l.message}');
         showToast(l.message ?? "");
         sharedPreferences.remove('token');
+        sharedPreferences.remove('user_type');
       },
       (r) {
         ApiHandel.getInstance.updateHeader(r);
@@ -128,8 +131,12 @@ extension ProfileOperations on ProfileProvider {
   void successLogout() {
     userEntity = null;
     sharedPreferences.remove('token');
+    sharedPreferences.remove('user_type');
     rebuild();
     Constants.globalContext().read<NavBarProvider>().setIndex(0);
+    var backGround = Provider.of<BackgroundProvider>(Constants.globalContext(),listen: false);
+    backGround.inPage = false;
+    backGround.closeConnection();
   }
 
   void deleteAccount() async {

@@ -1,4 +1,5 @@
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/profile/settings_user_avatar_widget.dart';
 import 'package:almasar_alamithil/features/settings/presentation/widgets/settings_list_widget.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 24.h),
-              SettingsUserAvatarWidget(),
+              if(LoginProvider.isUserType)SettingsUserAvatarWidget(),
               SettingsListWidget(),
             ],
           ),

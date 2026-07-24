@@ -9,6 +9,7 @@ import 'package:almasar_alamithil/features/address/presentation/providers/addres
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/pages/favorite_page.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/home/presentation/pages/home_page.dart';
@@ -21,6 +22,9 @@ import 'package:almasar_alamithil/features/zone/presentation/providers/cities_pr
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../driver/presentation/providers/profile/driver_profile_operations.dart';
+import '../../../request_permission/background_provider.dart';
+
 class NavItemEntity {
   final String title;
   final String icon;
@@ -32,19 +36,20 @@ class NavItemEntity {
 class NavBarProvider extends ChangeNotifier {
   int currentIndex = 0;
 
-  List<NavItemEntity> navItems = [
-    if (Constants.globalContext().read<LoginProvider>().isUser)
+  List<NavItemEntity> get navItems => [
+    if (LoginProvider.isUserType)...[
       NavItemEntity(
         title: "home",
         icon: AppImages.navHomeIcon,
         page: HomePage(),
       ),
-    if (Constants.globalContext().read<LoginProvider>().isUser)
       NavItemEntity(
         title: "favorite",
         icon: AppImages.navFavoriteIcon,
         page: FavoritePage(),
       ),
+    ],
+
     NavItemEntity(
       title: "orders",
       icon: AppImages.navOrdersIcon,
@@ -61,35 +66,47 @@ class NavBarProvider extends ChangeNotifier {
     if (currentIndex == index) {
       return;
     }
-
-    if ([1, 2].contains(index) && !ProfileProvider.isLogin) {
+    String title = navItems[index].title;
+    if (['favorite', 'orders'].contains(title) && !ProfileProvider.isLogin) {
       await bottomSheetDialog(GuestDialog());
       return;
     }
     currentIndex = index;
-    if (index == 1) {
-      Constants.globalContext().read<FavoriteProvider>().goToPage({'page': 1});
+
+    if (title=='favorite') {
+      Constants.globalContext().read<FavoriteProvider>().refresh();
     }
 
-    if (index == 2) {
-      if (Constants.globalContext().read<LoginProvider>().isUser) {
-        Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
-        Constants.globalContext().read<OrdersProvider>().goToPage({'page': 1});
-      } else {
-        // driver
-      }
+    if (title=='orders') {
+      Constants.globalContext().read<AllOrdersFilterProvider>().initFilter();
+      Constants.globalContext().read<OrdersProvider>().refresh();
     }
     notifyListeners();
   }
 
   void goTo() {
-    setIndex(0);
+
     String? login = sharedPreferences.getString('token');
+    var backGround = Provider.of<BackgroundProvider>(Constants.globalContext(),listen: false);
+    backGround.inPage = false;
+    backGround.closeConnection();
     if (!login.isNullOrEmpty()) {
-      Constants.globalContext().read<ProfileProvider>().getProfile();
-      Constants.globalContext().read<AddressProvider>().refresh();
-      Constants.globalContext().read<CitiesProvider>().refresh();
+
+      if(LoginProvider.isUserType){
+        Constants.globalContext().read<ProfileProvider>().getProfile();
+        Constants.globalContext().read<AddressProvider>().refresh();
+        Constants.globalContext().read<CitiesProvider>().refresh();
+      }else{
+        Constants.globalContext().read<DriverProfileProvider>().getProfile();
+      }
     }
+    currentIndex = -1;
+    setIndex(0);
     navPARU(NavView());
+    if (!login.isNullOrEmpty()) {
+      if(!LoginProvider.isUserType){
+        backGround.startLocation();
+      }
+    }
   }
 }

@@ -33,8 +33,8 @@
     "logout2": "هل أنت متأكد من تسجيل الخروج؟",
     "delete_account_title": "حذف الحساب كليا!!",
     "delete_account": "حذف السحاب",
-    "login_as_driver": "سجل دخول كسائق",
-    "login_as_user": "سجل دخول كمستخدم"
+    "login_as_driver": "دخول كسائق",
+    "login_as_user": "دخول كمستخدم"
   },
   "update_dialog": {
     "new_update": "تحديث جديد",
@@ -42,6 +42,10 @@
     "cancel": "إلغاء"
   },
   "buttons": {
+
+    "track_driver": "تتبع السائق",
+    "call": "اتصال",
+    "chatting": "دردشة",
     "delete_account": "حذف الحساب",
     "start_chat": "بدء المحادثة",
     "start_now": "ابدأ الان",
@@ -414,5 +418,23 @@
     "start_chat": "بدء المحادثة",
     "user_chat": "مستخدم",
     "online": "متصل"
+  },
+  "order_status_next_step": {
+    "accepted": "قبول الطلب",
+    "wat_to_user": "التوجه للعميل",
+    "arrived": "تم الوصول للعميل",
+    "in_progress": "تم تسليم العميل"
+  },
+  "location": {
+    "tracking": "تتبع السائق",
+    "by_map": "تحديد تلقائي",
+    "manuel": "إدخال يدوي",
+    "select_way": "اختر طريقة تحديد الموقع",
+    "select_location": "كيف تريد تحديد موقعك؟",
+    "use_location_title": "استخدام خدمات المواقع في الخلفيه",
+    "use_location_title2": "لتشغيل خاصية التتبع المباشر، يرجى السماح بخدمات المواقع والتتبع في الخلفية حتى يتم مشاركة نوقعك الحالي مع العميل مباشر",
+    "use_location_title3": "يتم استخدام بيانات الموقع لتتبع خط السير في خاصية التتبع، مما يتيح لك مشاركة موقعك مع عميلك حتى عند إغلاق التطبيق",
+    "saved_location": "المواقع المحفوظة",
+    "calc_distance": "الوقت التفريبي للوصول *time* دقيقة و المسافه التقريبية *distance* KM"
   }
 }

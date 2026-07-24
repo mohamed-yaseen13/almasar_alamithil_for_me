@@ -22,6 +22,12 @@ class OrderRepoImp implements OrderRepo {
   ) async {
     return dataSource.createOrder(data);
   }
+  @override
+  Future<Either<DioException, dynamic>> updateReservationStatus(
+    Map<String, dynamic> data,
+  ) async {
+    return dataSource.updateReservationStatus(data);
+  }
 
   @override
   Future<Either<DioException, List<OrderModel>>> getUserReservations(

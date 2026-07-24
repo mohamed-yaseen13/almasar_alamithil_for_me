@@ -20,22 +20,22 @@ class TicketMessagePage extends StatelessWidget {
         ticketMessageProvider.scrollToBottom();
       });
     }
-    return InkWell(
-      onTap: () {
-        FocusScope.of(context).unfocus();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: ticketMessageProvider.ticketEntity != null
-              ? Text(
-                  LanguageProvider.translate(
-                    "global",
-                    "${ticketMessageProvider.ticketEntity?.title}",
-                  ),
-                )
-              : null,
-        ),
-        body: SizedBox(
+    return Scaffold(
+      appBar: AppBar(
+        title: ticketMessageProvider.ticketEntity != null
+            ? Text(
+                LanguageProvider.translate(
+                  "global",
+                  "${ticketMessageProvider.ticketEntity?.title}",
+                ),
+              )
+            : null,
+      ),
+      body: InkWell(
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: SizedBox(
           width: 1.sw,
           height: 1.sh,
           child: Builder(

@@ -13,7 +13,9 @@ class ContactHelper {
     if (phone.startsWith('0')) {
       phone = phone.substring(1);
     }
-    launchLink('https://wa.me/+$phoneCode$phone');
+    String finalString = "$phoneCode$phone";
+    finalString.replaceAll('+','');
+    launchLink('https://wa.me/+$finalString');
   }
 
   static void openTelegram(String phone) {

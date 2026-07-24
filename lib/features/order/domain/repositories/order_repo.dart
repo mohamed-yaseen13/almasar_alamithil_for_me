@@ -7,6 +7,7 @@ abstract class OrderRepo {
     Map<String, dynamic> data,
   );
   Future<Either<DioException, dynamic>> createOrder(Map<String, dynamic> data);
+  Future<Either<DioException, dynamic>> updateReservationStatus(Map<String, dynamic> data);
   Future<Either<DioException, List<OrderEntity>>> getUserReservations(
     Map<String, dynamic> data,
   );

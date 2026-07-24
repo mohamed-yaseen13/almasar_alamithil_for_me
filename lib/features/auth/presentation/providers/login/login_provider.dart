@@ -1,5 +1,6 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
+import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
 import 'package:almasar_alamithil/features/auth/presentation/pages/login_page.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_operations.dart';
@@ -17,7 +18,7 @@ class LoginProvider extends ChangeNotifier {
 
   void changeType() {
     if (type == 'user') {
-      type = 'technical';
+      type = 'driver';
     } else {
       type = 'user';
     }
@@ -36,4 +37,6 @@ class LoginProvider extends ChangeNotifier {
     Constants.globalContext().read<DriverProfileProvider>().initDriverInputs();
     navP(LoginPage());
   }
+
+  static bool get isUserType => (sharedPreferences.getString('user_type')??"user")=='user';
 }

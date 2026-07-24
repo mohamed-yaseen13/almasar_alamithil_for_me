@@ -9,7 +9,7 @@ import GoogleMaps
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey("AIzaSyAFXXJ0j1-fh613eeB8eBcTc0O25GEfpqM")
+    GMSServices.provideAPIKey("AIzaSyDXy0BJ9GPKSv4N2aPsLusSTYlaRGubABs")
     FirebaseApp.configure()
     GeneratedPluginRegistrant.register(with: self)
     if #available(iOS 10.0, *) {

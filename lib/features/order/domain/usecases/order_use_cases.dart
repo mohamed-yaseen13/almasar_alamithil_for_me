@@ -19,6 +19,11 @@ class OrderUseCases {
   ) async {
     return repo.createOrder(data);
   }
+  Future<Either<DioException, dynamic>> updateReservationStatus(
+    Map<String, dynamic> data,
+  ) async {
+    return repo.updateReservationStatus(data);
+  }
 
   Future<Either<DioException, List<OrderEntity>>> getUserReservations(
     Map<String, dynamic> data,

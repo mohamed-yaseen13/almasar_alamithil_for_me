@@ -1,13 +1,19 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:flutter/material.dart';
 
-class BranchEntity {
+import '../../../../core/models/location_class.dart';
+
+class BranchEntity implements LocationClass{
+  @override
   int id;
+  @override
   double lat;
+  @override
   double lng;
   String googleLink;
   String phone;
   String workHours;
+  @override
   String name;
   String address;
 

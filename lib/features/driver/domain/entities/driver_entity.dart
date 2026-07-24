@@ -1,11 +1,19 @@
-class DriverEntity {
+import 'package:almasar_alamithil/core/models/user_info_class.dart';
+
+class DriverEntity implements UserInfoClass{
+  @override
   int id;
+  @override
   String phone;
-  String name;
+  @override
+  String? name;
   bool active;
+  @override
   String? image;
-  double lat;
-  double lng;
+  @override
+  double? lat;
+  @override
+  double? lng;
   String? token;
 
   DriverEntity({
@@ -18,4 +26,7 @@ class DriverEntity {
     required this.lng,
     required this.token,
   });
+
+  @override
+  bool isUser = false;
 }

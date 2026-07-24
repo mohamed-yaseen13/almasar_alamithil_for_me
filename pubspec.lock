@@ -9,6 +9,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.3.59"
+  animated_marker:
+    dependency: "direct main"
+    description:
+      name: animated_marker
+      sha256: "284c2c3e839683b0e22eaad835bc1f8079e80c637bb0b51e4c81424f78f38ed3"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.5"
   animated_text_kit:
     dependency: transitive
     description:

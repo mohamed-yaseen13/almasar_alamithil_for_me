@@ -80,6 +80,59 @@ Future showSettingsDialog(String title) async {
   showToast(LanguageProvider.translate('warning', title));
 }
 
+
+Future<Position> determineMapPosition({
+  bool showMessage = true,
+  bool fromHome = false,
+}) async {
+  // await  delay(2000);
+  LocationPermission permission;
+  Position defaultLatLngq =  Position(longitude: 24.7136, latitude: 46.6753, timestamp: DateTime.now(),
+      accuracy: 0 , altitude: 0, altitudeAccuracy: 0, heading: 0, headingAccuracy: 0, speed: 0,
+      speedAccuracy: 0);
+  // return defaultLatLngq;
+  // تحقق من إذن الموقع
+  try {
+    permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.denied) {
+        if (showMessage) {
+          await showSettingsDialog('open_gps');
+        }
+        return defaultLatLngq;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      if (showMessage) {
+        await showSettingsDialog('open_gps_settings');
+      }
+      return defaultLatLngq;
+    }
+
+    // جلب الموقع بعد التحقق من الأذونات
+    try {
+      Position position = await Geolocator.getCurrentPosition();
+
+
+      return position;
+    } catch (e) {
+      if (showMessage) {
+        await showSettingsDialog('location_error');
+      }
+      return defaultLatLngq;
+    }
+  } catch (e) {
+    if (showMessage) {
+      await showSettingsDialog('location_error');
+    }
+    return defaultLatLngq;
+  }
+}
+
 double calculateDistance(LatLng location1, LatLng location2) {
   const double earthRadius = 6371; // Radius of the Earth in kilometers
 

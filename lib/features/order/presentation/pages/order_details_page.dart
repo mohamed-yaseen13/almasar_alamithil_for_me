@@ -4,6 +4,7 @@ import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/loading_animation_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
+import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_button_operation_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_car_specs_list_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_details_bottom_nav_bar_widget.dart';
@@ -14,6 +15,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+
+import '../widgets/order_details/order_details_user_card.dart';
 
 class OrderDetailsPage extends StatelessWidget {
   const OrderDetailsPage({super.key});
@@ -46,17 +49,17 @@ class OrderDetailsPage extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 18.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 24.h,
                     children: [
                       Text(order.car.name, style: context.text.headlineLarge),
-                      SizedBox(height: 24.h),
                       OrderCarSpecsListWidget(order: order),
-                      SizedBox(height: 24.h),
                       OrderDetailsListWidget(order: order),
-                      SizedBox(height: 24.h),
+                      ...[
+                        if(order.userInfoClass!=null)OrderDetailsUserCard(user: order.userInfoClass!,),
+                      ],
                       OrderPaymentSummaryWidget(order: order),
-                      SizedBox(height: 24.h),
                       OrderStatusListWidget(order: order),
-                      SizedBox(height: 24.h),
+                      SizedBox(height: 0),
                     ],
                   ),
                 ),
@@ -68,7 +71,7 @@ class OrderDetailsPage extends StatelessWidget {
       bottomNavigationBar: order == null
           ? null
           : CustomBottomNavBarWidget(
-              child: OrderDetailsBottomNavBarWidget(order: order),
+              child: orderDetailsProvider.btnWidget,
             ),
     );
   }

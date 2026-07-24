@@ -42,7 +42,7 @@ class _TicketSendMessageWidgetState extends State<TicketSendMessageWidget> {
       textDirection: TextDirection.rtl,
       child: Container(
         width: 1.sw,
-        decoration: BoxDecoration(color: context.colors.primary.withAlpha(20)),
+        decoration: BoxDecoration(color: context.colors.primary.withAlpha(120)),
         padding: EdgeInsets.only(top: .008.sh, bottom: .03.sh),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,

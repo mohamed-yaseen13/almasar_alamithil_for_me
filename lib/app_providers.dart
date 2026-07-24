@@ -45,6 +45,8 @@ import 'features/chat/presentation/provider/chats_provider.dart';
 import 'features/chat/presentation/provider/message_provider.dart';
 import 'features/language/presentation/provider/language_provider.dart';
 import 'features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'features/request_permission/background_provider.dart';
+import 'features/request_permission/tracking/map_track_provider.dart';
 import 'features/splash/presentation/providers/splash_provider.dart';
 import 'features/tickets/presentation/provider/add_ticket_provider.dart';
 import 'features/tickets/presentation/provider/important_ticket_values_provider.dart';
@@ -61,6 +63,8 @@ class AppProviders extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => language),
+        ChangeNotifierProvider(create: (_) => BackgroundProvider()),
+        ChangeNotifierProvider(create: (_) => MapTrackProvider()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => SplashProvider()),
         ChangeNotifierProvider(create: (_) => OnboardingProvider()),

@@ -10,7 +10,7 @@ class DriverProfileProvider extends ChangeNotifier {
 
   List<TextFieldModel> driverInputs = [];
   final formKey = GlobalKey<FormState>();
-  XFile? image;
+
 
   DriverEntity? driverEntity;
 

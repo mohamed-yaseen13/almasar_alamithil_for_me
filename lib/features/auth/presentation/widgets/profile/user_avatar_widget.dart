@@ -16,11 +16,10 @@ class UserAvatarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final profileProvider = context.read<ProfileProvider>();
-    final loginProvider = context.read<LoginProvider>();
     final driverProvider = context.read<DriverProfileProvider>();
 
     return CircleAvatar(
-      foregroundImage: loginProvider.isUser
+      foregroundImage: LoginProvider.isUserType
           ? (isUpdate
                 ? profileProvider.showUserImage()
                 : profileProvider.showAvataImage())

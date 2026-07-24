@@ -10,6 +10,7 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/logout/logout_bottom_sheet.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
+import 'package:almasar_alamithil/features/driver/presentation/providers/profile/driver_profile_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/questions/presentation/providers/faq_categories_provider.dart';
 import 'package:almasar_alamithil/features/settings/domain/entities/profile_setting_entity.dart';
@@ -20,6 +21,8 @@ import 'package:almasar_alamithil/features/tickets/presentation/provider/tickets
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../../driver/presentation/providers/profile/driver_profile_operations.dart';
 
 class SettingsProvider extends ChangeNotifier {
   SettingsEntity? data;
@@ -60,7 +63,7 @@ class SettingsProvider extends ChangeNotifier {
     final context = Constants.globalContext();
     final loginProvider = context.read<LoginProvider>();
     return [
-      if (loginProvider.isUser)
+      if (LoginProvider.isUserType)...[
         ProfileSettingEntity(
           icon: AppImages.profileIcon,
           name: 'profile',
@@ -70,8 +73,8 @@ class SettingsProvider extends ChangeNotifier {
             });
           },
         ),
-      if (data?.showBranches ?? false)
-        if (loginProvider.isUser)
+        if (data?.showBranches ?? false)
+
           ProfileSettingEntity(
             icon: AppImages.branchesIcon,
             name: 'branches',
@@ -79,7 +82,7 @@ class SettingsProvider extends ChangeNotifier {
               context.read<BranchProvider>().goToPage();
             },
           ),
-      if (loginProvider.isUser)
+
         ProfileSettingEntity(
           icon: AppImages.walletSettingsIcon,
           name: 'wallet',
@@ -89,6 +92,8 @@ class SettingsProvider extends ChangeNotifier {
             });
           },
         ),
+      ],
+
       ProfileSettingEntity(
         icon: AppImages.languageIcon,
         name: 'language',
@@ -96,16 +101,16 @@ class SettingsProvider extends ChangeNotifier {
           context.read<LanguageProvider>().goTo();
         },
       ),
-      ProfileSettingEntity(
-        icon: AppImages.addressIcon,
-        name: 'address',
-        onTap: () {
-          checkGuest(() {
-            context.read<AddressProvider>().goToPage();
-          });
-        },
-      ),
-      if (context.read<LoginProvider>().isUser)
+      if(LoginProvider.isUserType)...[
+        ProfileSettingEntity(
+          icon: AppImages.addressIcon,
+          name: 'address',
+          onTap: () {
+            checkGuest(() {
+              context.read<AddressProvider>().goToPage();
+            });
+          },
+        ),
         ProfileSettingEntity(
           icon: AppImages.supportIcon,
           name: 'support',
@@ -115,6 +120,10 @@ class SettingsProvider extends ChangeNotifier {
             });
           },
         ),
+      ],
+
+
+
       ProfileSettingEntity(
         icon: AppImages.privacyIcon,
         name: 'privacy',
@@ -160,13 +169,17 @@ class SettingsProvider extends ChangeNotifier {
               cancelText: 'cancel',
               confirm: () {
                 navPop();
-                context.read<ProfileProvider>().logout();
+                if(LoginProvider.isUserType){
+                  context.read<ProfileProvider>().logout();
+                }else{
+                  context.read<DriverProfileProvider>().logout();
+                }
               },
             ),
           );
         },
       ),
-      if (ProfileProvider.isLogin)
+      if (ProfileProvider.isLogin&&LoginProvider.isUserType)
         ProfileSettingEntity(
           icon: AppImages.deleteAccountIcon,
           name: 'delete_account',
