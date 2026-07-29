@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:map_launcher/map_launcher.dart';
-
 import '../constants/constants.dart';
 
 dynamic openDialogMapsSheet(double lat, double long) async {

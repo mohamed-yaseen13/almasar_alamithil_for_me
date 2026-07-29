@@ -36,7 +36,7 @@ class LoginFormWidget extends StatelessWidget {
                 ? loginProvider.loginInputs
                 : driverProvider.driverInputs,
           ),
-          if(loginProvider.isUser)...[
+          if (loginProvider.isUser) ...[
             SizedBox(height: 12.h),
             Row(
               children: [
@@ -47,13 +47,18 @@ class LoginFormWidget extends StatelessWidget {
                   },
                 ),
                 SizedBox(width: 12.w),
-                Text(LanguageProvider.translate('auth', 'accept'), style: style),
+                Text(
+                  LanguageProvider.translate('auth', 'accept'),
+                  style: style,
+                ),
                 InkWell(
                   onTap: () {
                     SettingsEntity settings = context
                         .read<SettingsProvider>()
                         .data!;
-                    navP(WebViewPage(title: 'terms', link: settings.termsLink!));
+                    navP(
+                      WebViewPage(title: 'terms', link: settings.termsLink!),
+                    );
                   },
                   child: Text(
                     LanguageProvider.translate('auth', 'terms'),

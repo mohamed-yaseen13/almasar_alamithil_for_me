@@ -25,8 +25,13 @@ class CarImagesWidget extends StatelessWidget {
         onPageChanged: carDetailsProvider.onPageChanged,
         itemBuilder: (context, index) {
           return InkWell(
-            onTap: (){
-              navP(ImagesPreviewWidget(images: car.images,index: index,));
+            onTap: () {
+              navP(
+                ImagesPreviewWidget(
+                  images: car.images.map((e) => e.image).toList(),
+                  index: index,
+                ),
+              );
             },
             child: CachedNetworkImage(
               imageUrl: car.images[index].image,

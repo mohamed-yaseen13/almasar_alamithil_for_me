@@ -7,7 +7,6 @@ import 'package:almasar_alamithil/features/order/domain/entities/order_entity.da
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_button_operation_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_car_specs_list_widget.dart';
-import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_details_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_details_list_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_payment_summary_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/order_details/order_status_list_widget.dart';
@@ -15,7 +14,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
 import '../widgets/order_details/order_details_user_card.dart';
 
 class OrderDetailsPage extends StatelessWidget {
@@ -55,7 +53,8 @@ class OrderDetailsPage extends StatelessWidget {
                       OrderCarSpecsListWidget(order: order),
                       OrderDetailsListWidget(order: order),
                       ...[
-                        if(order.userInfoClass!=null)OrderDetailsUserCard(user: order.userInfoClass!,),
+                        if (order.userInfoClass != null)
+                          OrderDetailsUserCard(user: order.userInfoClass!),
                       ],
                       OrderPaymentSummaryWidget(order: order),
                       OrderStatusListWidget(order: order),
@@ -70,9 +69,7 @@ class OrderDetailsPage extends StatelessWidget {
       ),
       bottomNavigationBar: order == null
           ? null
-          : CustomBottomNavBarWidget(
-              child: orderDetailsProvider.btnWidget,
-            ),
+          : CustomBottomNavBarWidget(child: orderDetailsProvider.btnWidget),
     );
   }
 }

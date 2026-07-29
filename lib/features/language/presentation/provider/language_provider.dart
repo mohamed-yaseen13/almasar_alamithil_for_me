@@ -10,7 +10,6 @@ import '../../../../core/helper_function/api.dart';
 import '../../../../core/helper_function/navigation.dart';
 import '../../../../core/helper_function/prefs.dart';
 import '../../../splash/presentation/pages/splash_page.dart';
-import '../../domain/use_cases/translate_text.dart';
 import 'dart:ui' as ui;
 
 class LanguageProvider extends ChangeNotifier {
@@ -97,9 +96,12 @@ class LanguageProvider extends ChangeNotifier {
   }
 
   static String translate(String key, String value) {
-    LanguageProvider languageProvider = Provider.of(Constants.globalContext(),listen: false);
-    return languageProvider.getTranslate(key,value);
-    return Translate.translate(key, value);
+    LanguageProvider languageProvider = Provider.of(
+      Constants.globalContext(),
+      listen: false,
+    );
+    return languageProvider.getTranslate(key, value);
+    // return Translate.translate(key, value);
   }
 
   List<LanguageEntity> langs = [

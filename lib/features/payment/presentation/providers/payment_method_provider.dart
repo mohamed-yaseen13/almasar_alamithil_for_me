@@ -1,10 +1,8 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/models/provider_structure_model.dart';
 import 'package:almasar_alamithil/features/payment/domain/entities/payment_method_entity.dart';
 import 'package:flutter/material.dart';
 
-class PaymentMethodProvider extends ChangeNotifier
-    implements SelectedProviderModel<PaymentMethodEntity> {
+class PaymentMethodProvider extends ChangeNotifier {
   List<PaymentMethodEntity> list = [
     // PaymentMethodEntity(id: 0, icon: AppImages.applePayIcon, name: 'apple_pay'),
     // PaymentMethodEntity(
@@ -18,14 +16,11 @@ class PaymentMethodProvider extends ChangeNotifier
     PaymentMethodEntity(id: 5, icon: AppImages.walletIcon, name: 'wallet'),
   ];
 
-  @override
   PaymentMethodEntity? selectedEntity;
 
-  @override
   bool isSelected(PaymentMethodEntity entity) =>
       selectedEntity?.id == entity.id;
 
-  @override
   Future<dynamic> onSelect(PaymentMethodEntity entity) async {
     selectedEntity = entity;
     notifyListeners();

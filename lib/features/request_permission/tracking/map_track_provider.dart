@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:developer';
 import 'package:flutter/cupertino.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -13,9 +14,8 @@ import '../../../core/models/location_class.dart';
 import '../../language/presentation/provider/language_provider.dart';
 import 'map_track_page.dart';
 
-class MapTrackProvider extends ChangeNotifier{
+class MapTrackProvider extends ChangeNotifier {
   LatLng? latLng;
-  // OrderEntity? orderEntity;
   late WebSocketChannel socket;
   bool isSocketConnected = false;
   Timer? socketTimer;
@@ -26,6 +26,7 @@ class MapTrackProvider extends ChangeNotifier{
       isSocketConnected = false;
     }
   }
+
   GoogleMapController? mapController;
   BitmapDescriptor? bitmapDescriptor;
   Set<Marker> markers = {};
@@ -35,52 +36,64 @@ class MapTrackProvider extends ChangeNotifier{
   late int deliveryId;
   Set<Marker> staticMarkers = {};
   late int id;
-  void goToMapTrackPage({required double lat,required double lng
-    ,required String name,required LocationClass locationClass,
-    required int id,required int deliveryId})async
-  {
+  void goToMapTrackPage({
+    required double lat,
+    required double lng,
+    required String name,
+    required LocationClass locationClass,
+    required int id,
+    required int deliveryId,
+  }) async {
     this.deliveryId = deliveryId;
     this.id = id;
     this.locationClass = locationClass;
     this.name = name;
     latLng = LatLng(lat, lng);
     startSocket();
-    bitmapDescriptor = await BitmapDescriptor.asset(const ImageConfiguration(),AppImages.carMap, width: 25,);
+    bitmapDescriptor = await BitmapDescriptor.asset(
+      const ImageConfiguration(),
+      AppImages.carMap,
+      width: 25,
+    );
 
     staticMarkers.add(
       Marker(
-          markerId: MarkerId("address"),
-          position: LatLng(locationClass.lat.toDouble(), locationClass.lng.toDouble()),
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-          infoWindow: InfoWindow(
-            title: locationClass.name,
-          )
+        markerId: MarkerId("address"),
+        position: LatLng(
+          locationClass.lat.toDouble(),
+          locationClass.lng.toDouble(),
+        ),
+        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        infoWindow: InfoWindow(title: locationClass.name),
       ),
     );
     LatLng address = LatLng(locationClass.lat, locationClass.lng);
     double km = calculateDistance(latLng!, address);
-    String time = '${(km*4).toInt()} ~ ${(km*6).toInt()}';
-    String calcDistance = LanguageProvider.translate('location', 'calc_distance')
-        .replaceAll('*time*', time).replaceAll('*distance*', (km*1.4).toStringAsFixed(2));
+    String time = '${(km * 4).toInt()} ~ ${(km * 6).toInt()}';
+    String calcDistance =
+        LanguageProvider.translate('location', 'calc_distance')
+            .replaceAll('*time*', time)
+            .replaceAll('*distance*', (km * 1.4).toStringAsFixed(2));
     markers.add(
       Marker(
         markerId: const MarkerId("delivery"),
         position: LatLng(lat, lng),
         icon: bitmapDescriptor!,
         anchor: Offset(0.5, 0.5),
-        infoWindow: InfoWindow(
-          title: calcDistance,
-        ),
+        infoWindow: InfoWindow(title: calcDistance),
       ),
     );
     inPage = true;
-    navP(MapTrackPage(),then: (val){
-      clear();
-      inPage = false;
-    });
+    navP(
+      MapTrackPage(),
+      then: (val) {
+        clear();
+        inPage = false;
+      },
+    );
   }
 
-  void clear()async{
+  void clear() async {
     await delay(300);
     latLng = null;
     socket.sink.close(1000);
@@ -89,56 +102,60 @@ class MapTrackProvider extends ChangeNotifier{
     mapController = null;
     socket.sink.close();
   }
+
   bool inPage = false;
 
-  void startSocket()async{
+  void startSocket() async {
     final wsUrl = Uri.parse(Constants.webSocketLink);
     socket = WebSocketChannel.connect(wsUrl);
 
     await socket.ready;
 
-    socket.stream.listen((event) {
-      // print(event);
-
-      try {
+    socket.stream.listen(
+      (event) {
         final data = jsonDecode(event);
         if (data["event"] == "track" || data["event"] == "client-event") {
-          try{
-            Map messageData = data["data"] is String ? jsonDecode(data["data"]): data["data"];
-            latLng = LatLng(convertDataToDouble(messageData['lat']), convertDataToDouble(messageData['lng']));
+          try {
+            Map messageData = data["data"] is String
+                ? jsonDecode(data["data"])
+                : data["data"];
+            latLng = LatLng(
+              convertDataToDouble(messageData['lat']),
+              convertDataToDouble(messageData['lng']),
+            );
             LatLng address = LatLng(locationClass.lat, locationClass.lng);
             double km = calculateDistance(latLng!, address);
-            String time = '${(km*4).toInt()} ~ ${(km*6).toInt()}';
-            String calcDistance = LanguageProvider.translate('location', 'calc_distance')
-                .replaceAll('*time*', time).replaceAll('*distance*', (km*1.4).toStringAsFixed(2));
+            String time = '${(km * 4).toInt()} ~ ${(km * 6).toInt()}';
+            String calcDistance =
+                LanguageProvider.translate('location', 'calc_distance')
+                    .replaceAll('*time*', time)
+                    .replaceAll('*distance*', (km * 1.4).toStringAsFixed(2));
             final marker = Marker(
               markerId: MarkerId("delivery"),
               position: latLng!,
               icon: bitmapDescriptor!,
               flat: true,
               anchor: Offset(0.5, 0.5),
-              infoWindow: InfoWindow(
-                title: calcDistance,
-              ),
+              infoWindow: InfoWindow(title: calcDistance),
               rotation: convertDataToDouble(messageData['heading']),
             );
             markers = {marker};
             notifyListeners();
             _setMarkersAndMoveCamera();
-            print('move');
-          }catch(e,l){
-            print(l);
-            print(e);
+            log('move');
+          } catch (e, l) {
+            log('$l');
+            log('$e');
           }
         }
         if (data["event"] == "pusher:connection_established") {
-          print('connected');
+          log('connected');
           socketTimer = Timer.periodic(const Duration(seconds: 22), (_) {
             socket.sink.add(jsonEncode({"event": "pusher:ping"}));
           });
           final subscribeData = {
             "event": "pusher:subscribe",
-            "data": {"channel": "track-$deliveryId"}
+            "data": {"channel": "track-$deliveryId"},
           };
           socket.sink.add(jsonEncode(subscribeData));
         }
@@ -146,52 +163,60 @@ class MapTrackProvider extends ChangeNotifier{
           final pongResponse = {"event": "pusher:pong"};
           socket.sink.add(jsonEncode(pongResponse));
         }
-      } catch (e) {
-        // print(e);
-      }
-    }, onError: (error)async {
-      isSocketConnected = false;
-      closeConnection();
-      debugPrint('socket error ');
-      debugPrint(error.toString());
-      if(inPage){
-        await delay(1000);
-        startSocket();
-      }
-    }, onDone: () async{
-    isSocketConnected = false;
-    closeConnection();
-    debugPrint('socket error ');
-    if(inPage){
-      await delay(1000);
-      startSocket();
-    }
-    },cancelOnError: true);
+      },
+      onError: (error) async {
+        isSocketConnected = false;
+        closeConnection();
+        debugPrint('socket error ');
+        debugPrint(error.toString());
+        if (inPage) {
+          await delay(1000);
+          startSocket();
+        }
+      },
+      onDone: () async {
+        isSocketConnected = false;
+        closeConnection();
+        debugPrint('socket error ');
+        if (inPage) {
+          await delay(1000);
+          startSocket();
+        }
+      },
+      cancelOnError: true,
+    );
   }
-  void initController(GoogleMapController controller){
+
+  void initController(GoogleMapController controller) {
     mapController = controller;
     _setMarkersAndMoveCamera();
   }
+
   void _setMarkersAndMoveCamera() {
     if (mapController == null) return;
 
-    LatLng _point1 = latLng!;
-    LatLng _point2 = LatLng(locationClass.lat.toDouble(), locationClass!.lng.toDouble());
+    LatLng point1 = latLng!;
+    LatLng point2 = LatLng(
+      locationClass.lat.toDouble(),
+      locationClass.lng.toDouble(),
+    );
 
     LatLngBounds bounds = LatLngBounds(
       southwest: LatLng(
-        _point1.latitude < _point2.latitude ? _point1.latitude : _point2.latitude,
-        _point1.longitude < _point2.longitude ? _point1.longitude : _point2.longitude,
+        point1.latitude < point2.latitude ? point1.latitude : point2.latitude,
+        point1.longitude < point2.longitude
+            ? point1.longitude
+            : point2.longitude,
       ),
       northeast: LatLng(
-        _point1.latitude > _point2.latitude ? _point1.latitude : _point2.latitude,
-        _point1.longitude > _point2.longitude ? _point1.longitude : _point2.longitude,
+        point1.latitude > point2.latitude ? point1.latitude : point2.latitude,
+        point1.longitude > point2.longitude
+            ? point1.longitude
+            : point2.longitude,
       ),
     );
     CameraUpdate cameraUpdate = CameraUpdate.newLatLngBounds(bounds, 100);
     mapController?.animateCamera(cameraUpdate);
     notifyListeners();
   }
-
-
 }

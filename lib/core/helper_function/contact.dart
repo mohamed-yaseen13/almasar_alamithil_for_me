@@ -14,7 +14,7 @@ class ContactHelper {
       phone = phone.substring(1);
     }
     String finalString = "$phoneCode$phone";
-    finalString.replaceAll('+','');
+    finalString.replaceAll('+', '');
     launchLink('https://wa.me/+$finalString');
   }
 

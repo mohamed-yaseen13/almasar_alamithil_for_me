@@ -1,12 +1,9 @@
-import 'dart:io';
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/api.dart';
-import 'package:almasar_alamithil/core/helper_function/image.dart';
 import 'package:almasar_alamithil/core/helper_function/loading.dart';
-import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/helper_function/prefs.dart';
 import 'package:almasar_alamithil/core/helper_function/text_form_field_validation.dart';
 import 'package:almasar_alamithil/core/models/text_field_model.dart';
@@ -16,17 +13,13 @@ import 'package:almasar_alamithil/features/driver/presentation/providers/profile
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../request_permission/background_provider.dart';
 
 extension DriverProfileOperations on DriverProfileProvider {
-
   ImageProvider<Object> showAvataImage() {
     if (driverEntity != null &&
         driverEntity!.image != null &&
@@ -101,7 +94,7 @@ extension DriverProfileOperations on DriverProfileProvider {
     for (var i in driverInputs) {
       data[i.key] = i.controller.text;
     }
-    data['token'] = await FirebaseMessaging.instance.getToken()??"123";
+    data['token'] = await FirebaseMessaging.instance.getToken() ?? "123";
     loading();
     var response = await useCase.login(data);
     navPopLoading();
@@ -115,9 +108,7 @@ extension DriverProfileOperations on DriverProfileProvider {
     );
   }
 
-  void successLogin({
-    required DriverEntity driverEntity,
-  }) async {
+  void successLogin({required DriverEntity driverEntity}) async {
     this.driverEntity = driverEntity;
     rebuild();
     sharedPreferences.setString('user_type', 'driver');
@@ -155,7 +146,7 @@ extension DriverProfileOperations on DriverProfileProvider {
     sharedPreferences.remove('user_type');
     rebuild();
     Constants.globalContext().read<NavBarProvider>().setIndex(0);
-    var backGround = Provider.of<BackgroundProvider>(Constants.globalContext(),listen: false);
+    var backGround = Constants.globalContext().read<BackgroundProvider>();
     backGround.inPage = false;
     backGround.closeConnection();
   }

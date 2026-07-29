@@ -1,7 +1,7 @@
 import '../../../../core/models/location_class.dart';
 import '../../../zone/domain/entities/area_entity.dart';
 
-class AddressEntity implements LocationClass{
+class AddressEntity implements LocationClass {
   @override
   int id;
   int userId;
@@ -37,7 +37,5 @@ class AddressEntity implements LocationClass{
   String get name => streetName;
 
   @override
-  set name(String value) {
-
-  }
+  set name(String value) {}
 }

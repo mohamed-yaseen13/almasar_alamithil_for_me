@@ -16,12 +16,12 @@ class WhatsappWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     SettingsEntity settingsEntity = context.read<SettingsProvider>().data!;
     String? whats = settingsEntity.whatsapp;
-    if(whats==null){
+    if (whats == null) {
       return SizedBox.shrink();
     }
     return InkWell(
-      onTap: (){
-        ContactHelper.openWhatsApp(whats,'');
+      onTap: () {
+        ContactHelper.openWhatsApp(whats, '');
       },
       child: Container(
         decoration: BoxDecoration(

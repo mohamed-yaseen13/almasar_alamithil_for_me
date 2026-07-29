@@ -1,12 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../core/constants/constants.dart';
 import '../../../../core/dialog/snack_bar.dart';
 import '../../../../core/helper_function/navigation.dart';
@@ -14,8 +9,6 @@ import '../../core/constants/app_images.dart';
 import '../../core/dialog/success_dialog.dart';
 import '../language/presentation/provider/language_provider.dart';
 import 'background_provider.dart';
-
-
 
 class RequestPermissionPage extends StatelessWidget {
   const RequestPermissionPage({super.key, required this.fromSplash});
@@ -35,43 +28,75 @@ class RequestPermissionPage extends StatelessWidget {
           height: 1.sh,
           child: Column(
             children: [
-              SizedBox(height: 0.10.sh,),
-              Image.asset(AppImages.locationWorld,width: Constants.isTablet?0.05.sw:0.20.sw,
-                height: Constants.isTablet?0.05.sw:0.20.sw,fit: BoxFit.contain,),
-              SizedBox(height: 0.02.sh,),
-              Text(LanguageProvider.translate('location', 'use_location_title'),
-                style: textTheme.titleLarge?.copyWith(fontSize: 18.sp) ??
-                    TextStyle(fontSize: 18.sp, color: colorScheme.onSurface),),
-              SizedBox(height: 0.02.sh,),
-              Text(LanguageProvider.translate('location', 'use_location_title2')
-                ,style: textTheme.bodyMedium?.copyWith(fontSize: 16.sp) ??
+              SizedBox(height: 0.10.sh),
+              Image.asset(
+                AppImages.locationWorld,
+                width: Constants.isTablet ? 0.05.sw : 0.20.sw,
+                height: Constants.isTablet ? 0.05.sw : 0.20.sw,
+                fit: BoxFit.contain,
+              ),
+              SizedBox(height: 0.02.sh),
+              Text(
+                LanguageProvider.translate('location', 'use_location_title'),
+                style:
+                    textTheme.titleLarge?.copyWith(fontSize: 18.sp) ??
+                    TextStyle(fontSize: 18.sp, color: colorScheme.onSurface),
+              ),
+              SizedBox(height: 0.02.sh),
+              Text(
+                LanguageProvider.translate('location', 'use_location_title2'),
+                style:
+                    textTheme.bodyMedium?.copyWith(fontSize: 16.sp) ??
                     TextStyle(fontSize: 16.sp, color: colorScheme.onSurface),
-                textAlign: TextAlign.center,),
-              SizedBox(height: 0.02.sh,),
-              Text(LanguageProvider.translate('location', 'use_location_title3')
-                ,style: textTheme.bodyMedium?.copyWith(fontSize: 16.sp) ??
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 0.02.sh),
+              Text(
+                LanguageProvider.translate('location', 'use_location_title3'),
+                style:
+                    textTheme.bodyMedium?.copyWith(fontSize: 16.sp) ??
                     TextStyle(fontSize: 16.sp, color: colorScheme.onSurface),
-                textAlign: TextAlign.center,),
-              SizedBox(height: 0.02.sh,),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 0.02.sh),
               // Image.asset('assets/images/no_address.png',width: Constants.isTablet?30.w:null,height: Constants.isTablet?30.w:null,fit: BoxFit.contain,),
               const Spacer(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  TextButton(onPressed: (){
-                    showToast(LanguageProvider.translate('validation', 'must_open_gps'));
-                    navPop();
-                  }, child: Text(LanguageProvider.translate('buttons', 'refuse'),
-                    style: TextStyle(fontSize: 18.sp, color: colorScheme.onSurfaceVariant),)),
-                  TextButton(onPressed: ()async{
-                    // BackgroundProvider main = Provider.of(context,listen: false);
-                    requestAlwaysLocation(context);
-                  }, child: Text(LanguageProvider.translate('buttons', 'accept'),
-                    style: TextStyle(fontSize: 18.sp, color: colorScheme.primary),)),
+                  TextButton(
+                    onPressed: () {
+                      showToast(
+                        LanguageProvider.translate(
+                          'validation',
+                          'must_open_gps',
+                        ),
+                      );
+                      navPop();
+                    },
+                    child: Text(
+                      LanguageProvider.translate('buttons', 'refuse'),
+                      style: TextStyle(
+                        fontSize: 18.sp,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      requestAlwaysLocation(context);
+                    },
+                    child: Text(
+                      LanguageProvider.translate('buttons', 'accept'),
+                      style: TextStyle(
+                        fontSize: 18.sp,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ),
                 ],
               ),
-              SizedBox(height: 0.05.sh,),
-
+              SizedBox(height: 0.05.sh),
             ],
           ),
         ),
@@ -79,6 +104,7 @@ class RequestPermissionPage extends StatelessWidget {
     );
   }
 }
+
 Future<void> requestAlwaysLocation(BuildContext context) async {
   final main = Provider.of<BackgroundProvider>(context, listen: false);
 

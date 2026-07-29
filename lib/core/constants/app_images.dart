@@ -30,7 +30,6 @@ class AppImages {
   static const String whatsppIcon = "assets/icons/nav/whatsapp_icon.svg";
 
   // Home
-
   static const String locationWorld = 'assets/images/home/location_world.png';
   static const String notificationIcon =
       'assets/icons/home/notification_icon.svg';
@@ -42,7 +41,6 @@ class AppImages {
   static const String car1 = 'assets/images/home/car1.png';
   static const String car2 = 'assets/images/home/car2.png';
   static const String starIcon = 'assets/icons/home/star_icon.svg';
-
   static const String car3 = 'assets/images/home/car3.png';
   static const String car4 = 'assets/images/home/car4.png';
   static const String car5 = 'assets/images/home/car5.png';
@@ -123,9 +121,7 @@ class AppImages {
       "assets/icons/order/review_star_icon.svg";
   static const String reviewStarIcon2 =
       "assets/icons/order/review_star_icon2.svg";
-
   static String carMap = "assets/images/order/car_map.png";
-
   static const String orderCar1 = 'assets/images/order/car1.png';
   static const String orderCar2 = 'assets/images/order/car2.png';
   static const String orderCar3 = 'assets/images/order/car3.png';
@@ -188,6 +184,4 @@ class AppImages {
 
   static const String addTicket = 'assets/images/settings/add_ticket.png';
   static const String addIcon = 'assets/images/settings/tickets.svg';
-
-
 }

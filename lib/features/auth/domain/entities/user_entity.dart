@@ -1,6 +1,6 @@
 import 'package:almasar_alamithil/core/models/user_info_class.dart';
 
-class UserEntity implements UserInfoClass{
+class UserEntity implements UserInfoClass {
   @override
   int id;
   @override

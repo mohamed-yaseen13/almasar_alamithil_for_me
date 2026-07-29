@@ -1,6 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
 import 'package:store_redirect/store_redirect.dart';
 import '../../features/language/presentation/provider/language_provider.dart';
 import '../../features/settings/domain/entities/settings_entity.dart';
@@ -20,9 +18,7 @@ Future updateAppDialog(SettingsEntity settings) async {
       return CupertinoAlertDialog(
         title: Text(
           LanguageProvider.translate('update_dialog', 'new_update'),
-          style: AppTextStyles.title.copyWith(
-            color: colors.onSurface,
-          ),
+          style: AppTextStyles.title.copyWith(color: colors.onSurface),
         ),
         actions: <CupertinoDialogAction>[
           CupertinoDialogAction(

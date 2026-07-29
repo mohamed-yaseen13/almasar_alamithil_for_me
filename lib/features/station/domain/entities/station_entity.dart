@@ -2,7 +2,8 @@ import 'package:almasar_alamithil/core/models/location_class.dart';
 
 class StationEntity implements LocationClass {
   @override
-  String name, type;
+  String name;
+  String type;
   @override
   int id;
   @override

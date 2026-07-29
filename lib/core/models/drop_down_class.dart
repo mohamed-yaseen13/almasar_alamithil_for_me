@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-
-abstract class DropDownClass<T> extends ChangeNotifier{
+abstract class DropDownClass<T> extends ChangeNotifier {
   String displayedName();
   String? titleName();
   bool require();
@@ -14,11 +13,8 @@ abstract class DropDownClass<T> extends ChangeNotifier{
   dynamic value();
 }
 
-
-abstract class DropPaginationSearchDownClass<T>
-    extends DropDownClass<T> {
-
-  ScrollController  scrollController = ScrollController();
+abstract class DropPaginationSearchDownClass<T> extends DropDownClass<T> {
+  ScrollController scrollController = ScrollController();
   TextEditingController searchText = TextEditingController();
 
   bool haveSearch = false;
@@ -28,26 +24,7 @@ abstract class DropPaginationSearchDownClass<T>
   bool paginationStarted = false;
   bool paginationFinished = false;
 
-
-
   void pagination();
 
   void onChange(String p1);
 }
-
-// class CityProvider extends DropDownClass<int>{
-//
-// }
-
-// class UserProvider extends DropPaginationSearchDownClass<int>{
-//   UserProvider(){
-//     haveSearch = true;
-//     havePagination = true;
-//   }
-//
-// }
-
-
-
-
-

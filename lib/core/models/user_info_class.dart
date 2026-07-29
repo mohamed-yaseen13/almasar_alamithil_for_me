@@ -4,5 +4,5 @@ abstract class UserInfoClass {
   late String phone;
   String? image;
   late bool isUser;
-  double? lat,lng;
+  double? lat, lng;
 }

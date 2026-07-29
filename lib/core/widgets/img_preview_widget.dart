@@ -1,11 +1,9 @@
 import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
 import '../../features/chat/presentation/provider/message_provider.dart';
 import '../../features/tickets/presentation/provider/ticket_message_provider.dart';
 import '../constants/constants.dart';
@@ -47,7 +45,10 @@ class ImagePreviewWidget extends StatelessWidget {
                         listen: false,
                       ).addMessage(file: img!, type: 'image');
                     } else {
-                      Provider.of<MessageProvider>(context,listen: false).addMessage(file: img!, type: 'image');
+                      Provider.of<MessageProvider>(
+                        context,
+                        listen: false,
+                      ).addMessage(file: img!, type: 'image');
                     }
                   },
                   text: 'send',

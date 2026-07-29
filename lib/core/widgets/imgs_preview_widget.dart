@@ -4,7 +4,6 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pinch_zoom/pinch_zoom.dart';
-
 import '../constants/constants.dart';
 import '../helper_function/navigation.dart';
 

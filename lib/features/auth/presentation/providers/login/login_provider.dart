@@ -38,5 +38,6 @@ class LoginProvider extends ChangeNotifier {
     navP(LoginPage());
   }
 
-  static bool get isUserType => (sharedPreferences.getString('user_type')??"user")=='user';
+  static bool get isUserType =>
+      (sharedPreferences.getString('user_type') ?? "user") == 'user';
 }
