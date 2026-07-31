@@ -55,7 +55,7 @@ class SettingsModel extends SettingsEntity {
       activeStc: convertDataToBool(json['active_stc']),
       activeTabby: convertDataToBool(json['active_tabby']),
       activeTamara: convertDataToBool(json['active_tamara']),
-      applePayId: json['apple_pay_id'], activeApplePay: null,
+      applePayId: json['apple_pay_id'], activeApplePay: convertDataToBool(json['active_apple_pay']),
     );
   }
 }
