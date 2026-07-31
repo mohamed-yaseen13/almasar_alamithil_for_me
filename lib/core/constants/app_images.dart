@@ -97,6 +97,13 @@ class AppImages {
   static const String deleteIcon = "assets/icons/address/delete_icon.svg";
 
   // Oder
+  static const String apple = "assets/images/order/apple.svg";
+  static const String mada = "assets/images/order/mada.png";
+  static const String stc = "assets/images/order/stc.png";
+  static const String tabby = "assets/images/order/tabby.png";
+  static const String tamara = "assets/images/order/tamara.jpeg";
+  static const String visa = "assets/images/order/visa.svg";
+  static const String wallet = "assets/images/order/wallet.svg";
   static const String locationIcon = "assets/icons/order/location_icon.svg";
   static const String orderTimeIcon = "assets/icons/order/time_icon.svg";
   static const String dateFromIcon = "assets/icons/order/date_from_icon.svg";
@@ -138,11 +145,20 @@ class AppImages {
   static const String privacyIcon = "assets/icons/settings/privacy_icon.svg";
   static const String usIcon = "assets/icons/settings/us_icon.svg";
   static const String languageIcon = "assets/icons/settings/language_icon.svg";
+  static const String rateUs = "assets/icons/settings/rate_us.svg";
   static const String questionsIcon =
       "assets/icons/settings/questions_icon.svg";
   static const String logoutIcon = "assets/icons/settings/logout_icon.svg";
   static const String deleteAccountIcon =
       "assets/icons/settings/delete_icon.svg";
+
+  static const String facebook = "assets/icons/settings/facebook.svg";
+  static const String instagram = "assets/icons/settings/instagram.svg";
+  static const String x = "assets/icons/settings/x.svg";
+  static const String youtube = "assets/icons/settings/youtube.svg";
+  static const String tiktok = "assets/icons/settings/tiktok.svg";
+  static const String snapchat = "assets/icons/settings/snapchat.svg";
+  static const String linkedin = "assets/icons/settings/linkedin.svg";
 
   // Branch
   static const String branchLocationIcon =
@@ -182,6 +198,11 @@ class AppImages {
   static const String paymentMethodsIcon =
       "assets/icons/question/payment_methods_icon.svg";
 
+  // settings images
   static const String addTicket = 'assets/images/settings/add_ticket.png';
   static const String addIcon = 'assets/images/settings/tickets.svg';
+  static const String ccImage = 'assets/images/settings/cc.png';
+  static const String vatImage = 'assets/images/settings/vat.png';
+  static const String loading = 'assets/images/settings/loading.gif';
+  static const String logoLoading = 'assets/images/settings/logo_loading.gif';
 }

@@ -24,6 +24,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../auth/presentation/widgets/profile/user_license_widget.dart';
+
 class CarPage extends StatelessWidget {
   const CarPage({super.key});
 
@@ -32,6 +34,7 @@ class CarPage extends StatelessWidget {
     final createOrderProvider = context.watch<CreateOrderProvider>();
     final carDetailsProvider = context.watch<CarDetailsProvider>();
     final profileProvider = context.watch<ProfileProvider>();
+    final auth = context.read<ProfileProvider>();
     CarEntity? car = carDetailsProvider.data;
     return Scaffold(
       appBar: AppBarWidget(
@@ -92,10 +95,13 @@ class CarPage extends StatelessWidget {
                         if (!ProfileProvider.isLogin)
                           ListTextFieldWidget(
                             inputs: profileProvider.userInputs,
-                          ),
+                          )else if(auth.userEntity?.idCard==null&&auth.userEntity!=null)...[
+                          UserLicenseWidget(),
+                        ],
+
                         if (ProfileProvider.isLogin &&
                             context.read<SettingsProvider>().data!.showCoupon)
-                          CouponWidget(),
+                          CouponWidget(carId: car?.id??0,),
                         TermsFormWidget(),
                         SectionWidget(
                           text: 'payment',

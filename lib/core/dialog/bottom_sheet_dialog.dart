@@ -1,16 +1,23 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-Future<void> bottomSheetDialog(Widget child) async {
-  await showModalBottomSheet(
+Future<dynamic> bottomSheetDialog(Widget child) async {
+  return await showModalBottomSheet(
     context: Constants.globalContext(),
     isScrollControlled: true,
     builder: (bottomSheetContext) {
-      return Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
+      return Container(
+        constraints: BoxConstraints(
+          minHeight: .30.sh,
+          maxHeight: 0.80.sh,
         ),
-        child: child,
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(bottomSheetContext).viewInsets.bottom,
+          ),
+          child: child,
+        ),
       );
     },
   );

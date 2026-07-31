@@ -15,8 +15,8 @@ class OrderDeliveryFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final addressSelectorProvider = context.watch<AddressSelectorProvider>();
-    final branchSelectorProvider = context.watch<BranchSelectorProvider>();
+    // final addressSelectorProvider = context.watch<AddressSelectorProvider>();
+    // final branchSelectorProvider = context.watch<BranchSelectorProvider>();
     final carDetails = context.read<CarDetailsProvider>();
 
     return Column(
@@ -38,17 +38,17 @@ class OrderDeliveryFormWidget extends StatelessWidget {
             : Column(
                 children: [
                   OrderDeliveryListWidget(),
-                  SizedBox(height: 8.h),
-                  ValidationWidget(
-                    conditions: [
-                      {
-                        "value":
-                            addressSelectorProvider.selectedEntity == null &&
-                            branchSelectorProvider.selectedEntity == null,
-                        "text": "delivery_method_required",
-                      },
-                    ],
-                  ),
+                  // SizedBox(height: 8.h),
+                  // ValidationWidget(
+                  //   conditions: [
+                  //     {
+                  //       "value":
+                  //           addressSelectorProvider.selectedEntity == null &&
+                  //           branchSelectorProvider.selectedEntity == null,
+                  //       "text": "delivery_method_required",
+                  //     },
+                  //   ],
+                  // ),
                 ],
               ),
       ],

@@ -9,6 +9,7 @@ import 'core/Theme/app_system_ui.dart';
 import 'core/helper_function/api.dart';
 import 'core/helper_function/notifications.dart';
 import 'core/helper_function/prefs.dart';
+import 'core/models/app_review.dart';
 import 'core/models/local_notifications.dart';
 import 'features/language/presentation/provider/language_provider.dart';
 import 'firebase_options.dart';
@@ -60,6 +61,7 @@ void main() async {
   final language = LanguageProvider();
   await language.fetchLocale();
   await ApiHandel.getInstance.init();
+  await AppReviewService.instance.init();
 
   runApp(MyApp(language: language));
 }

@@ -22,7 +22,9 @@ import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/models/app_review.dart';
 import '../../../driver/presentation/providers/profile/driver_profile_operations.dart';
+import '../../domain/entities/social_entity.dart';
 
 class SettingsProvider extends ChangeNotifier {
   SettingsEntity? data;
@@ -101,28 +103,53 @@ class SettingsProvider extends ChangeNotifier {
           context.read<LanguageProvider>().goTo();
         },
       ),
-      if(LoginProvider.isUserType)...[
-        ProfileSettingEntity(
-          icon: AppImages.addressIcon,
-          name: 'address',
-          onTap: () {
-            checkGuest(() {
-              context.read<AddressProvider>().goToPage();
-            });
-          },
-        ),
-        ProfileSettingEntity(
-          icon: AppImages.supportIcon,
-          name: 'support',
-          onTap: () {
-            checkGuest(() {
-              context.read<TicketsProvider>().goToTicketsPage();
-            });
-          },
-        ),
-      ],
+      if(AppReviewService.instance.isAvailable)ProfileSettingEntity(
+        icon: AppImages.rateUs,
+        name: 'rate_us',
+        onTap: () {
+          AppReviewService.instance.requestReview();
+          // AppReviewService.instance.openStore();
+        },
+      ),
+      // if(LoginProvider.isUserType)...[
+      //   ProfileSettingEntity(
+      //     icon: AppImages.addressIcon,
+      //     name: 'address',
+      //     onTap: () {
+      //       checkGuest(() {
+      //         context.read<AddressProvider>().goToPage();
+      //       });
+      //     },
+      //   ),
+      //   ProfileSettingEntity(
+      //     icon: AppImages.supportIcon,
+      //     name: 'support',
+      //     onTap: () {
+      //       checkGuest(() {
+      //         context.read<TicketsProvider>().goToTicketsPage();
+      //       });
+      //     },
+      //   ),
+      // ],
 
+      ProfileSettingEntity(
+        icon: AppImages.ccImage,
+        name: 'cc',
+        onTap: () {
 
+        },
+        haveArrow: false,
+        tail: 'cc_number',
+      ),
+      ProfileSettingEntity(
+        icon: AppImages.vatImage,
+        name: 'vat',
+        onTap: () {
+
+        },
+        haveArrow: false,
+        tail: 'vat_number',
+      ),
 
       ProfileSettingEntity(
         icon: AppImages.privacyIcon,
@@ -164,7 +191,7 @@ class SettingsProvider extends ChangeNotifier {
             LogoutBottomSheet(
               title: LanguageProvider.translate('auth', 'logout'),
               description: LanguageProvider.translate('auth', 'logout2'),
-              image: AppImages.logoutImage,
+              image: AppImages.logo,
               confirmText: 'logout',
               cancelText: 'cancel',
               confirm: () {
@@ -194,7 +221,7 @@ class SettingsProvider extends ChangeNotifier {
                   'auth',
                   'delete_account',
                 ),
-                image: AppImages.logoutImage,
+                image: AppImages.logo,
                 confirmText: 'delete_account',
                 cancelText: 'cancel',
                 confirm: () {
@@ -208,4 +235,31 @@ class SettingsProvider extends ChangeNotifier {
         ),
     ];
   }
+
+  List<SocialEntity> get socialList {
+
+    return [
+      if (data?.facebook!=null)
+        SocialEntity(icon: AppImages.facebook, url: data!.facebook!),
+
+      if (data?.instagram != null)
+        SocialEntity(icon: AppImages.instagram, url: data!.instagram!),
+
+      if (data?.x != null)
+        SocialEntity(icon: AppImages.x, url: data!.x!),
+
+      if (data?.youtube != null)
+        SocialEntity(icon: AppImages.youtube, url: data!.youtube!),
+
+      if (data?.tiktok != null)
+        SocialEntity(icon: AppImages.tiktok, url: data!.tiktok!),
+
+      if (data?.snapchat != null)
+        SocialEntity(icon: AppImages.snapchat, url: data!.snapchat!),
+
+      if (data?.linkedin != null)
+        SocialEntity(icon: AppImages.linkedin, url: data!.linkedin!),
+    ];
+  }
+
 }

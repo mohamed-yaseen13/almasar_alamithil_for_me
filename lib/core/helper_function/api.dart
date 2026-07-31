@@ -38,6 +38,7 @@ class ApiHandel {
         headers: {"lang": lang ?? "ar", "Authorization": "Bearer $token"},
       ),
     );
+    reLogin('');
     await Future.wait([
       for (var i in LanguageProvider.languages)
         Dio().get(
@@ -50,6 +51,7 @@ class ApiHandel {
       }
       languages = data;
     });
+
   }
 
   Map languages = {};

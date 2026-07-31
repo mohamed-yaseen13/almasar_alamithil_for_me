@@ -9,19 +9,24 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../address/presentation/providers/address_provider.dart';
+import '../../../../branch/presentation/providers/branch_selector_provider.dart';
 
 extension DeliveryProviderOperations on DeliveryProvider {
   void selecteDeliveryMethod(DeliveryEntity entity) async {
     if (entity.id == 0) {
-      final provider = Constants.globalContext().read<AddressProvider>();
-      if(provider.data?.isEmpty??false){
-        provider.goToAddAddressPage();
-      }else{
-        await bottomSheetDialog(Container(constraints: BoxConstraints(
-          maxHeight: .7.sh,
-          minHeight: .3.sh,
-        ),child: AddressesListWidget()));
-      }
+      // final provider = Constants.globalContext().read<AddressProvider>();
+      // if(provider.data?.isEmpty??false){
+      //   provider.goToAddAddressPage();
+      // }else{
+      //   await bottomSheetDialog(Container(constraints: BoxConstraints(
+      //     maxHeight: .7.sh,
+      //     minHeight: .3.sh,
+      //   ),child: AddressesListWidget()));
+      // }
+      final branchSelectorProvider = Constants.globalContext()
+          .read<BranchSelectorProvider>();
+      branchSelectorProvider.selectedEntity = null;
+      onSelect(entity);
 
     } else {
       await bottomSheetDialog(

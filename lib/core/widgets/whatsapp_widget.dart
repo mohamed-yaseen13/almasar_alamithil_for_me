@@ -25,34 +25,36 @@ class WhatsappWidget extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadiusDirectional.only(
-            topEnd: Radius.circular(14.r),
-            bottomStart: Radius.circular(14.r),
-          ),
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              offset: Offset(0, 0.68.h),
-              blurRadius: 2.04.r,
-              color: Color(0xFF000000).withAlpha(51),
-            ),
-          ],
+          // borderRadius: BorderRadiusDirectional.only(
+          //   topEnd: Radius.circular(14.r),
+          //   bottomStart: Radius.circular(14.r),
+          // ),
+          shape: BoxShape.circle,
+          color: Color(0xff60D76A),
+          // boxShadow: [
+          //   BoxShadow(
+          //     offset: Offset(0, 0.68.h),
+          //     blurRadius: 2.04.r,
+          //     color: Color(0xFF000000).withAlpha(51),
+          //   ),
+          // ],
         ),
         padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
-        child: Row(
-          spacing: 8.w,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SvgWidget(svg: AppImages.whatsppIcon, width: 20.w),
-            Text(
-              LanguageProvider.translate('nav_bar', 'whats'),
-              style: context.text.headlineLarge!.copyWith(
-                fontSize: 7.sp,
-                color: Color(0xFF60D76A),
-              ),
-            ),
-          ],
-        ),
+        // child: Row(
+        //   spacing: 8.w,
+        //   mainAxisSize: MainAxisSize.min,
+        //   children: [
+        //     SvgWidget(svg: AppImages.whatsppIcon, width: 20.w),
+        //     Text(
+        //       LanguageProvider.translate('nav_bar', 'whats'),
+        //       style: context.text.headlineLarge!.copyWith(
+        //         fontSize: 7.sp,
+        //         color: Color(0xFF60D76A),
+        //       ),
+        //     ),
+        //   ],
+        // ),
+        child: SvgWidget(svg: AppImages.whatsppIcon, width: 30.w),
       ),
     );
   }

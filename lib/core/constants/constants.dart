@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 class Constants {
@@ -17,5 +19,11 @@ class Constants {
     return navState.currentContext!;
   }
 
-  static const String fontFamily = 'Cario';
+  static  String? get fontFamily {
+    if(Platform.isIOS){
+      return null;
+    }
+   return 'IBMPlexSansArabic';
+  }
+
 }

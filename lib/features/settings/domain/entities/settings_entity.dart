@@ -18,11 +18,14 @@ class SettingsEntity {
   String? termsLink;
   String? privacyLink;
   String? aboutLink;
+  String? facebook,instagram,x,youtube,tiktok,snapchat,linkedin,applePayId;
+  bool activeStc,activeTabby,activeTamara,activeApplePay;
 
   SettingsEntity({
     required this.id,
     required this.packageName,
     required this.appId,
+    required this.activeApplePay,
     required this.whatsapp,
     required this.phone,
     required this.email,
@@ -39,5 +42,27 @@ class SettingsEntity {
     required this.termsLink,
     required this.privacyLink,
     required this.aboutLink,
+    required this.facebook,
+    required this.snapchat,
+    required this.instagram,
+    required this.x,
+    required this.youtube,
+    required this.tiktok,
+    required this.linkedin,
+    required this.activeStc,
+    required this.activeTabby,
+    required this.activeTamara,
+    required this.applePayId,
   });
+  bool get hasSocial {
+    return facebook != null ||
+        instagram != null ||
+        x != null ||
+        youtube != null ||
+        tiktok != null ||
+        snapchat != null ||
+        linkedin != null;
+  }
+
+
 }

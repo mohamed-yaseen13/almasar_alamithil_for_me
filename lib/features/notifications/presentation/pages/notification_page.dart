@@ -2,6 +2,8 @@ import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/constants/app_lotties.dart';
+import '../../../../core/widgets/loading_animation_widget.dart';
 import '../provider/notification_provider.dart';
 import '../widgets/notification_item_widget.dart';
 
@@ -25,7 +27,7 @@ class NotificationPage extends StatelessWidget {
             child: Builder(
               builder: (context) {
                 if (notificationProvider.notifications == null) {
-                  return Center(child: CircularProgressIndicator());
+                  return Center(child: LoadingAnimationWidget(gif: AppLottie.loading));
                   //  return const Center(child: LoadingAnimationWidget(gif: AppLottie.loading));
                 } else if (notificationProvider.notifications!.isEmpty) {
                   // return const EmptyAnimationWidget(

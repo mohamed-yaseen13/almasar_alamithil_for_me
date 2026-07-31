@@ -58,22 +58,24 @@ class OrderWidget extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                Row(
-                  children: [
-                    SvgWidget(svg: AppImages.orderLocationIcon),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Text(
-                        order.location,
-                        style: style,
-                        softWrap: true,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                if(order.location!=null)...[
+                  Row(
+                    children: [
+                      SvgWidget(svg: AppImages.orderLocationIcon),
+                      SizedBox(width: 8.w),
+                      Expanded(
+                        child: Text(
+                          order.location!,
+                          style: style,
+                          softWrap: true,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 12.h),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                ],
                 OrderDetailsButtonAndPriceRowWidget(order: order),
               ],
             ),

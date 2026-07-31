@@ -92,14 +92,16 @@ class OrderEntity {
     required this.rate,
   });
 
-  String get location {
-    return station?.name ?? address?.streetName ?? branch?.address ?? '';
+  String? get location {
+    return station?.name ??
+        // address?.streetName ??
+        branch?.address ?? null;
   }
 
 
-  LocationClass get locationClass {
-    return (station??branch??address)!;
-  }
+  // LocationClass get locationClass {
+  //   return (station??branch??address)!;
+  // }
 
   String get couponString {
     return LanguageProvider.translate('order', 'coupon')
@@ -107,25 +109,24 @@ class OrderEntity {
         .replaceAll('code', coupon.toString());
   }
 
-  String get deliveryMethod {
+  String? get deliveryMethod {
     if (station != null) {
       if (station!.type == 'airport') {
         return LanguageProvider.translate('delivery', 'air_port');
       } else {
         return LanguageProvider.translate('delivery', 'station');
       }
-    } else if (address != null) {
-      return LanguageProvider.translate('delivery', 'address');
-    } else {
+    } else if (branch != null) {
       return LanguageProvider.translate('delivery', 'branch');
     }
+    return null;
   }
 
   List<Map<String, String>> get orderDetailsList {
     return [
-      {
+      if(deliveryMethod!=null){
         'icon': AppImages.deliveryIcon2,
-        "text": deliveryMethod,
+        "text": deliveryMethod!,
         'title': LanguageProvider.translate('car', 'receipt_method'),
       },
       {
@@ -140,9 +141,9 @@ class OrderEntity {
           "text": convertStringToTime(time),
           'title': LanguageProvider.translate('car', 'delivery_time'),
         },
-      {
+      if(location!=null){
         'icon': AppImages.locationIcon2,
-        "text": location,
+        "text": location!,
         'title': LanguageProvider.translate('order', 'address'),
       },
       {
@@ -215,10 +216,10 @@ class OrderEntity {
   }
 
   List<TripDetailsEntity> get tripDetails => [
-    TripDetailsEntity(
+    if(location!=null)TripDetailsEntity(
       icon: AppImages.locationIcon,
       title: 'location',
-      subTitle: location,
+      subTitle: location!,
     ),
     if (time != null)
       TripDetailsEntity(

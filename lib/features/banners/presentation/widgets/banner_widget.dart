@@ -53,7 +53,7 @@ class BannerWidget extends StatelessWidget {
             );
           }).toList(),
           options: CarouselOptions(
-            height: 0.20.sh,
+            height: 0.18.sh,
             viewportFraction: 1.0,
             enlargeCenterPage: false,
             autoPlay: true,

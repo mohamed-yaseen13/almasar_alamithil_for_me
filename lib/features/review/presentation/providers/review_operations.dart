@@ -8,6 +8,8 @@ import 'package:almasar_alamithil/features/review/presentation/providers/review_
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/models/app_review.dart';
+
 extension ReviewOperations on ReviewProvider {
   void setOverAllRate(double rate) {
     overAllRate = rate;
@@ -65,6 +67,10 @@ extension ReviewOperations on ReviewProvider {
         showToast(l.message!);
       },
       (r) {
+        if(overAllRate>=4){
+          AppReviewService.instance.requestReview();
+          // AppReviewService.instance.openStore();
+        }
         Constants.globalContext().read<OrderDetailsProvider>().applyRate();
       },
     );

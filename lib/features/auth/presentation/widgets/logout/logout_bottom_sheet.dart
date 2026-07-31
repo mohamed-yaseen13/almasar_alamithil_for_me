@@ -24,7 +24,7 @@ class LogoutBottomSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(image, width: 79.w, height: 87.h, fit: BoxFit.cover),
+          Image.asset(image, width: 79.w, height: 87.h, fit: BoxFit.contain),
           SizedBox(height: 12.h),
           Text(
             title,

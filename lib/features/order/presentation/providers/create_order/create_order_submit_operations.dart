@@ -7,6 +7,7 @@ import 'package:almasar_alamithil/core/helper_function/loading.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/core/widgets/payment_online_page.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/otp/otp_operations.dart';
+import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -14,6 +15,7 @@ import 'package:almasar_alamithil/features/order/presentation/providers/create_o
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_methods_list_widget.dart';
+import 'package:dio/dio.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
 import '../../../../car/domain/entities/car_entity.dart';
@@ -24,12 +26,12 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     String nameError = '';
 
     // delivery method
-    if (addressSelectorProvider.selectedEntity == null &&
-        branchSelectorProvider.selectedEntity == null &&
-        !DeliveryProvider.isStationSelected) {
-      nameError +=
-          '${LanguageProvider.translate('validation', 'delivery_method_required')}\n';
-    }
+    // if (addressSelectorProvider.selectedEntity == null &&
+    //     branchSelectorProvider.selectedEntity == null &&
+    //     !DeliveryProvider.isStationSelected) {
+    //   nameError +=
+    //       '${LanguageProvider.translate('validation', 'delivery_method_required')}\n';
+    // }
 
     // order inputs (data, duration, time)
     for (var element in orderInputs) {
@@ -74,9 +76,9 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (!ProfileProvider.isLogin) {
         return;
       }
-      await bottomSheetDialog(CreateOrderPaymentMethodsListWidget());
+      var value = await bottomSheetDialog(CreateOrderPaymentMethodsListWidget());
 
-      if (paymentMethodProvider.selectedEntity == null) {
+      if (paymentMethodProvider.selectedEntity == null||value!=true) {
         return;
       }
       CarEntity car = Constants.globalContext()
@@ -98,9 +100,15 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (deliveryCost != null && deliveryCost! > 0) {
         data['delivery_cost'] = deliveryCost;
       }
+      if(profileProvider.userEntity!=null&&profileProvider.userEntity!.idCard==null&&profileProvider.idCard!=null){
+        data['id_card'] = await MultipartFile.fromFile(
+          profileProvider.idCard!.path,
+          filename: profileProvider.idCard!.name,
+        );
+      }
       data['tax'] = tax;
       data['total'] = total;
-      data['payment_method'] = paymentMethodProvider.selectedEntity?.name;
+      data['payment_method'] = paymentMethodProvider.selectedEntity?.key;
       await createOrder(data);
     }
 
@@ -118,9 +126,9 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
         showToast(l.message!);
       },
       (r) {
-        if (inputs['payment_method'] != 'wallet') {
+        if (['card','tamara','tabby','src_sa.stcpay'].contains(inputs['payment_method'])) {
           navP(
-            PaymentOnlinePage(url: 'payment/${inputs['total']}/reservation_$r'),
+            PaymentOnlinePage(url: 'payment_tap/${inputs['total']}/reservation_$r?payment_type=${inputs['payment_method']}'),
             then: (val) async {
               if (val == 'paid') {
                 successCreateOrder(r);
@@ -137,6 +145,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
   }
 
   void successCreateOrder(int id) {
+    profileProvider.getProfile();
     successDialog(
       msg: "success_reservation",
       then: () {

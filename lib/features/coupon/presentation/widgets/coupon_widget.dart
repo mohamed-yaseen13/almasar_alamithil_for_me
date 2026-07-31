@@ -11,8 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class CouponWidget extends StatelessWidget {
-  const CouponWidget({super.key});
-
+  const CouponWidget({super.key, required this.carId});
+  final int carId;
   @override
   Widget build(BuildContext context) {
     final couponProvider = context.watch<CouponProvider>();
@@ -35,7 +35,7 @@ class CouponWidget extends StatelessWidget {
             ButtonWidget(
               onTap: () {
                 FocusScope.of(context).unfocus();
-                couponProvider.applyCoupon();
+                couponProvider.applyCoupon(carId);
               },
               text: 'apply',
               width: 101.h,

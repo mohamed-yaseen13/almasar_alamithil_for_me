@@ -7,6 +7,9 @@ import 'package:provider/provider.dart';
 
 class DeliveryProvider extends ChangeNotifier {
   DeliveryEntity? selectedEntity;
+  DeliveryProvider(){
+    selectedEntity = list.first;
+  }
 
   bool isSelected(DeliveryEntity entity) => selectedEntity?.id == entity.id;
 

@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/constants/app_lotties.dart';
+import '../../../../core/widgets/loading_animation_widget.dart';
+
 class AddressPage extends StatelessWidget {
   const AddressPage({super.key});
 
@@ -23,7 +26,7 @@ class AddressPage extends StatelessWidget {
         child: Builder(
           builder: (context) {
             if (provider.data == null) {
-              return Center(child: CircularProgressIndicator());
+              return Center(child: LoadingAnimationWidget(gif: AppLottie.loading));
             } else if (provider.data!.isEmpty) {
               return Center(
                 child: Text(

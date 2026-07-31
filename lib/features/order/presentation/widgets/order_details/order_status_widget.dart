@@ -41,14 +41,14 @@ class OrderStatusWidget extends StatelessWidget {
                           : Color(0xFF1A1C1E),
                     ),
                   ),
-                  if([3,4].contains(step.id)&&(order.status.index+1)==step.id
-                  &&LoginProvider.isUserType&&!(order.userInfoClass?.isUser??true))ButtonWidget(onTap: (){
-                    Provider.of<MapTrackProvider>(context,listen: false).goToMapTrackPage( lat: convertDataToDouble(order.userInfoClass!.lat!),
-                        lng: convertDataToDouble(order.userInfoClass!.lng!), name: order.userInfoClass!.name??"",
-                        locationClass: order.locationClass, id: order.id,
-                        deliveryId: order.userInfoClass!.id);
-                  }, text: 'track_driver',takeSmallestWidth: true,
-                  height: 0.04.sh,borderRadius: 6,padding: EdgeInsets.symmetric(horizontal: .03.sw),),
+                  // if([3,4].contains(step.id)&&(order.status.index+1)==step.id
+                  // &&LoginProvider.isUserType&&!(order.userInfoClass?.isUser??true))ButtonWidget(onTap: (){
+                  //   Provider.of<MapTrackProvider>(context,listen: false).goToMapTrackPage( lat: convertDataToDouble(order.userInfoClass!.lat!),
+                  //       lng: convertDataToDouble(order.userInfoClass!.lng!), name: order.userInfoClass!.name??"",
+                  //       locationClass: order.locationClass, id: order.id,
+                  //       deliveryId: order.userInfoClass!.id);
+                  // }, text: 'track_driver',takeSmallestWidth: true,
+                  // height: 0.04.sh,borderRadius: 6,padding: EdgeInsets.symmetric(horizontal: .03.sw),),
                 ],
               ),
               SizedBox(height: 4.h),

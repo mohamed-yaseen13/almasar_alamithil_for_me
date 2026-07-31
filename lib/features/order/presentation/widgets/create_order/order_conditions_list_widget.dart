@@ -12,6 +12,7 @@ class OrderConditionsListWidget extends StatelessWidget {
       OrderConditionEntity(icon: AppImages.ageIcon, name: 'age'),
       OrderConditionEntity(icon: AppImages.licenseCardIcon, name: 'license'),
       OrderConditionEntity(icon: AppImages.identityCardIcon, name: 'identity'),
+      OrderConditionEntity(icon: AppImages.identityCardIcon, name: 'finance'),
     ];
     return Column(
       children: List.generate(conditions.length, (index) {

@@ -15,6 +15,10 @@ import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/dialog/bottom_sheet_dialog.dart';
+import '../../../payment/presentation/providers/payment_method_provider.dart';
+import '../../../payment/presentation/widgets/create_order_payment_methods_list_widget.dart';
+
 extension WalletOperations on WalletProvider {
   void initWalletInputs() {
     walletInputs = [
@@ -70,11 +74,17 @@ extension WalletOperations on WalletProvider {
     rebuild();
   }
 
-  void chargeWallet({required String value}) {
+  void chargeWallet({required String value}) async{
+    var check = await bottomSheetDialog(CreateOrderPaymentMethodsListWidget(isWallet: true,));
+    final paymentMethodProvider = Constants.globalContext()
+        .read<PaymentMethodProvider>();
+    if (paymentMethodProvider.selectedEntity == null||check!=true) {
+      return;
+    }
     final provider = Constants.globalContext().read<ProfileProvider>();
 
     navP(
-      PaymentOnlinePage(url: 'payment/$value/wallet'),
+      PaymentOnlinePage(url: 'payment_tap/$value/wallet?payment_type=${paymentMethodProvider.selectedEntity!.key}'),
       then: (val) async {
         if (val == 'paid') {
           navPop();

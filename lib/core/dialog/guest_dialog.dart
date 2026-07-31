@@ -23,10 +23,10 @@ class GuestDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
-            AppImages.logoutImage,
+            AppImages.logo,
             width: 79.w,
             height: 87.h,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
           ),
           Text(
             LanguageProvider.translate('warning', 'must_login'),

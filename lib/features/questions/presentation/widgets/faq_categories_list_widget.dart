@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/constants/app_lotties.dart';
+import '../../../../core/widgets/loading_animation_widget.dart';
+
 class FaqCategoriesListWidget extends StatelessWidget {
   const FaqCategoriesListWidget({super.key});
 
@@ -31,7 +34,7 @@ class FaqCategoriesListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<FaqCategoriesProvider>();
     if (provider.data == null) {
-      return Center(child: CircularProgressIndicator());
+      return Center(child: LoadingAnimationWidget(gif: AppLottie.loading));
     }
     if (provider.data!.isEmpty) {
       return SizedBox();

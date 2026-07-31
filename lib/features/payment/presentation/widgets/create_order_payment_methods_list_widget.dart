@@ -4,17 +4,19 @@ import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_method_widget.dart';
+import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
+import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class CreateOrderPaymentMethodsListWidget extends StatelessWidget {
-  const CreateOrderPaymentMethodsListWidget({super.key});
-
+  const CreateOrderPaymentMethodsListWidget({super.key, this.isWallet = false});
+  final bool isWallet;
   @override
   Widget build(BuildContext context) {
     final paymentMethodProvider = context.watch<PaymentMethodProvider>();
-
+    final SettingsEntity settingsEntity = context.read<SettingsProvider>().data!;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.h),
       child: SingleChildScrollView(
@@ -27,18 +29,18 @@ class CreateOrderPaymentMethodsListWidget extends StatelessWidget {
               style: context.text.titleMedium,
             ),
             SizedBox(height: 12.h),
-            ...List.generate(paymentMethodProvider.list.length, (index) {
+            ...List.generate(paymentMethodProvider.list(isWallet,settingsEntity).length, (index) {
               return Padding(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 child: CreateOrderPaymentMethodWidget(
-                  entity: paymentMethodProvider.list[index],
+                  entity: paymentMethodProvider.list(isWallet,settingsEntity)[index],
                 ),
               );
             }),
             SizedBox(height: 24.h),
             ButtonWidget(
               onTap: () {
-                navPop();
+                navPop(true);
               },
               text: 'pay_now',
             ),

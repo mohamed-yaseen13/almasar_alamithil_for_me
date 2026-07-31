@@ -12,12 +12,18 @@ class OrderConditionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start  ,
       children: [
-        SvgWidget(svg: condition.icon),
+        Padding(
+          padding: EdgeInsets.only(top: 4.h),
+          child: SvgWidget(svg: condition.icon),
+        ),
         SizedBox(width: 12.w),
-        Text(
-          LanguageProvider.translate('car', condition.name),
-          style: context.text.bodyMedium,
+        Expanded(
+          child: Text(
+            LanguageProvider.translate('car', condition.name),
+            style: context.text.bodyMedium,
+          ),
         ),
       ],
     );

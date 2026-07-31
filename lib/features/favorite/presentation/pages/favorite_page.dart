@@ -1,5 +1,7 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
+import 'package:almasar_alamithil/core/constants/app_lotties.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
+import 'package:almasar_alamithil/core/widgets/loading_animation_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/default/car_widget.dart';
 import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
@@ -25,7 +27,7 @@ class FavoritePage extends StatelessWidget {
           child: Builder(
             builder: (context) {
               if (provider.data == null) {
-                return Center(child: CircularProgressIndicator());
+                return Center(child: LoadingAnimationWidget(gif: AppLottie.loading));
               } else if (provider.data!.isEmpty) {
                 return Center(
                   child: Text(

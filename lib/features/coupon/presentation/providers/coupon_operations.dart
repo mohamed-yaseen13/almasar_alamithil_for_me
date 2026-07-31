@@ -29,11 +29,11 @@ extension CouponOperations on CouponProvider {
     data = null;
   }
 
-  void applyCoupon() async {
+  void applyCoupon(int carId) async {
     var provider = Constants.globalContext().read<RentPeriodProvider>();
     String coupon = inputs.firstWhere((e) => e.key == 'coupon').controller.text;
     if (coupon.isNotEmpty) {
-      params = {...?params, 'coupon': coupon, "car_id": 1};
+      params = {...?params, 'coupon': coupon, "car_id": carId};
       params!['duration'] = provider.value();
       await refresh();
       Constants.globalContext().read<CreateOrderProvider>().calculatePrices();

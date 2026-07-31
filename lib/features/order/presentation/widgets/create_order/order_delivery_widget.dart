@@ -19,23 +19,21 @@ class OrderDeliveryWidget extends StatelessWidget {
     final deliveryProvider = context.read<DeliveryProvider>();
     final isSelected = deliveryProvider.isSelected(entity);
 
-    final isAddressAndNotLogin =
-        entity.name == 'delivery' && !ProfileProvider.isLogin;
+    // final isAddressAndNotLogin =
+    //     entity.name == 'delivery' && !ProfileProvider.isLogin;
 
     return InkWell(
       onTap: () {
-        if (isAddressAndNotLogin) {
-          return;
-        }
+        // if (isAddressAndNotLogin) {
+        //   return;
+        // }
         deliveryProvider.selecteDeliveryMethod(entity);
       },
       child: Container(
         width: 150.w,
         height: 84.h,
         decoration: BoxDecoration(
-          color: isAddressAndNotLogin
-              ? Colors.grey
-              : isSelected
+          color: isSelected
               ? Color(0xFFF0F4FF)
               : Colors.white,
           borderRadius: BorderRadius.circular(12.r),

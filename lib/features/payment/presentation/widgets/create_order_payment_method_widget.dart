@@ -32,9 +32,19 @@ class CreateOrderPaymentMethodWidget extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              SvgWidget(svg: entity.icon),
+              SizedBox(
+                width: 40.w,
+                child: Builder(
+                  builder: (context) {
+                    if(entity.icon.endsWith('svg')){
+                      return SvgWidget(svg: entity.icon,width: entity.width,);
+                    }
+                    return Image.asset(entity.icon,width: entity.width,fit: BoxFit.fill,);
+                  }
+                ),
+              ),
               SizedBox(width: 12.w),
               Text(
                 LanguageProvider.translate('payment', entity.name),
