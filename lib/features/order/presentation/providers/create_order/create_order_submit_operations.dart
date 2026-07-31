@@ -18,8 +18,10 @@ import 'package:almasar_alamithil/features/payment/presentation/widgets/create_o
 import 'package:dio/dio.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
+import '../../../../../injection_container.dart';
 import '../../../../car/domain/entities/car_entity.dart';
 import '../../../../car/presentation/providers/car_details_provider.dart';
+import '../../../../payment/presentation/providers/apple_pay.dart';
 
 extension CreateOrderSubmitOperations on CreateOrderProvider {
   void submitCreatingOrder() async {
@@ -58,7 +60,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     // accept terms
     if (isAcceptTerms == false) {
       nameError +=
-          '${LanguageProvider.translate('validation', 'must_accept_terms')}\n';
+      '${LanguageProvider.translate('validation', 'must_accept_terms')}\n';
     }
 
     if (nameError.isEmpty) {
@@ -122,10 +124,10 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     final result = await useCase.createOrder(inputs);
     navPopLoading();
     result.fold(
-      (l) {
+          (l) {
         showToast(l.message!);
       },
-      (r) {
+          (r) async{
         if (['card','tamara','tabby','src_sa.stcpay'].contains(inputs['payment_method'])) {
           navP(
             PaymentOnlinePage(url: 'payment_tap/${inputs['total']}/reservation_$r?payment_type=${inputs['payment_method']}'),
@@ -133,10 +135,19 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
               if (val == 'paid') {
                 successCreateOrder(r);
               } else if (val == 'filed') {
+                // remove reservation
+                useCase.removeReservation({'reservation_id':r});
                 showToast(LanguageProvider.translate('error', 'error'));
               }
             },
           );
+        }else if(['apple'].contains(inputs['payment_method'])){
+          bool check = await ApplePay(sl()).onApplePayPressed(inputs['total'],'reservation_$r',reservationId: r);
+          if(check){
+            successCreateOrder(r);
+          }else{
+            useCase.removeReservation({'reservation_id':r});
+          }
         } else {
           successCreateOrder(r);
         }

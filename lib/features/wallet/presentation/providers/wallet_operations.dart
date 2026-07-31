@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/dialog/bottom_sheet_dialog.dart';
+import '../../../../injection_container.dart';
+import '../../../payment/presentation/providers/apple_pay.dart';
 import '../../../payment/presentation/providers/payment_method_provider.dart';
 import '../../../payment/presentation/widgets/create_order_payment_methods_list_widget.dart';
 
@@ -81,28 +83,41 @@ extension WalletOperations on WalletProvider {
     if (paymentMethodProvider.selectedEntity == null||check!=true) {
       return;
     }
-    final provider = Constants.globalContext().read<ProfileProvider>();
 
-    navP(
-      PaymentOnlinePage(url: 'payment_tap/$value/wallet?payment_type=${paymentMethodProvider.selectedEntity!.key}'),
-      then: (val) async {
-        if (val == 'paid') {
-          navPop();
-          SoundService.play(AppAudios.paymentSuccess);
-          successDialog(
-            msg: "success_transaction",
-            then: () {
-              refresh();
-            },
-          );
-          provider.userEntity!.wallet =
-              provider.userEntity!.wallet + convertDataToNum(value);
-          provider.rebuild();
-          rebuild();
-        } else if (val == 'filed') {
-          showToast(LanguageProvider.translate('error', 'error'));
-        }
+    if(['apple'].contains(paymentMethodProvider.selectedEntity!.key)){
+      bool check = await ApplePay(sl()).onApplePayPressed(convertDataToNum(value),'wallet',);
+      if(check){
+        successCharge(value: value);
+      }else{
+        showToast(LanguageProvider.translate('error', 'error'));
+      }
+    }else{
+      navP(
+        PaymentOnlinePage(url: 'payment_tap/$value/wallet?payment_type=${paymentMethodProvider.selectedEntity!.key}'),
+        then: (val) async {
+          if (val == 'paid') {
+            SoundService.play(AppAudios.paymentSuccess);
+            successCharge(value: value);
+          } else if (val == 'filed') {
+            showToast(LanguageProvider.translate('error', 'error'));
+          }
+        },
+      );
+    }
+
+  }
+  void successCharge({required String value}){
+    navPop();
+    successDialog(
+      msg: "success_transaction",
+      then: () {
+        refresh();
       },
     );
+    final provider = Constants.globalContext().read<ProfileProvider>();
+    provider.userEntity!.wallet =
+        provider.userEntity!.wallet + convertDataToNum(value);
+    provider.rebuild();
+    rebuild();
   }
 }

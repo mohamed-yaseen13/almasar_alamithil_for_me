@@ -80,6 +80,18 @@ class OrderDataSource {
       return Right(r.data['data']);
     });
   }
+  Future<Either<DioException, bool>> removeReservation(Map<String, dynamic> data,) async {
+    var response = await ApiHandel.getInstance.post('user/rremove_reservation', data,);
+    return response.fold((l) => Left(l), (r) {
+      return Right(true);
+    });
+  }
+  Future<Either<DioException, bool>> applePay(Map<String, dynamic> data,) async {
+    var response = await ApiHandel.getInstance.post('user/apple_pay', data,);
+    return response.fold((l) => Left(l), (r) {
+      return Right(true);
+    });
+  }
 
   Future<Either<DioException, OrderModel>> extendReservation(
       Map<String, dynamic> data,

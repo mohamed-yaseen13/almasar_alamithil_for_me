@@ -1,4 +1,8 @@
 
+import 'dart:convert';
+
+import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:pay/pay.dart';
 import 'package:provider/provider.dart';
 
@@ -9,7 +13,9 @@ import '../../../settings/domain/entities/settings_entity.dart';
 import '../../../settings/presentation/providers/settings_provider.dart';
 
 class ApplePay {
-  Future<bool> onApplePayPressed(num total,{int? orderId}) async {
+  OrderUseCases useCases;
+  ApplePay(this.useCases);
+   Future<bool> onApplePayPressed(num total,String type,{int? reservationId}) async {
     SettingsProvider settingsProvider = Provider.of(Constants.globalContext(),listen: false);
     SettingsEntity settingsEntity = settingsProvider.data!;
     final paymentItems = [
@@ -19,6 +25,7 @@ class ApplePay {
         status: PaymentItemStatus.final_price,
       )
     ];
+
     String id = (settingsEntity.applePayId ?? "merchant.almsar.apple.pay").trim();
 
     String defaultApplePay = '''{
@@ -44,18 +51,27 @@ class ApplePay {
       final result = await Pay(m).showPaymentSelector(PayProvider.apple_pay, paymentItems);
 
 
-      Map<String ,dynamic> data = {};
+
       loading();
-      data['transaction_identifier'] = result['transactionIdentifier'];
-      data['payment_data'] = result['token'];
-      data['payment_method'] = result['paymentMethod'];
-      data['billingContact'] = result['billingContact'];
-      data['price'] = total;
-      if(orderId!=null){
-        data['order_id'] = orderId;
+
+      final token = jsonDecode(result['token']);
+
+      final body = {
+        "transaction_identifier": result["transactionIdentifier"],
+        "payment_method": result["paymentMethod"],
+        "billing_contact": result["billingContact"],
+        "token_data": token,
+        "price": total,
+        'type': type,
+      };
+      if(reservationId!=null){
+        body['reservation_id'] = reservationId;
       }
-      var response = await BookUseCases(sl()).payApple(data);
+      var response = await useCases.applePay(body);
       navPopLoading();
+      // const encoder = JsonEncoder.withIndent('  ');
+      // debugPrint(encoder.convert(result));
+      // return false;
       return response.fold((l) {
         showToast(l.message!);
         return false;

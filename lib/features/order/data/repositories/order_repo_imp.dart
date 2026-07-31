@@ -42,6 +42,14 @@ class OrderRepoImp implements OrderRepo {
   ) async {
     return dataSource.rateReservation(data);
   }
+  @override
+  Future<Either<DioException, bool>> removeReservation(Map<String, dynamic> data,) async {
+    return dataSource.removeReservation(data);
+  }
+  @override
+  Future<Either<DioException, bool>> applePay(Map<String, dynamic> data,) async {
+    return dataSource.applePay(data);
+  }
 
   @override
   Future<Either<DioException, OrderModel>> extendReservation(

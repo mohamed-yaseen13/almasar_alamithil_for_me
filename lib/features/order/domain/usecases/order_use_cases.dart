@@ -42,4 +42,11 @@ class OrderUseCases {
   ) async {
     return repo.extendReservation(data);
   }
+  Future<Either<DioException, bool>> removeReservation(Map<String, dynamic> data,) async {
+    return repo.removeReservation(data);
+  }
+
+  Future<Either<DioException, bool>> applePay(Map<String, dynamic> data,) async {
+    return repo.applePay(data);
+  }
 }

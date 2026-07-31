@@ -17,4 +17,6 @@ abstract class OrderRepo {
   Future<Either<DioException, OrderEntity>> extendReservation(
     Map<String, dynamic> data,
   );
+  Future<Either<DioException, bool>> removeReservation(Map<String, dynamic> data,);
+  Future<Either<DioException, bool>> applePay(Map<String, dynamic> data,);
 }
