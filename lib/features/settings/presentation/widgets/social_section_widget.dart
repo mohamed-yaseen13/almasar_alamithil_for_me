@@ -18,10 +18,10 @@ class SocialSectionWidget extends StatelessWidget {
     }
     return Column(
       children: [
-        SizedBox(height: 10.h),
-        Text(LanguageProvider.translate('settings', 'contact_us')),
+        // SizedBox(height: 10.h),
+        // Text(LanguageProvider.translate('settings', 'contact_us')),
         Divider(color: Colors.grey.shade200,),
-        SizedBox(height: 10.h),
+        // SizedBox(height: 10.h),
         SettingsSocialListWidget(),
       ],
     );

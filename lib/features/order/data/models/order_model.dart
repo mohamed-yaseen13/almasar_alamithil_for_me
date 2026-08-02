@@ -43,7 +43,7 @@ class OrderModel extends OrderEntity {
     required super.station,
     required super.address,
     required super.branch,
-    required super.rate, required super.startAt, required super.endAt, required super.features, required super.userInfoClass,
+    required super.rate, required super.startAt, required super.endAt, required super.features, required super.userInfoClass, required super.ino,
   });
 
   factory OrderModel.fromJson(Map json) {
@@ -136,7 +136,7 @@ class OrderModel extends OrderEntity {
       branch: branch,
       rate: isRated,
       features: features,
-      userInfoClass: userInfoClass,
+      userInfoClass: userInfoClass, ino: json['ino'],
     );
   }
 }

@@ -32,6 +32,8 @@ class ProfileProvider extends ChangeNotifier {
       return;
     }
     initInputs();
-    navP(ProfilePage(text: text, isUpdate: true));
+    navP(ProfilePage(text: text, isUpdate: true),then: (a){
+      idCard = null;
+    });
   }
 }

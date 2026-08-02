@@ -1,6 +1,8 @@
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
+import 'package:almasar_alamithil/core/helper_function/loading.dart';
+import 'package:almasar_alamithil/core/helper_function/location.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_inputs_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
@@ -13,6 +15,7 @@ import 'package:almasar_alamithil/features/order/presentation/providers/create_o
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
 class CarDetailsProvider extends ChangeNotifier {
@@ -24,6 +27,17 @@ class CarDetailsProvider extends ChangeNotifier {
 
   final CarUseCases useCase;
   CarDetailsProvider(this.useCase);
+
+  LatLng? latLng;
+  CameraPosition? cameraPosition;
+  void setCameraPosition(CameraPosition cameraPosition){
+    this.cameraPosition = cameraPosition;
+  }
+  void cameraIdl(){
+   if(cameraPosition!=null){
+     latLng = cameraPosition!.target;
+   }
+  }
 
   bool get isStation => inputs?.containsKey('station') ?? false;
 
@@ -54,6 +68,12 @@ class CarDetailsProvider extends ChangeNotifier {
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
     Constants.globalContext().read<OrderDetailsProvider>().clear();
+    latLng = null;
+    if(muCurrentLocation==null){
+      loading();
+    }
+    latLng = await determinePosition();
+    navPopLoading();
     navP(
       CarPage(),
       then: (v) async {
@@ -77,4 +97,10 @@ class CarDetailsProvider extends ChangeNotifier {
   }
 
   bool amIInCarPage = true;
+
+  void rebuild() {
+    notifyListeners();
+  }
+
+
 }

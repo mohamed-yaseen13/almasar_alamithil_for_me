@@ -1,6 +1,8 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_lotties.dart';
+import 'package:almasar_alamithil/core/helper_function/contact.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
+import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/core/widgets/custom_bottom_nav_bar_widget.dart';
 import 'package:almasar_alamithil/core/widgets/loading_animation_widget.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
@@ -49,7 +51,17 @@ class OrderDetailsPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: 24.h,
                     children: [
-                      Text(order.car.name, style: context.text.headlineLarge),
+                      Row(
+                        children: [
+                          Expanded(child: Text(order.car.name, style: context.text.headlineLarge)),
+                          SizedBox(width: 10.w,),
+                          if(order.ino!=null)ButtonWidget(onTap: (){
+                            ContactHelper.launchLink('https://almasaralamithil.com/invoice_details/${order.ino}');
+                          },
+                            text: 'show_invoice',
+                            takeSmallestWidth: true,),
+                        ],
+                      ),
                       OrderCarSpecsListWidget(order: order),
                       OrderDetailsListWidget(order: order),
                       ...[

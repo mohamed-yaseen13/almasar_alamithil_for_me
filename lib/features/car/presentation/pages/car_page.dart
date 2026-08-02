@@ -34,7 +34,7 @@ class CarPage extends StatelessWidget {
     final createOrderProvider = context.watch<CreateOrderProvider>();
     final carDetailsProvider = context.watch<CarDetailsProvider>();
     final profileProvider = context.watch<ProfileProvider>();
-    final auth = context.read<ProfileProvider>();
+    final auth = context.watch<ProfileProvider>();
     CarEntity? car = carDetailsProvider.data;
     return Scaffold(
       appBar: AppBarWidget(
@@ -82,6 +82,7 @@ class CarPage extends StatelessWidget {
                           child: OrderConditionsListWidget(),
                         ),
                         OrderDeliveryFormWidget(),
+
                         ListTextFieldWidget(
                           inputs: createOrderProvider.orderInputs,
                         ),
@@ -95,7 +96,7 @@ class CarPage extends StatelessWidget {
                         if (!ProfileProvider.isLogin)
                           ListTextFieldWidget(
                             inputs: profileProvider.userInputs,
-                          )else if(auth.userEntity?.idCard==null&&auth.userEntity!=null)...[
+                          )else if(auth.userEntity?.idCard==null)...[
                           UserLicenseWidget(),
                         ],
 

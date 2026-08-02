@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/widgets/app_bar_widget.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/widgets/profile/settings_user_avatar_widget.dart';
@@ -24,7 +25,18 @@ class SettingsPage extends StatelessWidget {
               SizedBox(height: 24.h),
               if(LoginProvider.isUserType)SettingsUserAvatarWidget(),
               SettingsListWidget(),
+              SizedBox(height: 10.h),
+              Row(
+                children: [
+                  Image.asset(AppImages.sab,width: .40.sw,),
+                  Spacer(),
+                  Text(LanguageProvider.translate('settings', 'verified')),
+                  SizedBox(width: 10.w,),
+                  Icon(Icons.check_circle_rounded,color: Colors.green,size: 20.w,),
+                ],
+              ),
               SocialSectionWidget(),
+
               SizedBox(height: 60.h),
 
             ],

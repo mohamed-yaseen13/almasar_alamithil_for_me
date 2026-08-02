@@ -2,6 +2,7 @@ import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/features/address/presentation/widgets/addresses_list_widget.dart';
 import 'package:almasar_alamithil/features/branch/presentation/widgets/branches_list_widget.dart';
+import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/delivery_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,9 @@ extension DeliveryProviderOperations on DeliveryProvider {
           .read<BranchSelectorProvider>();
       branchSelectorProvider.selectedEntity = null;
       onSelect(entity);
+      Constants.globalContext()
+          .read<CarDetailsProvider>().rebuild();
+
 
     } else {
       await bottomSheetDialog(

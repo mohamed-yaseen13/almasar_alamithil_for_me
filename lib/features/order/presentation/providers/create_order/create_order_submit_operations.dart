@@ -83,15 +83,19 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (paymentMethodProvider.selectedEntity == null||value!=true) {
         return;
       }
-      CarEntity car = Constants.globalContext()
-          .read<CarDetailsProvider>()
-          .data!;
+      var car = Constants.globalContext()
+          .read<CarDetailsProvider>();
       // create order
       Map<String, dynamic> data = {};
-      data['car_id'] = car.id;
+      data['car_id'] = car.data!.id;
       data['address_id'] = addressSelectorProvider.selectedEntity?.id;
       data['branch_id'] = branchSelectorProvider.selectedEntity?.id;
       data['station_id'] = stationSelectorProvider.selectedEntity?.id;
+      if(branchSelectorProvider.selectedEntity==null&&
+          !car.isStation&&car.latLng!=null){
+        data['lat'] = car.latLng!.latitude;
+        data['lng'] = car.latLng!.longitude;
+      }
       data['date'] = convertDateToStringYMD(deliveryDate!);
       data['time'] = deliveryTimeRaw;
       data['duration'] = rentPeriodProvider.value();
@@ -102,7 +106,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (deliveryCost != null && deliveryCost! > 0) {
         data['delivery_cost'] = deliveryCost;
       }
-      if(profileProvider.userEntity!=null&&profileProvider.userEntity!.idCard==null&&profileProvider.idCard!=null){
+      if(profileProvider.idCard!=null){
         data['id_card'] = await MultipartFile.fromFile(
           profileProvider.idCard!.path,
           filename: profileProvider.idCard!.name,
@@ -128,7 +132,7 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
         showToast(l.message!);
       },
           (r) async{
-        if (['card','tamara','tabby','src_sa.stcpay'].contains(inputs['payment_method'])) {
+        if (['mada','tabby','tamara','stc','card'].contains(inputs['payment_method'])) {
           navP(
             PaymentOnlinePage(url: 'payment_tap/${inputs['total']}/reservation_$r?payment_type=${inputs['payment_method']}'),
             then: (val) async {
@@ -138,6 +142,8 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
                 // remove reservation
                 useCase.removeReservation({'reservation_id':r});
                 showToast(LanguageProvider.translate('error', 'error'));
+              }else{
+                useCase.removeReservation({'reservation_id':r});
               }
             },
           );

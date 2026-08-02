@@ -1,3 +1,4 @@
+import 'package:almasar_alamithil/core/helper_function/api.dart';
 import 'package:almasar_alamithil/features/banners/presentation/providers/banners_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/home_car_provider.dart';
@@ -16,6 +17,7 @@ import '../../../settings/domain/entities/settings_entity.dart';
 
 class SplashProvider extends ChangeNotifier {
   void startApp() async {
+    await ApiHandel.getInstance.reLogin('');
     Constants.globalContext().read<HomeCarProvider>().refresh();
     Constants.globalContext().read<SectionProvider>().refresh();
 

@@ -25,6 +25,7 @@ class OrderEntity {
   int duration;
   String type;
   String? time;
+  String? ino;
   String? coupon;
   num price;
   num subTotal;
@@ -58,6 +59,7 @@ class OrderEntity {
     required this.carId,
     required this.addressId,
     required this.stationId,
+    required this.ino,
     required this.features,
     required this.branchId,
     required this.date,

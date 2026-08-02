@@ -19,7 +19,7 @@ class SettingsEntity {
   String? privacyLink;
   String? aboutLink;
   String? facebook,instagram,x,youtube,tiktok,snapchat,linkedin,applePayId;
-  bool activeStc,activeTabby,activeTamara,activeApplePay;
+  bool activeStc,activeTabby,activeTamara,activeApplePay,activeCreateMap;
 
   SettingsEntity({
     required this.id,
@@ -41,6 +41,7 @@ class SettingsEntity {
     required this.about,
     required this.termsLink,
     required this.privacyLink,
+    required this.activeCreateMap,
     required this.aboutLink,
     required this.facebook,
     required this.snapchat,

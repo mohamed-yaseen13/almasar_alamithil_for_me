@@ -4,7 +4,9 @@
     "error": "Error",
     "payment_page": "Payment Page",
     "ago": "ago",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "current_location": "Current location",
+    "delivery_location": "Delivery Location"
   },
   "onboarding": {
     "title1": "Discover Your Ideal Car",
@@ -43,6 +45,7 @@
     "cancel": "Cancel"
   },
   "buttons": {
+    "show_invoice": "Invoice",
     "track_driver": "Track Driver",
     "call": "Call",
     "chatting": "Chat",
@@ -328,6 +331,7 @@
     "fast": "Responsive"
   },
   "settings": {
+    "verified": "Verified",
     "rate_us": "Rate Us",
     "contact_us": "Contact Us",
     "support": "Support",
@@ -345,7 +349,7 @@
     "language": "Language",
     "cc": "Commercial Register",
     "vat": "Tax Number",
-    "cc_number": "1009167099",
+    "cc_number": "7043243596",
     "vat_number": "311375780400003"
   },
   "branch": {

@@ -205,4 +205,5 @@ class AppImages {
   static const String vatImage = 'assets/images/settings/vat.png';
   static const String loading = 'assets/images/settings/loading.gif';
   static const String logoLoading = 'assets/images/settings/logo_loading.gif';
+  static const String sab = 'assets/images/settings/sab.png';
 }

@@ -4,7 +4,9 @@
     "error": "خطأ",
     "payment_page": "صفحة الدفع",
     "ago": "منذ",
-    "loading": "جاري التحميل..."
+    "loading": "جاري التحميل...",
+    "current_location": "موقعك الحالي",
+    "delivery_location": "موقع الاستلام"
   },
   "onboarding": {
     "title1": "اكتشف سيارتك المثاليه",
@@ -43,7 +45,7 @@
     "cancel": "إلغاء"
   },
   "buttons": {
-
+    "show_invoice": "عرض الفاتوره",
     "track_driver": "تتبع السائق",
     "call": "اتصال",
     "chatting": "دردشة",
@@ -329,6 +331,7 @@
     "fast": "سريع الاستجابة"
   },
   "settings": {
+    "verified": "موثق",
     "rate_us": "قيمنا",
     "contact_us": "تواصل معنا",
     "support": "الدعم",
@@ -346,7 +349,7 @@
     "language": "اللغة",
     "cc": "السجل التجاري",
     "vat": "الرقم الضريبي",
-    "cc_number": "1009167099",
+    "cc_number": "7043243596",
     "vat_number": "311375780400003"
   },
   "branch": {
