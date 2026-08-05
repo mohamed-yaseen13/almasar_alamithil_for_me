@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/helper_function.dart';
@@ -11,10 +13,12 @@ import 'package:almasar_alamithil/features/car/domain/usecases/car_use_cases.dar
 import 'package:almasar_alamithil/features/car/presentation/pages/car_page.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_operations.dart';
 import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
+import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_inputs_operations.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_google_maps_webservices/places.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -28,7 +32,11 @@ class CarDetailsProvider extends ChangeNotifier {
   final CarUseCases useCase;
   CarDetailsProvider(this.useCase);
 
+  final TextEditingController productionText = TextEditingController();
   LatLng? latLng;
+  Timer? timer;
+  String get mapApi => LanguageProvider.translate('global', 'api_key');
+  List<Prediction> predictions = [];
   CameraPosition? cameraPosition;
   void setCameraPosition(CameraPosition cameraPosition){
     this.cameraPosition = cameraPosition;
@@ -64,6 +72,7 @@ class CarDetailsProvider extends ChangeNotifier {
     amIInCarPage = true;
     this.inputs = inputs;
     refresh();
+    productionText.clear();
     Constants.globalContext().read<CreateOrderProvider>().initInputs();
     Constants.globalContext().read<ProfileProvider>().initInputsForCarPage();
     Constants.globalContext().read<CouponProvider>().initInputs();
@@ -98,9 +107,16 @@ class CarDetailsProvider extends ChangeNotifier {
 
   bool amIInCarPage = true;
 
+
+
   void rebuild() {
     notifyListeners();
   }
 
+  GoogleMapController? controller;
 
+  void createController(GoogleMapController controller) {
+    this.controller = controller;
+    notifyListeners();
+  }
 }

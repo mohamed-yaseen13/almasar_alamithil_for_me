@@ -6,7 +6,9 @@
     "ago": "منذ",
     "loading": "جاري التحميل...",
     "current_location": "موقعك الحالي",
-    "delivery_location": "موقع الاستلام"
+    "delivery_location": "موقع الاستلام",
+    "api_key": "AIzaSyA0PJtkaiuGdw9O548CbHJdD-en-SE0_p4",
+    "search_for_location": "ابحث عن عنوان"
   },
   "onboarding": {
     "title1": "اكتشف سيارتك المثاليه",

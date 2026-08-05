@@ -1,6 +1,6 @@
 class FeatureEntity {
   int id;
-  String icon;
+  String? icon;
   bool isOption;
   String name;
 

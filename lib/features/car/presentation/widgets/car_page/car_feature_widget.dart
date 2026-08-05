@@ -17,9 +17,11 @@ class CarFeatureWidget extends StatelessWidget {
       children: [
         SvgWidget(
           svg:
-              // entity.icon
+              entity.icon??
               AppImages.counterIcon,
           color: context.colors.primary,
+          width: 15.w,
+          height: 15.w,
         ),
         SizedBox(width: 12.w),
         Text(

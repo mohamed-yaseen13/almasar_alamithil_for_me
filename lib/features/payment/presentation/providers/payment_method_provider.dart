@@ -12,6 +12,10 @@ class PaymentMethodProvider extends ChangeNotifier{
     selectedEntity = PaymentMethodEntity(id: 0, icon: AppImages.apple, name: 'apple_pay',key: 'apple',width: 35.w);
   }
 
+
+
+  bool get isApplePay => selectedEntity?.key=='apple';
+
   List<PaymentMethodEntity> list(bool isWallet,SettingsEntity settings) {
 
     return [

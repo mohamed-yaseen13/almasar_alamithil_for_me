@@ -17,8 +17,10 @@ class CarSpecWidget extends StatelessWidget {
       children: [
         SvgWidget(
           svg:
-              // spec.icon
+              spec.icon??
               AppImages.engineIcon,
+          width: 15.w,
+          height: 15.w,
         ),
         SizedBox(width: 4.w),
         Text(
