@@ -22,6 +22,7 @@ import '../../../../../injection_container.dart';
 import '../../../../car/domain/entities/car_entity.dart';
 import '../../../../car/presentation/providers/car_details_provider.dart';
 import '../../../../payment/presentation/providers/apple_pay.dart';
+import '../../../../settings/presentation/providers/settings_provider.dart';
 
 extension CreateOrderSubmitOperations on CreateOrderProvider {
   void submitCreatingOrder() async {
@@ -56,9 +57,9 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
         }
       }
     }
-
+    final settings = Constants.globalContext().read<SettingsProvider>();
     // accept terms
-    if (isAcceptTerms == false) {
+    if (isAcceptTerms == false&&(settings.data?.showLicense??false)) {
       nameError +=
       '${LanguageProvider.translate('validation', 'must_accept_terms')}\n';
     }

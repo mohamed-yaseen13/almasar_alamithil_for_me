@@ -6,7 +6,7 @@
 	<string>development</string>
 	<key>com.apple.developer.in-app-payments</key>
 	<array>
-		<string>merchant.almsar.apple.pay</string>
+		<string>merchant.almsar.apple.payy</string>
 	</array>
 </dict>
 </plist>

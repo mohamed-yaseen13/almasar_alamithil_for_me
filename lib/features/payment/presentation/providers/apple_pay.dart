@@ -26,7 +26,7 @@ class ApplePay {
       )
     ];
 
-    String id = (settingsEntity.applePayId ?? "merchant.almsar.apple.pay").trim();
+    String id = (settingsEntity.applePayId ?? "merchant.almsar.apple.payy").trim();
 
     String defaultApplePay = '''{
   "provider": "apple_pay",

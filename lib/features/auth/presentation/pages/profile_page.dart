@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
+import '../../../settings/presentation/providers/settings_provider.dart';
+
 class ProfilePage extends StatelessWidget {
   final String? text;
   final bool isUpdate;
@@ -19,6 +21,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final profileProvider = context.watch<ProfileProvider>();
+    final settings = context.watch<SettingsProvider>();
     return Scaffold(
       appBar: AppBarWidget(title: text ?? 'continue'),
       body: SingleChildScrollView(
@@ -31,8 +34,10 @@ class ProfilePage extends StatelessWidget {
               SizedBox(height: 24.h),
               ProfileFormWidget(),
               SizedBox(height: 24.h),
-              UserLicenseWidget(),
-              SizedBox(height: 24.h),
+              if((settings.data?.showLicense??false))...[
+                UserLicenseWidget(),
+                SizedBox(height: 24.h),
+              ],
             ],
           ),
         ),

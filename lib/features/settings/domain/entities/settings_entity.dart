@@ -19,7 +19,7 @@ class SettingsEntity {
   String? privacyLink;
   String? aboutLink;
   String? facebook,instagram,x,youtube,tiktok,snapchat,linkedin,applePayId;
-  bool activeStc,activeTabby,activeTamara,activeApplePay,activeCreateMap;
+  bool activeStc,activeTabby,activeTamara,activeApplePay,activeCreateMap,showLicense;
 
   SettingsEntity({
     required this.id,
@@ -54,6 +54,7 @@ class SettingsEntity {
     required this.activeTabby,
     required this.activeTamara,
     required this.applePayId,
+    required this.showLicense,
   });
   bool get hasSocial {
     return facebook != null ||

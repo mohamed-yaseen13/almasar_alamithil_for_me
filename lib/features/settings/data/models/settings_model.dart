@@ -21,7 +21,7 @@ class SettingsModel extends SettingsEntity {
     required super.about,
     required super.termsLink,
     required super.privacyLink,
-    required super.aboutLink, required super.version, required super.mustUpdate, required super.facebook, required super.snapchat, required super.instagram, required super.x, required super.youtube, required super.tiktok, required super.linkedin, required super.activeStc, required super.activeTabby, required super.activeTamara, required super.applePayId, required super.activeApplePay, required super.activeCreateMap,
+    required super.aboutLink, required super.version, required super.mustUpdate, required super.facebook, required super.snapchat, required super.instagram, required super.x, required super.youtube, required super.tiktok, required super.linkedin, required super.activeStc, required super.activeTabby, required super.activeTamara, required super.applePayId, required super.activeApplePay, required super.activeCreateMap, required super.showLicense,
   });
 
   factory SettingsModel.fromJson(Map json) {
@@ -57,6 +57,7 @@ class SettingsModel extends SettingsEntity {
       activeTamara: convertDataToBool(json['active_tamara']),
       applePayId: json['apple_pay_id'], activeApplePay: convertDataToBool(json['active_apple_pay']),
       activeCreateMap: convertDataToBool(json['active_create_map']),
+      showLicense: convertDataToBool(json['show_license']),
     );
   }
 }

@@ -97,7 +97,7 @@ void clickNoti(String pay) async {
             messageProvider.refresh( apiData: apiData);
           }
         }
-      } else if (payload['message_type_'] == "order") {
+      } else if (payload['message_type_'] == "reservation") {
         int orderId = convertStringToInt(jsonDecode(payload['data_']));
         OrderDetailsProvider orderDetailsProvider =
             Provider.of(Constants.globalContext(), listen: false);

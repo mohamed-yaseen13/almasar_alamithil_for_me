@@ -35,6 +35,7 @@ class CarPage extends StatelessWidget {
     final carDetailsProvider = context.watch<CarDetailsProvider>();
     final profileProvider = context.watch<ProfileProvider>();
     final auth = context.watch<ProfileProvider>();
+    final settings = context.watch<SettingsProvider>();
     CarEntity? car = carDetailsProvider.data;
     return Scaffold(
       appBar: AppBarWidget(
@@ -77,7 +78,7 @@ class CarPage extends StatelessWidget {
                           text: 'car_features',
                           child: CarFeaturesListWidget(car: car),
                         ),
-                        SectionWidget(
+                        if((settings.data?.showLicense??false))SectionWidget(
                           text: 'order_conditions',
                           child: OrderConditionsListWidget(),
                         ),
@@ -96,14 +97,14 @@ class CarPage extends StatelessWidget {
                         if (!ProfileProvider.isLogin)
                           ListTextFieldWidget(
                             inputs: profileProvider.userInputs,
-                          )else if(auth.userEntity?.idCard==null)...[
+                          )else if(auth.userEntity?.idCard==null&&(settings.data?.showLicense??false))...[
                           UserLicenseWidget(),
                         ],
 
                         if (ProfileProvider.isLogin &&
                             context.read<SettingsProvider>().data!.showCoupon)
                           CouponWidget(carId: car?.id??0,),
-                        TermsFormWidget(),
+                        if((settings.data?.showLicense??false))TermsFormWidget(),
                         SectionWidget(
                           text: 'payment',
                           borderRedius: 12.r,
