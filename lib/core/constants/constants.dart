@@ -20,9 +20,9 @@ class Constants {
   }
 
   static  String? get fontFamily {
-    if(Platform.isIOS){
-      return null;
-    }
+    // if(Platform.isIOS){
+    //   return null;
+    // }
    return 'IBMPlexSansArabic';
   }
 
