@@ -27,20 +27,34 @@ class ApplePay {
     ];
 
     String id = (settingsEntity.applePayId ?? "merchant.almsar.apple.paay").trim();
-
-    String defaultApplePay = '''{
+    String defaultApplePay = '''
+{
   "provider": "apple_pay",
   "data": {
     "merchantIdentifier": "$id",
     "displayName": "المسار الامثل",
-    "merchantCapabilities": ["3DS", "debit", "credit"],
-    "supportedNetworks": ["amex", "visa", "discover", "masterCard"],
+    "merchantCapabilities": [
+      "3DS",
+      "debit",
+      "credit"
+    ],
+    "supportedNetworks": [
+      "mada",
+      "visa",
+      "masterCard",
+      "amex"
+    ],
     "countryCode": "SA",
     "currencyCode": "SAR",
-    "requiredBillingContactFields": ["name", "phoneNumber"],
+    "requiredBillingContactFields": [
+      "name",
+      "phoneNumber"
+    ],
     "requiredShippingContactFields": []
   }
-}''';
+}
+''';
+
 
     final m = {
       PayProvider.apple_pay:PaymentConfiguration.fromJsonString(

@@ -3,6 +3,7 @@ class AppImages {
 
   // Logo
   static const String logo = 'assets/images/logo/logo.png';
+  static const String defaultLogo = 'assets/images/logo/default.png';
 
   // Onboarding
   static const String onboarding1 = 'assets/images/onboarding/onboarding1.svg';

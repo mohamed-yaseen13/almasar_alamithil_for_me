@@ -39,6 +39,15 @@ extension ProfileInputsOperations on ProfileProvider {
       return AssetImage(AppImages.userImagePlaceHolder);
     }
   }
+  BoxFit fit(){
+    if ((userEntity != null &&
+        userEntity!.image != null &&
+        userEntity!.image!.isNotEmpty)|| image != null) {
+      return BoxFit.cover;
+    } else {
+      return BoxFit.contain;
+    }
+  }
 
   ImageProvider<Object> showAvataImage() {
     if (userEntity != null &&
@@ -46,7 +55,16 @@ extension ProfileInputsOperations on ProfileProvider {
         userEntity!.image!.isNotEmpty) {
       return CachedNetworkImageProvider(userEntity!.image!);
     } else {
-      return AssetImage(AppImages.logo);
+      return AssetImage(AppImages.defaultLogo);
+    }
+  }
+  BoxFit avatarFit(){
+    if (userEntity != null &&
+        userEntity!.image != null &&
+        userEntity!.image!.isNotEmpty) {
+      return BoxFit.cover;
+    } else {
+      return BoxFit.contain;
     }
   }
 

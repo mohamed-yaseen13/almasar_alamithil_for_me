@@ -26,7 +26,16 @@ extension DriverProfileOperations on DriverProfileProvider {
         driverEntity!.image!.isNotEmpty) {
       return CachedNetworkImageProvider(driverEntity!.image!);
     } else {
-      return AssetImage(AppImages.logo);
+      return AssetImage(AppImages.defaultLogo);
+    }
+  }
+  BoxFit fit(){
+    if (driverEntity != null &&
+        driverEntity!.image != null &&
+        driverEntity!.image!.isNotEmpty) {
+      return BoxFit.cover;
+    } else {
+      return BoxFit.contain;
     }
   }
 
