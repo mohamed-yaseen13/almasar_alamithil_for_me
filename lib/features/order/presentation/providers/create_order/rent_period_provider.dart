@@ -13,21 +13,25 @@ class RentPeriodProvider extends ChangeNotifier
     implements DropDownClass<RentPeriodEntity> {
   RentPeriodEntity? selectedPeriod;
 
-  List<RentPeriodEntity> periods = [
+  List<RentPeriodEntity> get periods => [
     RentPeriodEntity(value: 1, name: 'day'),
-    RentPeriodEntity(value: 2, name: '2_day'),
-    RentPeriodEntity(value: 3, name: '3_day'),
-    RentPeriodEntity(value: 4, name: '4_day'),
-    RentPeriodEntity(value: 5, name: '5_day'),
-    RentPeriodEntity(value: 7, name: '7_day'),
-    RentPeriodEntity(value: 10, name: '10_day'),
-    RentPeriodEntity(value: 13, name: '13_day'),
-    RentPeriodEntity(value: 15, name: '15_day'),
-    RentPeriodEntity(value: 20, name: '20_day'),
-    RentPeriodEntity(value: 23, name: '23_day'),
-    RentPeriodEntity(value: 25, name: '25_day'),
-    RentPeriodEntity(value: 28, name: '28_day'),
-    RentPeriodEntity(value: 30, name: '30_day'),
+    ...List.generate(29, (index){
+      int count = index+2;
+      return RentPeriodEntity(value: count, name: '${count}_day');
+    }),
+    // RentPeriodEntity(value: 2, name: '2_day'),
+    // RentPeriodEntity(value: 3, name: '3_day'),
+    // RentPeriodEntity(value: 4, name: '4_day'),
+    // RentPeriodEntity(value: 5, name: '5_day'),
+    // RentPeriodEntity(value: 7, name: '7_day'),
+    // RentPeriodEntity(value: 10, name: '10_day'),
+    // RentPeriodEntity(value: 13, name: '13_day'),
+    // RentPeriodEntity(value: 15, name: '15_day'),
+    // RentPeriodEntity(value: 20, name: '20_day'),
+    // RentPeriodEntity(value: 23, name: '23_day'),
+    // RentPeriodEntity(value: 25, name: '25_day'),
+    // RentPeriodEntity(value: 28, name: '28_day'),
+    // RentPeriodEntity(value: 30, name: '30_day'),
   ];
 
   List<RentPeriodEntity> periods2 = [

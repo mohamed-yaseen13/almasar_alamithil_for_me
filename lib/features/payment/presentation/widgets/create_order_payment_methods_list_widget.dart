@@ -25,7 +25,7 @@ class CreateOrderPaymentMethodsListWidget extends StatelessWidget {
     "merchantIdentifier": "as.asd.asd",
     "displayName": "المسار الامثل",
     "merchantCapabilities": ["3DS", "debit", "credit"],
-    "supportedNetworks": ["amex", "visa", "discover", "masterCard"],
+    "supportedNetworks": ["amex", "visa", "discover", "masterCard", "mada"],
     "countryCode": "SA",
     "currencyCode": "SAR",
     "requiredBillingContactFields": ["name", "phoneNumber"],
