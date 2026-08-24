@@ -17,14 +17,14 @@ Future showDropDownDialog<T extends DropDownClass>(T dropDownClass) async {
   bool haveSearch = false, havePagination = false;
 
   DropPaginationSearchDownClass? paginationDropdown =
-      dropDownClass is DropPaginationSearchDownClass ? dropDownClass : null;
+  dropDownClass is DropPaginationSearchDownClass ? dropDownClass : null;
   if (paginationDropdown != null) {
     haveSearch = paginationDropdown.haveSearch;
     havePagination = paginationDropdown.havePagination;
     paginationDropdown.pagination();
   }
 
-  dynamic selected = dropDownClass.selected();
+  var selected = dropDownClass.selected();
   final context = Constants.globalContext();
 
   await showModalBottomSheet(
@@ -83,7 +83,7 @@ Future showDropDownDialog<T extends DropDownClass>(T dropDownClass) async {
                                 SizedBox(height: 0.01.sh),
                                 DropdownSearchWidget(
                                   dropPaginationSearchDownClass:
-                                      paginationDropdown!,
+                                  paginationDropdown!,
                                 ),
                               ],
                               Expanded(
@@ -92,7 +92,7 @@ Future showDropDownDialog<T extends DropDownClass>(T dropDownClass) async {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
 
                                     children: [
                                       SizedBox(height: 0.01.sh),
@@ -113,41 +113,39 @@ Future showDropDownDialog<T extends DropDownClass>(T dropDownClass) async {
                                             } else {
                                               return Column(
                                                 crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
+                                                CrossAxisAlignment.center,
                                                 children: [
                                                   Expanded(
                                                     child: StatefulBuilder(
                                                       builder: (context, setState) {
                                                         return SingleChildScrollView(
                                                           controller:
-                                                              havePagination
+                                                          havePagination
                                                               ? paginationDropdown!
-                                                                    .scrollController
+                                                              .scrollController
                                                               : null,
                                                           child: Column(
                                                             children: List.generate(
                                                               dropDownClass
                                                                   .list()!
                                                                   .length,
-                                                              (index) {
+                                                                  (index) {
                                                                 dynamic
                                                                 data = dropDownClass
                                                                     .list()![index];
                                                                 return DropDownOptionWidget(
                                                                   dropDownClass:
-                                                                      dropDownClass,
+                                                                  dropDownClass,
                                                                   data: data,
-                                                                  selected:
-                                                                      selected,
+                                                                  selected: selected,
                                                                   rebuild: () {
-                                                                    selected =
-                                                                        (selected ==
-                                                                            data)
+
+                                                                    selected = dropDownClass.isSame(selected, data)
                                                                         ? null
                                                                         : data;
-                                                                    setState(
-                                                                      () {},
-                                                                    );
+
+
+                                                                    setState(() {});
                                                                   },
                                                                 );
                                                               },
@@ -158,7 +156,7 @@ Future showDropDownDialog<T extends DropDownClass>(T dropDownClass) async {
                                                     ),
                                                   ),
                                                   if (paginationDropdown
-                                                          ?.paginationStarted ??
+                                                      ?.paginationStarted ??
                                                       false) ...[
                                                     SizedBox(height: .01.sh),
                                                     LoadingWidget(),

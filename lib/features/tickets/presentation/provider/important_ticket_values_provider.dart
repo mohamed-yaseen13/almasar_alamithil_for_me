@@ -5,7 +5,7 @@ import '../../../../core/models/drop_down_class.dart';
 import '../../../language/presentation/provider/language_provider.dart';
 import 'add_ticket_provider.dart';
 
-class ImportantTicketValuesProvider extends ChangeNotifier implements DropDownClass{
+class ImportantTicketValuesProvider extends ChangeNotifier implements DropDownClass<String>{
 
   String important = "low";
   List<String>importantList = ["high","medium","low"];
@@ -41,13 +41,13 @@ class ImportantTicketValuesProvider extends ChangeNotifier implements DropDownCl
   }
 
   @override
-  List list() {
+  List<String> list() {
     return importantList;
   }
 
   @override
-  Future onTap(data) async{
-    important= data;
+  Future onTap(String? data) async{
+    important = data!;
     AddTicketProvider addTicketCubit= Provider.of(Constants.globalContext(),listen: false);
     addTicketCubit.ticketInputs.firstWhere((element) => element.key=="important",).controller.text =
         LanguageProvider.translate("ticket",important);
@@ -62,6 +62,12 @@ class ImportantTicketValuesProvider extends ChangeNotifier implements DropDownCl
   @override
   String? titleName() {
     return null;
+  }
+  @override
+  bool isSame(String? first, String? second) {
+    if (first == null || second == null) return first == second;
+
+    return first == second;
   }
 
 

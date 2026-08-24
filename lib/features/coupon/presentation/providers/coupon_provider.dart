@@ -28,7 +28,7 @@ class CouponProvider extends ChangeNotifier {
     result.fold(
       (l) {
         isError = true;
-        showToast(LanguageProvider.translate('order', 'invalid_coupon'));
+        showToast(l.message??LanguageProvider.translate('order', 'invalid_coupon'));
       },
       (r) {
         data = r;

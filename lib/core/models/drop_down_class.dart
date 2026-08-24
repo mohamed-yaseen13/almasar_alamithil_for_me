@@ -11,6 +11,7 @@ abstract class DropDownClass<T> extends ChangeNotifier {
   List<T>? list();
   T? selected();
   dynamic value();
+  bool isSame(T? first, T? second);
 }
 
 abstract class DropPaginationSearchDownClass<T> extends DropDownClass<T> {

@@ -85,4 +85,10 @@ class CitiesProvider extends ChangeNotifier
 
   @override
   value() => selectedCity?.id;
+  @override
+  bool isSame(CityEntity? first, CityEntity? second) {
+    if (first == null || second == null) return first == second;
+
+    return first.id == second.id;
+  }
 }

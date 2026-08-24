@@ -9,7 +9,7 @@ import '../../domain/entities/ticket_entity.dart';
 import '../../domain/usecases/tickets_use_case.dart';
 import 'add_ticket_provider.dart';
 
-class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass{
+class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass<TicketProblemCategoryEntity>{
 
   TicketProblemCategoryEntity? problemCategory;
   List<TicketProblemCategoryEntity>?categoriesList;
@@ -60,7 +60,7 @@ class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass{
   }
 
   @override
-  List list() {
+  List<TicketProblemCategoryEntity> list() {
     return categoriesList!;
   }
 
@@ -81,6 +81,12 @@ class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass{
   @override
   String? titleName() {
     return null;
+  }
+  @override
+  bool isSame(TicketProblemCategoryEntity? first, TicketProblemCategoryEntity? second) {
+    if (first == null || second == null) return first == second;
+
+    return first.id == second.id;
   }
 
 

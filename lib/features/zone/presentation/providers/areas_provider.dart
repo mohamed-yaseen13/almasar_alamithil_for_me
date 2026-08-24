@@ -83,4 +83,10 @@ class AreasProvider extends ChangeNotifier
 
   @override
   value() => selectedArea?.id;
+  @override
+  bool isSame(AreaEntity? first, AreaEntity? second) {
+    if (first == null || second == null) return first == second;
+
+    return first.id == second.id;
+  }
 }
