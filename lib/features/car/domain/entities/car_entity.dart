@@ -10,7 +10,7 @@ class CarEntity {
   String type;
   num price;
   num? offerPrice;
-  num? rate;
+  // num? rate;
   bool isFavorited;
   num finalPrice;
   ImageEntity? image;
@@ -28,7 +28,7 @@ class CarEntity {
     required this.type,
     required this.price,
     required this.offerPrice,
-    required this.rate,
+    // required this.rate,
     required this.isFavorited,
     required this.finalPrice,
     required this.image,
