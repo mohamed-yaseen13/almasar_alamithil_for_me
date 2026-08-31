@@ -211,7 +211,8 @@
     "payment": "الدفع",
     "delivery_cost": "تكلفة التوصيل",
     "no_result": "لا توجد نتائج",
-    "no_favorite": "لا توجد سيارات مفضلة"
+    "no_favorite": "لا توجد سيارات مفضلة",
+    "delivery_availability_note": "التوصيل في مدينة الرياض فقط"
   },
   "rent_periods": {
     "day_singular": "يوم",

@@ -211,7 +211,8 @@
     "payment": "Payment",
     "delivery_cost": "Delivery Cost",
     "no_result": "No Results",
-    "no_favorite": "No Favorite Cars"
+    "no_favorite": "No Favorite Cars",
+    "delivery_availability_note": "Delivery is available in Riyadh city only"
   },
   "rent_periods": {
     "day_singular": "day",

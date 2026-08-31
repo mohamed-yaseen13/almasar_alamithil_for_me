@@ -30,6 +30,15 @@ class CarNameAndRateRowWidget extends StatelessWidget {
                 color: Color(0xFF747878),
               ),
             ),
+            SizedBox(height: 4.h),
+            Text(
+              LanguageProvider.translate('car', 'delivery_availability_note'),
+              style: context.text.bodyMedium!.copyWith(
+                fontSize: 12.sp,
+                color: Color(0xFF747878),
+              ),
+            ),
+
           ],
         ),
         Spacer(),
