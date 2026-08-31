@@ -6,6 +6,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../core/constants/app_images.dart';
+import '../../../../../core/helper_function/location.dart';
 import '../../../../../core/widgets/svg_widget.dart';
 import '../../../../../core/widgets/text_field_widget.dart';
 import '../../../../language/presentation/provider/language_provider.dart';
@@ -52,6 +53,7 @@ class MapWidget extends StatelessWidget {
                   onMapCreated: carDetails.createController,
                   onCameraMove: carDetails.setCameraPosition,
                   onCameraIdle: carDetails.cameraIdl,
+                  myLocationButtonEnabled: false,
                   gestureRecognizers: {
                     Factory<OneSequenceGestureRecognizer>(
                           () => EagerGestureRecognizer(),
@@ -60,6 +62,34 @@ class MapWidget extends StatelessWidget {
                 ),
                 Center(
                   child: Icon(Icons.location_pin,color: Colors.red,size: 30,),
+                ),
+                PositionedDirectional(
+                  end: 16.w,
+                  bottom: 16.h,
+                  child: Material(
+                    color: Colors.white,
+                    elevation: 4,
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: () async {
+                        final currentLocation = await determinePosition();
+                        carDetails.latLng = currentLocation;
+                        await carDetails.controller?.animateCamera(
+                          CameraUpdate.newLatLngZoom(currentLocation, 14),
+                        );
+                        carDetails.rebuild();
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.all(10.w),
+                        child: Icon(
+                          Icons.my_location,
+                          color: Theme.of(context).primaryColor,
+                          size: 22.sp,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
                 if(carDetails.predictions.isNotEmpty)SizedBox(height: 1.h,),
                 if(carDetails.predictions.isNotEmpty)Center(
