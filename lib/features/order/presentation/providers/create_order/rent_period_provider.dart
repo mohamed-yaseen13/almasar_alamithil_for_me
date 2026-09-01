@@ -3,7 +3,6 @@ import 'package:almasar_alamithil/core/constants/constants.dart';
 import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
 import 'package:almasar_alamithil/core/models/drop_down_class.dart';
 import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
-import 'package:almasar_alamithil/features/coupon/presentation/providers/coupon_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/create_order_page/rent_period_entity.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_details/order_details_provider.dart';
 import 'package:flutter/material.dart';
@@ -89,7 +88,6 @@ class RentPeriodProvider extends ChangeNotifier
   @override
   Future<dynamic> onTap(RentPeriodEntity? data) async {
     selectedPeriod = data;
-    Constants.globalContext().read<CouponProvider>().clear();
     notifyListeners();
   }
 
@@ -121,6 +119,7 @@ class RentPeriodProvider extends ChangeNotifier
     final type = period.name.contains('month') ? 'month' : 'day';
     return ArabicPeriodFormatter.format(type, period.value);
   }
+
   @override
   bool isSame(RentPeriodEntity? first, RentPeriodEntity? second) {
     if (first == null || second == null) return first == second;

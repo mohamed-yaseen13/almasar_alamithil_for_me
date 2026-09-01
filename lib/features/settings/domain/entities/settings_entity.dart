@@ -7,6 +7,8 @@ class SettingsEntity {
   String? email;
   num tax;
   int? delivery;
+  num openKilometerPrice;
+  num childSeatPrice;
   int version;
   bool mustUpdate;
   bool showCoupon;
@@ -18,8 +20,23 @@ class SettingsEntity {
   String? termsLink;
   String? privacyLink;
   String? aboutLink;
-  String? facebook,instagram,x,youtube,tiktok,snapchat,linkedin,applePayId;
-  bool activeStc,activeTabby,activeTamara,activeApplePay,activeCreateMap,showLicense;
+  String? adText;
+  String? adColor;
+  String? adTextColor;
+  String? facebook,
+      instagram,
+      x,
+      youtube,
+      tiktok,
+      snapchat,
+      linkedin,
+      applePayId;
+  bool activeStc,
+      activeTabby,
+      activeTamara,
+      activeApplePay,
+      activeCreateMap,
+      showLicense;
 
   SettingsEntity({
     required this.id,
@@ -31,6 +48,8 @@ class SettingsEntity {
     required this.email,
     required this.tax,
     required this.delivery,
+    required this.openKilometerPrice,
+    required this.childSeatPrice,
     required this.version,
     required this.mustUpdate,
     required this.showCoupon,
@@ -43,6 +62,9 @@ class SettingsEntity {
     required this.privacyLink,
     required this.activeCreateMap,
     required this.aboutLink,
+    required this.adText,
+    required this.adColor,
+    required this.adTextColor,
     required this.facebook,
     required this.snapchat,
     required this.instagram,
@@ -65,6 +87,4 @@ class SettingsEntity {
         snapchat != null ||
         linkedin != null;
   }
-
-
 }

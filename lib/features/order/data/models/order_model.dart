@@ -28,6 +28,13 @@ class OrderModel extends OrderEntity {
     required super.tax,
     required super.deliveryCost,
     required super.total,
+    required super.openKilometer,
+    required super.openKilometerPrice,
+    required super.openKilometerTotal,
+    required super.childSeat,
+    required super.childSeatPrice,
+    required super.childSeatTotal,
+    required super.addonsTotal,
     required super.paymentMethod,
     required super.paid,
     required super.status,
@@ -36,14 +43,23 @@ class OrderModel extends OrderEntity {
     required super.extraSubTotal,
     required super.extraTax,
     required super.extraTotal,
+    required super.extraOpenKilometerTotal,
+    required super.extraChildSeatTotal,
+    required super.extraAddonsTotal,
     required super.finalSubTotal,
     required super.finalTax,
     required super.finalTotal,
+    required super.finalAddonsTotal,
     required super.car,
     required super.station,
     required super.address,
     required super.branch,
-    required super.rate, required super.startAt, required super.endAt, required super.features, required super.userInfoClass, required super.ino,
+    required super.rate,
+    required super.startAt,
+    required super.endAt,
+    required super.features,
+    required super.userInfoClass,
+    required super.ino,
   });
 
   factory OrderModel.fromJson(Map json) {
@@ -80,7 +96,7 @@ class OrderModel extends OrderEntity {
     if (json.containsKey('driver') && json['driver'] != null) {
       driver = DriverModel.fromJson(json['driver']);
     }
-    UserInfoClass? userInfoClass = (user??driver);
+    UserInfoClass? userInfoClass = (user ?? driver);
 
     final finalDuration =
         convertStringToIntNull(json['extend_duration']) == null
@@ -89,12 +105,12 @@ class OrderModel extends OrderEntity {
               convertStringToInt(json['duration']);
 
     bool isRated = false;
-    if(json.containsKey('rate')&&json['rate']!=null){
+    if (json.containsKey('rate') && json['rate'] != null) {
       isRated = true;
     }
     List<String> features = [];
-    if(json.containsKey('features')&&json['features']!=null){
-      for(var i in json['features']){
+    if (json.containsKey('features') && json['features'] != null) {
+      for (var i in json['features']) {
         features.add(i['name']);
       }
     }
@@ -117,6 +133,13 @@ class OrderModel extends OrderEntity {
       tax: convertDataToNum(json['tax']),
       deliveryCost: deliveryCost,
       total: convertDataToNum(json['total']),
+      openKilometer: convertDataToBool(json['open_kilometer']),
+      openKilometerPrice: convertDataToNum(json['open_kilometer_price']),
+      openKilometerTotal: convertDataToNum(json['open_kilometer_total']),
+      childSeat: convertDataToBool(json['child_seat']),
+      childSeatPrice: convertDataToNum(json['child_seat_price']),
+      childSeatTotal: convertDataToNum(json['child_seat_total']),
+      addonsTotal: convertDataToNum(json['addons_total']),
       paymentMethod: json['payment_method'],
       paid: convertDataToBool(json['paid']),
       startAt: DateTime.parse(json['start_at']),
@@ -127,16 +150,21 @@ class OrderModel extends OrderEntity {
       extraSubTotal: convertDataToNumNull(json['extra_sub_total']),
       extraTax: convertDataToNumNull(json['extra_tax']),
       extraTotal: convertDataToNumNull(json['extra_total']),
+      extraOpenKilometerTotal: convertDataToNum(json['extra_open_kilometer_total']),
+      extraChildSeatTotal: convertDataToNum(json['extra_child_seat_total']),
+      extraAddonsTotal: convertDataToNum(json['extra_addons_total']),
       finalSubTotal: convertDataToNum(json['final_sub_total']),
       finalTax: convertDataToNum(json['final_tax']),
       finalTotal: convertDataToNum(json['final_total']),
+      finalAddonsTotal: convertDataToNum(json['final_addons_total']),
       car: car,
       station: station,
       address: address,
       branch: branch,
       rate: isRated,
       features: features,
-      userInfoClass: userInfoClass, ino: json['ino'],
+      userInfoClass: userInfoClass,
+      ino: json['ino'],
     );
   }
 }

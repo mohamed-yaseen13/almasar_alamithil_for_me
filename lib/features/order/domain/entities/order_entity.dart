@@ -2,7 +2,6 @@ import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:almasar_alamithil/core/helper_function/convert.dart';
 import 'package:almasar_alamithil/core/helper_function/duration_formatter.dart';
-import 'package:almasar_alamithil/core/models/location_class.dart';
 import 'package:almasar_alamithil/core/models/user_info_class.dart';
 import 'package:almasar_alamithil/features/address/domain/entities/address_entity.dart';
 import 'package:almasar_alamithil/features/branch/domain/entities/branch_entity.dart';
@@ -33,6 +32,13 @@ class OrderEntity {
   num tax;
   num? deliveryCost;
   num total;
+  bool openKilometer;
+  num openKilometerPrice;
+  num openKilometerTotal;
+  bool childSeat;
+  num childSeatPrice;
+  num childSeatTotal;
+  num addonsTotal;
   String paymentMethod;
   bool paid;
   OrderStatus status;
@@ -41,9 +47,13 @@ class OrderEntity {
   num? extraSubTotal;
   num? extraTax;
   num? extraTotal;
+  num extraOpenKilometerTotal;
+  num extraChildSeatTotal;
+  num extraAddonsTotal;
   num finalSubTotal;
   num finalTax;
   num finalTotal;
+  num finalAddonsTotal;
   CarEntity car;
   StationEntity? station;
   AddressEntity? address;
@@ -76,6 +86,13 @@ class OrderEntity {
     required this.tax,
     required this.deliveryCost,
     required this.total,
+    required this.openKilometer,
+    required this.openKilometerPrice,
+    required this.openKilometerTotal,
+    required this.childSeat,
+    required this.childSeatPrice,
+    required this.childSeatTotal,
+    required this.addonsTotal,
     required this.paymentMethod,
     required this.paid,
     required this.status,
@@ -84,9 +101,13 @@ class OrderEntity {
     required this.extraSubTotal,
     required this.extraTax,
     required this.extraTotal,
+    required this.extraOpenKilometerTotal,
+    required this.extraChildSeatTotal,
+    required this.extraAddonsTotal,
     required this.finalSubTotal,
     required this.finalTax,
     required this.finalTotal,
+    required this.finalAddonsTotal,
     required this.car,
     required this.station,
     required this.address,
@@ -97,9 +118,8 @@ class OrderEntity {
   String? get location {
     return station?.name ??
         // address?.streetName ??
-        branch?.address ?? null;
+        branch?.address;
   }
-
 
   // LocationClass get locationClass {
   //   return (station??branch??address)!;
@@ -126,11 +146,12 @@ class OrderEntity {
 
   List<Map<String, String>> get orderDetailsList {
     return [
-      if(deliveryMethod!=null){
-        'icon': AppImages.deliveryIcon2,
-        "text": deliveryMethod!,
-        'title': LanguageProvider.translate('car', 'receipt_method'),
-      },
+      if (deliveryMethod != null)
+        {
+          'icon': AppImages.deliveryIcon2,
+          "text": deliveryMethod!,
+          'title': LanguageProvider.translate('car', 'receipt_method'),
+        },
       {
         'icon': AppImages.dateIcon2,
         "text":
@@ -143,11 +164,12 @@ class OrderEntity {
           "text": convertStringToTime(time),
           'title': LanguageProvider.translate('car', 'delivery_time'),
         },
-      if(location!=null){
-        'icon': AppImages.locationIcon2,
-        "text": location!,
-        'title': LanguageProvider.translate('order', 'address'),
-      },
+      if (location != null)
+        {
+          'icon': AppImages.locationIcon2,
+          "text": location!,
+          'title': LanguageProvider.translate('order', 'address'),
+        },
       {
         'icon': AppImages.cashIcon2,
         "text": LanguageProvider.translate('payment', paymentMethod),
@@ -189,9 +211,47 @@ class OrderEntity {
     return [
       {
         'text': rentPriceString,
-        "value": getString(finalSubTotal.toDouble()),
+        "value": getString((finalSubTotal - finalAddonsTotal).toDouble()),
         "style": style,
       },
+      if (openKilometer)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'open_kilometer')} '
+              '(${openKilometerPrice.toStringAsFixed(2)} × ${duration - (extendDuration ?? 0)})',
+          "value": getString(openKilometerTotal.toDouble()),
+          "style": style,
+        },
+      if (childSeat)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'child_seat')} '
+              '(${childSeatPrice.toStringAsFixed(2)} × ${duration - (extendDuration ?? 0)})',
+          "value": getString(childSeatTotal.toDouble()),
+          "style": style,
+        },
+      if (extraOpenKilometerTotal > 0)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'open_kilometer')} '
+              '(${LanguageProvider.translate('car', 'extension')})',
+          "value": getString(extraOpenKilometerTotal.toDouble()),
+          "style": style,
+        },
+      if (extraChildSeatTotal > 0)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'child_seat')} '
+              '(${LanguageProvider.translate('car', 'extension')})',
+          "value": getString(extraChildSeatTotal.toDouble()),
+          "style": style,
+        },
+      if (finalAddonsTotal > 0)
+        {
+          'text': LanguageProvider.translate('car', 'addons_total'),
+          "value": getString(finalAddonsTotal.toDouble()),
+          "style": style,
+        },
       if (coupon != null)
         {
           'text': LanguageProvider.translate('car', 'discount'),
@@ -218,11 +278,12 @@ class OrderEntity {
   }
 
   List<TripDetailsEntity> get tripDetails => [
-    if(location!=null)TripDetailsEntity(
-      icon: AppImages.locationIcon,
-      title: 'location',
-      subTitle: location!,
-    ),
+    if (location != null)
+      TripDetailsEntity(
+        icon: AppImages.locationIcon,
+        title: 'location',
+        subTitle: location!,
+      ),
     if (time != null)
       TripDetailsEntity(
         icon: AppImages.orderTimeIcon,

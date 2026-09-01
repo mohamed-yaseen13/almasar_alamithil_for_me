@@ -12,14 +12,12 @@ import 'package:almasar_alamithil/features/auth/presentation/providers/profile/p
 import 'package:almasar_alamithil/features/auth/presentation/widgets/otp/otp_bottom_sheet_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
-import 'package:almasar_alamithil/features/order/presentation/providers/create_order/delivery_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/order_summary/order_summary_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_methods_list_widget.dart';
 import 'package:dio/dio.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
 import '../../../../../injection_container.dart';
-import '../../../../car/domain/entities/car_entity.dart';
 import '../../../../car/presentation/providers/car_details_provider.dart';
 import '../../../../payment/presentation/providers/apple_pay.dart';
 import '../../../../settings/presentation/providers/settings_provider.dart';
@@ -59,9 +57,9 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     }
     final settings = Constants.globalContext().read<SettingsProvider>();
     // accept terms
-    if (isAcceptTerms == false&&(settings.data?.showLicense??false)) {
+    if (isAcceptTerms == false && (settings.data?.showLicense ?? false)) {
       nameError +=
-      '${LanguageProvider.translate('validation', 'must_accept_terms')}\n';
+          '${LanguageProvider.translate('validation', 'must_accept_terms')}\n';
     }
 
     if (nameError.isEmpty) {
@@ -79,21 +77,23 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       if (!ProfileProvider.isLogin) {
         return;
       }
-      var value = await bottomSheetDialog(CreateOrderPaymentMethodsListWidget());
+      var value = await bottomSheetDialog(
+        CreateOrderPaymentMethodsListWidget(),
+      );
 
-      if (paymentMethodProvider.selectedEntity == null||value!=true) {
+      if (paymentMethodProvider.selectedEntity == null || value != true) {
         return;
       }
-      var car = Constants.globalContext()
-          .read<CarDetailsProvider>();
+      var car = Constants.globalContext().read<CarDetailsProvider>();
       // create order
       Map<String, dynamic> data = {};
       data['car_id'] = car.data!.id;
       data['address_id'] = addressSelectorProvider.selectedEntity?.id;
       data['branch_id'] = branchSelectorProvider.selectedEntity?.id;
       data['station_id'] = stationSelectorProvider.selectedEntity?.id;
-      if(branchSelectorProvider.selectedEntity==null&&
-          !car.isStation&&car.latLng!=null){
+      if (branchSelectorProvider.selectedEntity == null &&
+          !car.isStation &&
+          car.latLng != null) {
         data['lat'] = car.latLng!.latitude;
         data['lng'] = car.latLng!.longitude;
       }
@@ -104,10 +104,12 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
       data['coupon'] = couponProvider.data?.coupon;
       data['sub_total'] = subtotal;
       data['discount'] = couponProvider.data?.discount ?? 0;
+      data['open_kilometer'] = openKilometer ? 1 : 0;
+      data['child_seat'] = childSeat ? 1 : 0;
       if (deliveryCost != null && deliveryCost! > 0) {
         data['delivery_cost'] = deliveryCost;
       }
-      if(profileProvider.idCard!=null){
+      if (profileProvider.idCard != null) {
         data['id_card'] = await MultipartFile.fromFile(
           profileProvider.idCard!.path,
           filename: profileProvider.idCard!.name,
@@ -129,31 +131,44 @@ extension CreateOrderSubmitOperations on CreateOrderProvider {
     final result = await useCase.createOrder(inputs);
     navPopLoading();
     result.fold(
-          (l) {
+      (l) {
         showToast(l.message!);
       },
-          (r) async{
-        if (['mada','tabby','tamara','stc','card'].contains(inputs['payment_method'])) {
+      (r) async {
+        if ([
+          'mada',
+          'tabby',
+          'tamara',
+          'stc',
+          'card',
+        ].contains(inputs['payment_method'])) {
           navP(
-            PaymentOnlinePage(url: 'payment_tap/${inputs['total']}/reservation_$r?payment_type=${inputs['payment_method']}'),
+            PaymentOnlinePage(
+              url:
+                  'payment_tap/${inputs['total']}/reservation_$r?payment_type=${inputs['payment_method']}',
+            ),
             then: (val) async {
               if (val == 'paid') {
                 successCreateOrder(r);
               } else if (val == 'filed') {
                 // remove reservation
-                useCase.removeReservation({'reservation_id':r});
+                useCase.removeReservation({'reservation_id': r});
                 showToast(LanguageProvider.translate('error', 'error'));
-              }else{
-                useCase.removeReservation({'reservation_id':r});
+              } else {
+                useCase.removeReservation({'reservation_id': r});
               }
             },
           );
-        }else if(['apple'].contains(inputs['payment_method'])){
-          bool check = await ApplePay(sl()).onApplePayPressed(inputs['total'],'reservation_$r',reservationId: r);
-          if(check){
+        } else if (['apple'].contains(inputs['payment_method'])) {
+          bool check = await ApplePay(sl()).onApplePayPressed(
+            inputs['total'],
+            'reservation_$r',
+            reservationId: r,
+          );
+          if (check) {
             successCreateOrder(r);
-          }else{
-            useCase.removeReservation({'reservation_id':r});
+          } else {
+            useCase.removeReservation({'reservation_id': r});
           }
         } else {
           successCreateOrder(r);

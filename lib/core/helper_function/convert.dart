@@ -422,11 +422,12 @@ String convertTwoDateRange({
   return formattedDateRange;
 }
 
-Color hexToColor(String code) {
-  if (int.tryParse('0xFF$code') != null) {
-    return Color(int.parse('0xFF$code'));
+Color hexToColor(String code, {Color? fallback}) {
+  final normalizedCode = code.trim().replaceFirst(RegExp(r'^#'), '');
+  if (RegExp(r'^[0-9A-Fa-f]{6}$').hasMatch(normalizedCode)) {
+    return Color(int.parse('0xFF$normalizedCode'));
   }
-  return Color(int.parse('0xFF${AppColor.primaryColor}'));
+  return fallback ?? AppColor.primaryColor;
 }
 
 // convert time 03:22 to int seconds
@@ -463,7 +464,12 @@ String formatPrice(num price) {
 
 String formatTimeToAm(DateTime dateTime) {
   // Create a formatter for the time pattern
-  final timeFormatter = DateFormat('h:mm a', Provider.of<LanguageProvider>(Constants.globalContext()).appLocal.languageCode);
+  final timeFormatter = DateFormat(
+    'h:mm a',
+    Provider.of<LanguageProvider>(
+      Constants.globalContext(),
+    ).appLocal.languageCode,
+  );
 
   // Format the DateTime object to a string
   return timeFormatter.format(dateTime);

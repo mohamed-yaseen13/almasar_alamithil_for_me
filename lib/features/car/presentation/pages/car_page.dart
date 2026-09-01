@@ -17,6 +17,7 @@ import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/ter
 import 'package:almasar_alamithil/features/coupon/presentation/widgets/coupon_widget.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/create_order_provider.dart';
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_conditions_list_widget.dart';
+import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/reservation_addons_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/section_widget.dart';
 import 'package:almasar_alamithil/features/payment/presentation/widgets/create_order_payment_widget.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
@@ -64,7 +65,7 @@ class CarPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CarDetailsWidget(car: car),
-                        if (!car.active&&car.notActiveReason!=null)
+                        if (!car.active && car.notActiveReason != null)
                           Text(
                             car.notActiveReason!,
                             style: context.text.bodyMedium!.copyWith(
@@ -78,14 +79,19 @@ class CarPage extends StatelessWidget {
                           text: 'car_features',
                           child: CarFeaturesListWidget(car: car),
                         ),
-                        if((settings.data?.showLicense??false))SectionWidget(
-                          text: 'order_conditions',
-                          child: OrderConditionsListWidget(),
-                        ),
+                        if ((settings.data?.showLicense ?? false))
+                          SectionWidget(
+                            text: 'order_conditions',
+                            child: OrderConditionsListWidget(),
+                          ),
                         OrderDeliveryFormWidget(),
 
                         ListTextFieldWidget(
                           inputs: createOrderProvider.orderInputs,
+                        ),
+                        SectionWidget(
+                          text: 'paid_addons',
+                          child: ReservationAddonsWidget(),
                         ),
                         if (context
                                 .read<BranchSelectorProvider>()
@@ -97,14 +103,17 @@ class CarPage extends StatelessWidget {
                         if (!ProfileProvider.isLogin)
                           ListTextFieldWidget(
                             inputs: profileProvider.userInputs,
-                          )else if(auth.userEntity?.idCard==null&&(settings.data?.showLicense??false))...[
+                          )
+                        else if (auth.userEntity?.idCard == null &&
+                            (settings.data?.showLicense ?? false)) ...[
                           UserLicenseWidget(),
                         ],
 
                         if (ProfileProvider.isLogin &&
                             context.read<SettingsProvider>().data!.showCoupon)
-                          CouponWidget(carId: car?.id??0,),
-                        if((settings.data?.showLicense??false))TermsFormWidget(),
+                          CouponWidget(carId: car.id),
+                        if ((settings.data?.showLicense ?? false))
+                          TermsFormWidget(),
                         SectionWidget(
                           text: 'payment',
                           borderRedius: 12.r,

@@ -6,6 +6,7 @@ import 'package:almasar_alamithil/features/nav/presentation/providers/nav_bar_pr
 import 'package:almasar_alamithil/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:almasar_alamithil/features/sections/presentation/providers/section_provider.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
+import 'package:almasar_alamithil/features/rental_conditions/presentation/providers/rental_conditions_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -24,6 +25,7 @@ class SplashProvider extends ChangeNotifier {
     await Future.wait([
       Constants.globalContext().read<BannersProvider>().refresh(),
       Constants.globalContext().read<SettingsProvider>().refresh(),
+      Constants.globalContext().read<RentalConditionsProvider>().refresh(),
     ]);
 
     Constants.globalContext().read<StationProvider>().refresh();
@@ -32,12 +34,15 @@ class SplashProvider extends ChangeNotifier {
 
     // await delay(1000);
     // isEndAnimation= true;
-    var settingsProvider = Provider.of<SettingsProvider>(Constants.globalContext(),listen: false);
+    var settingsProvider = Provider.of<SettingsProvider>(
+      Constants.globalContext(),
+      listen: false,
+    );
     SettingsEntity? settings = settingsProvider.data;
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    if(int.parse(packageInfo.buildNumber)<settings!.version){
+    if (int.parse(packageInfo.buildNumber) < settings!.version) {
       await updateAppDialog(settings);
-      if(settings.mustUpdate){
+      if (settings.mustUpdate) {
         return;
       }
     }

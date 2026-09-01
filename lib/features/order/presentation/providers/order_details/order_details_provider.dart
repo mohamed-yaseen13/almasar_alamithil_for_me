@@ -64,14 +64,31 @@ class OrderDetailsProvider extends ChangeNotifier {
   final formKey = GlobalKey<FormState>();
 
   double? subtotal;
+  double? baseRental;
+  double openKilometerTotal = 0;
+  double childSeatTotal = 0;
+  double addonsTotal = 0;
   double? tax;
   double? total;
 
   void calculatePrices() {
     if (rentPeriodProvider.selectedPeriod != null) {
-      subtotal = data!.car.finalPrice.toDouble() * rentPeriodProvider.value();
+      final duration = rentPeriodProvider.value() as int;
+      baseRental = data!.car.finalPrice.toDouble() * duration;
+      openKilometerTotal = data!.openKilometer
+          ? data!.openKilometerPrice.toDouble() * duration
+          : 0;
+      childSeatTotal = data!.childSeat
+          ? data!.childSeatPrice.toDouble() * duration
+          : 0;
+      addonsTotal = openKilometerTotal + childSeatTotal;
+      subtotal = baseRental! + addonsTotal;
 
-      tax = subtotal! * 0.15;
+      final taxRate = Constants.globalContext()
+          .read<SettingsProvider>()
+          .data!
+          .tax;
+      tax = subtotal! * (taxRate / 100);
 
       total = subtotal! + tax!;
     }
@@ -81,8 +98,8 @@ class OrderDetailsProvider extends ChangeNotifier {
 
   String get rentDuration {
     final value = rentPeriodProvider.value();
-    return rentPeriodProvider.selectedPeriod != null
-        ? "(${ArabicPeriodFormatter.format('day', value)})"
+    return rentPeriodProvider.selectedPeriod != null&&data!=null
+        ? "(${ArabicPeriodFormatter.format(data!.type, value)})"
         : '';
   }
 
@@ -102,6 +119,35 @@ class OrderDetailsProvider extends ChangeNotifier {
     return [
       {
         'text': rentPriceString,
+        "value": getString(baseRental ?? 0),
+        "style": style,
+      },
+
+      if (data?.openKilometer == true)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'open_kilometer')} '
+              '(${data!.openKilometerPrice.toStringAsFixed(2)} × ${rentPeriodProvider.value()})',
+          "value": getString(openKilometerTotal),
+          "style": style,
+        },
+      if (data?.childSeat == true)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'child_seat')} '
+              '(${data!.childSeatPrice.toStringAsFixed(2)} × ${rentPeriodProvider.value()})',
+          "value": getString(childSeatTotal),
+          "style": style,
+        },
+      if (addonsTotal > 0)
+        {
+          'text': LanguageProvider.translate('car', 'addons_total'),
+          "value": getString(addonsTotal),
+          "style": style,
+        },
+
+      {
+        'text': LanguageProvider.translate('car', 'extension_subtotal'),
         "value": getString(subtotal ?? 0),
         "style": style,
       },

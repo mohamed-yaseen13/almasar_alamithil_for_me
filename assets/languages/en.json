@@ -212,7 +212,15 @@
     "delivery_cost": "Delivery Cost",
     "no_result": "No Results",
     "no_favorite": "No Favorite Cars",
-    "delivery_availability_note": "Delivery is available in Riyadh city only"
+    "delivery_availability_note": "Delivery is available in Riyadh city only",
+    "paid_addons": "Additional Services",
+    "open_kilometer": "Open Kilometer",
+    "child_seat": "Add Child Seat",
+    "addons_total": "Additional Services Total",
+    "per_day": "day",
+    "per_month": "month",
+    "extension": "Extension",
+    "extension_subtotal": "Extension Subtotal"
   },
   "rent_periods": {
     "day_singular": "day",
@@ -439,7 +447,7 @@
   },
   "order_status_next_step": {
     "accepted": "Accept Order",
-    "wat_to_user": "Heading to Customer",
+    "way_to_user": "Heading to Customer",
     "arrived": "Arrived at Customer",
     "in_progress": "Delivered to Customer"
   },

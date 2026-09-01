@@ -29,12 +29,15 @@ extension CouponOperations on CouponProvider {
     data = null;
   }
 
-  void applyCoupon(int carId) async {
+  Future<void> applyCoupon(int carId) async {
     var provider = Constants.globalContext().read<RentPeriodProvider>();
+    var orderProvider = Constants.globalContext().read<CreateOrderProvider>();
     String coupon = inputs.firstWhere((e) => e.key == 'coupon').controller.text;
     if (coupon.isNotEmpty) {
       params = {...?params, 'coupon': coupon, "car_id": carId};
       params!['duration'] = provider.value();
+      params!['open_kilometer'] = orderProvider.openKilometer ? 1 : 0;
+      params!['child_seat'] = orderProvider.childSeat ? 1 : 0;
       await refresh();
       Constants.globalContext().read<CreateOrderProvider>().calculatePrices();
     }
@@ -44,6 +47,4 @@ extension CouponOperations on CouponProvider {
     inputs.firstWhere((e) => e.key == 'coupon').controller.clear();
     clear();
   }
-
-
 }

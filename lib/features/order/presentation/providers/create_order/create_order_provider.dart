@@ -14,7 +14,6 @@ import 'package:almasar_alamithil/features/order/domain/entities/order_entity.da
 import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
 import 'package:almasar_alamithil/features/order/presentation/providers/create_order/rent_period_provider.dart';
 import 'package:almasar_alamithil/features/payment/presentation/providers/payment_method_provider.dart';
-import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +38,12 @@ class CreateOrderProvider extends ChangeNotifier {
   }
 
   num? subtotal;
+  num? baseRental;
+  num openKilometerTotal = 0;
+  num childSeatTotal = 0;
+  num addonsTotal = 0;
+  bool openKilometer = false;
+  bool childSeat = false;
   num? discount;
   num? tax;
   num? deliveryCost;
@@ -50,11 +55,18 @@ class CreateOrderProvider extends ChangeNotifier {
       CarEntity car = Constants.globalContext()
           .read<CarDetailsProvider>()
           .data!;
-      subtotal = car.finalPrice * rentPeriodProvider.value();
+      final duration = rentPeriodProvider.value();
+      baseRental = car.finalPrice * duration;
+      final settingsEntity = settingsProvider.data!;
+      openKilometerTotal = openKilometer
+          ? settingsEntity.openKilometerPrice * duration
+          : 0;
+      childSeatTotal = childSeat ? settingsEntity.childSeatPrice * duration : 0;
+      addonsTotal = openKilometerTotal + childSeatTotal;
+      subtotal = baseRental! + addonsTotal;
       if (couponProvider.data != null) {
         discount = couponProvider.data!.discount;
       }
-      SettingsEntity settingsEntity = settingsProvider.data!;
       tax = (subtotal! - (discount ?? 0)) * (settingsEntity.tax / 100);
       deliveryCost = 0;
       if (branchSelectorProvider.selectedEntity == null) {
@@ -71,8 +83,12 @@ class CreateOrderProvider extends ChangeNotifier {
 
   String get rentDuration {
     final value = rentPeriodProvider.value();
+    final type = Constants.globalContext()
+        .read<CarDetailsProvider>()
+        .data!
+        .type;
     return rentPeriodProvider.selectedPeriod != null
-        ? "(${ArabicPeriodFormatter.format('day', value)})"
+        ? "(${ArabicPeriodFormatter.format(type, value)})"
         : '';
   }
 
@@ -92,9 +108,31 @@ class CreateOrderProvider extends ChangeNotifier {
     return [
       {
         'text': rentPriceString,
-        "value": getString(subtotal ?? 0),
+        "value": getString(baseRental ?? 0),
         "style": style,
       },
+      if (openKilometer)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'open_kilometer')} '
+              '(${settingsProvider.data!.openKilometerPrice.toStringAsFixed(2)} × ${rentPeriodProvider.value()})',
+          "value": getString(openKilometerTotal),
+          "style": style,
+        },
+      if (childSeat)
+        {
+          'text':
+              '${LanguageProvider.translate('car', 'child_seat')} '
+              '(${settingsProvider.data!.childSeatPrice.toStringAsFixed(2)} × ${rentPeriodProvider.value()})',
+          "value": getString(childSeatTotal),
+          "style": style,
+        },
+      if (addonsTotal > 0)
+        {
+          'text': LanguageProvider.translate('car', 'addons_total'),
+          "value": getString(addonsTotal),
+          "style": style,
+        },
       if (couponProvider.data != null)
         {
           'text': LanguageProvider.translate('car', 'discount'),

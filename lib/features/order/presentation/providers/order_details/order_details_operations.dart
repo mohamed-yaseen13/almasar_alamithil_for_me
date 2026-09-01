@@ -20,6 +20,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/constants/constants.dart';
+import '../../../../../core/helper_function/convert.dart';
+import '../../../../../core/widgets/payment_online_page.dart';
+import '../../../../../injection_container.dart';
+import '../../../../payment/presentation/providers/apple_pay.dart';
 
 extension OrderDetailsOperations on OrderDetailsProvider {
   void initExtendInputs() {
@@ -62,22 +66,50 @@ extension OrderDetailsOperations on OrderDetailsProvider {
         }
       }
     }
-    await bottomSheetDialog(CreateOrderPaymentMethodsListWidget());
-
-    if (Constants.globalContext()
-            .read<PaymentMethodProvider>()
-            .selectedEntity ==
-        null) {
+    var check = await bottomSheetDialog(
+      CreateOrderPaymentMethodsListWidget(isWallet: false),
+    );
+    final paymentMethodProvider = Constants.globalContext()
+        .read<PaymentMethodProvider>();
+    if (paymentMethodProvider.selectedEntity == null || check != true) {
       return;
     }
 
     if (nameError.isEmpty) {
+      final provider = Constants.globalContext().read<OrderDetailsProvider>();
+      num value = provider.total ?? 0;
+      String type =
+          'extend_reservation_${this.data!.id}_${rentPeriodProvider.value()}';
+      if (['apple'].contains(paymentMethodProvider.selectedEntity!.key)) {
+        bool check = await ApplePay(
+          sl(),
+        ).onApplePayPressed(convertDataToNum(value), type);
+        if (check) {
+          await successExtend();
+        } else {
+          showToast(LanguageProvider.translate('error', 'error'));
+        }
+        return;
+      } else if (paymentMethodProvider.selectedEntity!.key != 'wallet') {
+        navP(
+          PaymentOnlinePage(
+            url:
+                'payment_tap/$value/$type?payment_type=${paymentMethodProvider.selectedEntity!.key}',
+          ),
+          then: (val) async {
+            if (val == 'paid') {
+              await successExtend();
+            } else if (val == 'field') {
+              showToast(LanguageProvider.translate('error', 'error'));
+            }
+          },
+        );
+        return;
+      }
       Map<String, dynamic> data = {};
       data['reservation_id'] = this.data!.id;
       data['duration'] = rentPeriodProvider.value();
-      data['sub_total'] = subtotal;
-      data['tax'] = tax;
-      data['total'] = total;
+      data['payment_method'] = 'wallet';
       await extendOrder(data);
     }
 
@@ -90,16 +122,20 @@ extension OrderDetailsOperations on OrderDetailsProvider {
     loading();
     final result = await useCase.extendReservation(inputs);
     navPopLoading();
-    result.fold(
+    await result.fold(
       (l) {
         showToast(l.message!);
       },
-      (r) {
-        navPop();
-        refresh();
-        successDialog(msg: "success_reservation_extend");
+      (r) async {
+        await successExtend();
       },
     );
+  }
+
+  Future<void> successExtend() async {
+    navPop();
+    await refresh();
+    successDialog(msg: "success_reservation_extend");
   }
 
   void extend() async {

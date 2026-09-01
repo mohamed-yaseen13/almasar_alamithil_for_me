@@ -30,6 +30,7 @@ import 'package:almasar_alamithil/features/questions/presentation/providers/faq_
 import 'package:almasar_alamithil/features/review/presentation/providers/review_provider.dart';
 import 'package:almasar_alamithil/features/sections/presentation/providers/section_provider.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
+import 'package:almasar_alamithil/features/rental_conditions/presentation/providers/rental_conditions_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_filter_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_provider.dart';
 import 'package:almasar_alamithil/features/station/presentation/providers/station_selector_provider.dart';
@@ -91,6 +92,9 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => OrderStatusProvider()),
         ChangeNotifierProvider(create: (_) => ReviewProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => SettingsProvider(sl.get())),
+        ChangeNotifierProvider(
+          create: (_) => RentalConditionsProvider(sl.get()),
+        ),
         ChangeNotifierProvider(create: (_) => BranchProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => WalletProvider(sl.get())),
         ChangeNotifierProvider(create: (_) => AddressTypeProvider()),

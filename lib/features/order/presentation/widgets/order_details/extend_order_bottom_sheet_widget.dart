@@ -30,7 +30,7 @@ class ExtendOrderBottomSheetWidget extends StatelessWidget {
             SectionWidget(
               text: 'payment',
               borderRedius: 12.r,
-              height: 180.h,
+              // height: 180.h,
               child: ExtendOrderPaymentWidget(),
             ),
             ButtonWidget(

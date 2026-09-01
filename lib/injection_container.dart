@@ -47,6 +47,10 @@ import 'package:almasar_alamithil/features/sections/data/datasource/section_data
 import 'package:almasar_alamithil/features/sections/data/repositories/section_repo_imp.dart';
 import 'package:almasar_alamithil/features/sections/domain/repositories/section_repo.dart';
 import 'package:almasar_alamithil/features/sections/domain/usecases/section_use_case.dart';
+import 'package:almasar_alamithil/features/rental_conditions/data/datasource/rental_condition_data_source.dart';
+import 'package:almasar_alamithil/features/rental_conditions/data/repositories/rental_condition_repo_imp.dart';
+import 'package:almasar_alamithil/features/rental_conditions/domain/repositories/rental_condition_repo.dart';
+import 'package:almasar_alamithil/features/rental_conditions/domain/usecases/rental_condition_use_cases.dart';
 import 'package:almasar_alamithil/features/settings/data/datasource/settings_data_source.dart';
 import 'package:almasar_alamithil/features/settings/data/repository/settings_repo_imp.dart';
 import 'package:almasar_alamithil/features/settings/domain/repositories/settings_repo.dart';
@@ -105,6 +109,12 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<SectionRepo>(SectionRepoImp(sl.get()));
   sl.registerSingleton<SectionUseCases>(SectionUseCases(sl.get()));
 
+  sl.registerSingleton<RentalConditionDataSource>(RentalConditionDataSource());
+  sl.registerSingleton<RentalConditionRepo>(RentalConditionRepoImp(sl.get()));
+  sl.registerSingleton<RentalConditionUseCases>(
+    RentalConditionUseCases(sl.get()),
+  );
+
   // FaqCategory
   sl.registerSingleton<FaqCategoryDataSource>(FaqCategoryDataSource());
   sl.registerSingleton<FaqCategoryRepo>(FaqCategoryRepoImp(sl.get()));
@@ -161,7 +171,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<NotificationUseCases>(NotificationUseCases(sl.get()));
 
   // tickets
-  sl.registerSingleton<RemoteTicketsDataSource>(RemoteTicketsDataSource(sl.get()));
+  sl.registerSingleton<RemoteTicketsDataSource>(
+    RemoteTicketsDataSource(sl.get()),
+  );
   sl.registerSingleton<TicketsRepository>(TicketsRepoImpl(sl.get()));
   sl.registerSingleton<TicketsUseCase>(TicketsUseCase(sl.get()));
 
