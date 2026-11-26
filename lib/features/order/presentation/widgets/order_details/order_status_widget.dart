@@ -1,15 +1,9 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/widgets/button_widget.dart';
-import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_details_page/step_entity.dart';
 import 'package:almasar_alamithil/features/order/domain/entities/order_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
-
-import '../../../../../core/helper_function/convert.dart';
-import '../../../../request_permission/tracking/map_track_provider.dart';
 
 class OrderStatusWidget extends StatelessWidget {
   final StepEntity step;
@@ -41,14 +35,6 @@ class OrderStatusWidget extends StatelessWidget {
                           : Color(0xFF1A1C1E),
                     ),
                   ),
-                  // if([3,4].contains(step.id)&&(order.status.index+1)==step.id
-                  // &&LoginProvider.isUserType&&!(order.userInfoClass?.isUser??true))ButtonWidget(onTap: (){
-                  //   Provider.of<MapTrackProvider>(context,listen: false).goToMapTrackPage( lat: convertDataToDouble(order.userInfoClass!.lat!),
-                  //       lng: convertDataToDouble(order.userInfoClass!.lng!), name: order.userInfoClass!.name??"",
-                  //       locationClass: order.locationClass, id: order.id,
-                  //       deliveryId: order.userInfoClass!.id);
-                  // }, text: 'track_driver',takeSmallestWidth: true,
-                  // height: 0.04.sh,borderRadius: 6,padding: EdgeInsets.symmetric(horizontal: .03.sw),),
                 ],
               ),
               SizedBox(height: 4.h),

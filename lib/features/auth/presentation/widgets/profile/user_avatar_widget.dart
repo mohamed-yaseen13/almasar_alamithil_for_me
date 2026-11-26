@@ -1,4 +1,3 @@
-import 'package:almasar_alamithil/core/Theme/app_color.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_inputs_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
@@ -26,24 +25,19 @@ class UserAvatarWidget extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Colors.white,
-        border: Border.all(
-          color: Colors.grey,
-          width: 1,
-        ),
+        border: Border.all(color: Colors.grey, width: 1),
       ),
       child: ClipOval(
         child: Image(
           image: LoginProvider.isUserType
               ? (isUpdate
-              ? profileProvider.showUserImage()
-              : profileProvider.showAvataImage())
+                    ? profileProvider.showUserImage()
+                    : profileProvider.showAvataImage())
               : driverProvider.showAvataImage(),
           fit: LoginProvider.isUserType
-              ? (isUpdate
-              ? profileProvider.fit()
-              : profileProvider.avatarFit())
+              ? (isUpdate ? profileProvider.fit() : profileProvider.avatarFit())
               : driverProvider.fit(),
-        )
+        ),
       ),
     );
   }

@@ -8,8 +8,6 @@ import 'package:almasar_alamithil/features/settings/presentation/widgets/social_
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../widgets/settings_social_list_widget.dart';
-
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -23,22 +21,24 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 24.h),
-              if(LoginProvider.isUserType)SettingsUserAvatarWidget(),
+              if (LoginProvider.isUserType) SettingsUserAvatarWidget(),
               SettingsListWidget(),
               SizedBox(height: 10.h),
               Row(
                 children: [
-                  Image.asset(AppImages.sab,width: .40.sw,),
+                  Image.asset(AppImages.sab, width: .40.sw),
                   Spacer(),
                   Text(LanguageProvider.translate('settings', 'verified')),
-                  SizedBox(width: 10.w,),
-                  Icon(Icons.check_circle_rounded,color: Colors.green,size: 20.w,),
+                  SizedBox(width: 10.w),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    color: Colors.green,
+                    size: 20.w,
+                  ),
                 ],
               ),
               SocialSectionWidget(),
-
               SizedBox(height: 60.h),
-
             ],
           ),
         ),

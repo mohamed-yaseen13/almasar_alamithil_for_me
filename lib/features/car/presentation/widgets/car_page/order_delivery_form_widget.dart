@@ -1,8 +1,4 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
-import 'package:almasar_alamithil/core/constants/app_images.dart';
-import 'package:almasar_alamithil/core/widgets/svg_widget.dart';
-import 'package:almasar_alamithil/core/widgets/validation_widget.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_selector_provider.dart';
 import 'package:almasar_alamithil/features/branch/presentation/providers/branch_selector_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_page/map_widget.dart';
@@ -10,11 +6,8 @@ import 'package:almasar_alamithil/features/language/presentation/provider/langua
 import 'package:almasar_alamithil/features/order/presentation/widgets/create_order/order_delivery_list_widget.dart';
 import 'package:almasar_alamithil/features/settings/presentation/providers/settings_provider.dart';
 import 'package:almasar_alamithil/features/station/domain/entities/station_entity.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:provider/provider.dart';
 
 class OrderDeliveryFormWidget extends StatelessWidget {
@@ -22,7 +15,6 @@ class OrderDeliveryFormWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final addressSelectorProvider = context.watch<AddressSelectorProvider>();
     final branchSelectorProvider = context.watch<BranchSelectorProvider>();
     final carDetails = context.watch<CarDetailsProvider>();
     final settings = context.watch<SettingsProvider>().data!;
@@ -44,23 +36,14 @@ class OrderDeliveryFormWidget extends StatelessWidget {
                 style: context.text.titleMedium,
               )
             : Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   OrderDeliveryListWidget(),
-                  if(branchSelectorProvider.selectedEntity==null&&!carDetails.isStation&&settings.activeCreateMap)...[
+                  if (branchSelectorProvider.selectedEntity == null &&
+                      !carDetails.isStation &&
+                      settings.activeCreateMap) ...[
                     MapWidget(),
                   ],
-                  // SizedBox(height: 8.h),
-                  // ValidationWidget(
-                  //   conditions: [
-                  //     {
-                  //       "value":
-                  //           addressSelectorProvider.selectedEntity == null &&
-                  //           branchSelectorProvider.selectedEntity == null,
-                  //       "text": "delivery_method_required",
-                  //     },
-                  //   ],
-                  // ),
                 ],
               ),
       ],

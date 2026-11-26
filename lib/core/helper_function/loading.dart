@@ -1,8 +1,6 @@
 import 'package:almasar_alamithil/core/constants/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lottie/lottie.dart';
-import '../constants/app_lotties.dart';
 import '../constants/constants.dart';
 import 'navigation.dart';
 
@@ -32,16 +30,14 @@ void loading() {
                   ),
                   padding: EdgeInsets.all(.02.sw),
                   child: Center(
-                    // child: Lottie.asset(
-                    //   AppLottie.loading,
-                    //   width: .30.sw,
-                    //   height: .30.sw,
-                    //   fit: BoxFit.fill,
-                    // ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16),
-                      child: Image.asset(AppImages.loading,
-                      width: .30.sw,height: .30.sw,fit: BoxFit.fill,),
+                      child: Image.asset(
+                        AppImages.loading,
+                        width: .30.sw,
+                        height: .30.sw,
+                        fit: BoxFit.fill,
+                      ),
                     ),
                   ),
                 ),

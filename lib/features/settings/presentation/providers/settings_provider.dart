@@ -4,7 +4,6 @@ import 'package:almasar_alamithil/core/dialog/bottom_sheet_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/guest_dialog.dart';
 import 'package:almasar_alamithil/core/dialog/snack_bar.dart';
 import 'package:almasar_alamithil/core/helper_function/navigation.dart';
-import 'package:almasar_alamithil/features/address/presentation/providers/address_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/login/login_provider.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_operations.dart';
 import 'package:almasar_alamithil/features/auth/presentation/providers/profile/profile_provider.dart';
@@ -17,11 +16,9 @@ import 'package:almasar_alamithil/features/settings/domain/entities/profile_sett
 import 'package:almasar_alamithil/features/settings/domain/entities/settings_entity.dart';
 import 'package:almasar_alamithil/features/settings/domain/usecases/settings_use_cases.dart';
 import 'package:almasar_alamithil/features/settings/presentation/pages/webview_page.dart';
-import 'package:almasar_alamithil/features/tickets/presentation/provider/tickets_provider.dart';
 import 'package:almasar_alamithil/features/wallet/presentation/providers/wallet_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../core/models/app_review.dart';
 import '../../../driver/presentation/providers/profile/driver_profile_operations.dart';
 import '../../domain/entities/social_entity.dart';
@@ -65,7 +62,7 @@ class SettingsProvider extends ChangeNotifier {
     final context = Constants.globalContext();
     final loginProvider = context.read<LoginProvider>();
     return [
-      if (LoginProvider.isUserType)...[
+      if (LoginProvider.isUserType) ...[
         ProfileSettingEntity(
           icon: AppImages.profileIcon,
           name: 'profile',
@@ -76,7 +73,6 @@ class SettingsProvider extends ChangeNotifier {
           },
         ),
         if (data?.showBranches ?? false)
-
           ProfileSettingEntity(
             icon: AppImages.branchesIcon,
             name: 'branches',
@@ -103,50 +99,25 @@ class SettingsProvider extends ChangeNotifier {
           context.read<LanguageProvider>().goTo();
         },
       ),
-      if(AppReviewService.instance.isAvailable)ProfileSettingEntity(
-        icon: AppImages.rateUs,
-        name: 'rate_us',
-        onTap: () {
-          AppReviewService.instance.requestReview();
-          // AppReviewService.instance.openStore();
-        },
-      ),
-      // if(LoginProvider.isUserType)...[
-      //   ProfileSettingEntity(
-      //     icon: AppImages.addressIcon,
-      //     name: 'address',
-      //     onTap: () {
-      //       checkGuest(() {
-      //         context.read<AddressProvider>().goToPage();
-      //       });
-      //     },
-      //   ),
-      //   ProfileSettingEntity(
-      //     icon: AppImages.supportIcon,
-      //     name: 'support',
-      //     onTap: () {
-      //       checkGuest(() {
-      //         context.read<TicketsProvider>().goToTicketsPage();
-      //       });
-      //     },
-      //   ),
-      // ],
-
+      if (AppReviewService.instance.isAvailable)
+        ProfileSettingEntity(
+          icon: AppImages.rateUs,
+          name: 'rate_us',
+          onTap: () {
+            AppReviewService.instance.requestReview();
+          },
+        ),
       ProfileSettingEntity(
         icon: AppImages.ccImage,
         name: 'cc',
-        onTap: () {
-
-        },
+        onTap: () {},
         haveArrow: false,
         tail: 'cc_number',
       ),
       ProfileSettingEntity(
         icon: AppImages.vatImage,
         name: 'vat',
-        onTap: () {
-
-        },
+        onTap: () {},
         haveArrow: false,
         tail: 'vat_number',
       ),
@@ -196,9 +167,9 @@ class SettingsProvider extends ChangeNotifier {
               cancelText: 'cancel',
               confirm: () {
                 navPop();
-                if(LoginProvider.isUserType){
+                if (LoginProvider.isUserType) {
                   context.read<ProfileProvider>().logout();
-                }else{
+                } else {
                   context.read<DriverProfileProvider>().logout();
                 }
               },
@@ -206,7 +177,7 @@ class SettingsProvider extends ChangeNotifier {
           );
         },
       ),
-      if (ProfileProvider.isLogin&&LoginProvider.isUserType)
+      if (ProfileProvider.isLogin && LoginProvider.isUserType)
         ProfileSettingEntity(
           icon: AppImages.deleteAccountIcon,
           name: 'delete_account',
@@ -230,23 +201,20 @@ class SettingsProvider extends ChangeNotifier {
                 },
               ),
             );
-            // context.read<ProfileProvider>().confirmDeleteAccount();
           },
         ),
     ];
   }
 
   List<SocialEntity> get socialList {
-
     return [
-      if (data?.facebook!=null)
+      if (data?.facebook != null)
         SocialEntity(icon: AppImages.facebook, url: data!.facebook!),
 
       if (data?.instagram != null)
         SocialEntity(icon: AppImages.instagram, url: data!.instagram!),
 
-      if (data?.x != null)
-        SocialEntity(icon: AppImages.x, url: data!.x!),
+      if (data?.x != null) SocialEntity(icon: AppImages.x, url: data!.x!),
 
       if (data?.youtube != null)
         SocialEntity(icon: AppImages.youtube, url: data!.youtube!),
@@ -261,5 +229,4 @@ class SettingsProvider extends ChangeNotifier {
         SocialEntity(icon: AppImages.linkedin, url: data!.linkedin!),
     ];
   }
-
 }

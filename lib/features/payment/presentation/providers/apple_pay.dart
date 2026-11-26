@@ -1,11 +1,8 @@
-
 import 'dart:convert';
-
+import 'dart:developer';
 import 'package:almasar_alamithil/features/order/domain/usecases/order_use_cases.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:pay/pay.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../core/constants/constants.dart';
 import '../../../../core/dialog/snack_bar.dart';
 import '../../../../core/helper_function/loading.dart';
@@ -15,19 +12,28 @@ import '../../../settings/presentation/providers/settings_provider.dart';
 class ApplePay {
   OrderUseCases useCases;
   ApplePay(this.useCases);
-   Future<bool> onApplePayPressed(num total,String type,{int? reservationId}) async {
-    SettingsProvider settingsProvider = Provider.of(Constants.globalContext(),listen: false);
+  Future<bool> onApplePayPressed(
+    num total,
+    String type, {
+    int? reservationId,
+  }) async {
+    SettingsProvider settingsProvider = Provider.of(
+      Constants.globalContext(),
+      listen: false,
+    );
     SettingsEntity settingsEntity = settingsProvider.data!;
     final paymentItems = [
       PaymentItem(
         label: 'Reservation',
         amount: total.toString(),
         status: PaymentItemStatus.final_price,
-      )
+      ),
     ];
 
-    String id = (settingsEntity.applePayId ?? "merchant.almsar.apple.paay").trim();
-    String defaultApplePay = '''
+    String id = (settingsEntity.applePayId ?? "merchant.almsar.apple.paay")
+        .trim();
+    String defaultApplePay =
+        '''
 {
   "provider": "apple_pay",
   "data": {
@@ -55,16 +61,16 @@ class ApplePay {
 }
 ''';
 
-
     final m = {
-      PayProvider.apple_pay:PaymentConfiguration.fromJsonString(
-          defaultApplePay),
+      PayProvider.apple_pay: PaymentConfiguration.fromJsonString(
+        defaultApplePay,
+      ),
     };
 
     try {
-      final result = await Pay(m).showPaymentSelector(PayProvider.apple_pay, paymentItems);
-
-
+      final result = await Pay(
+        m,
+      ).showPaymentSelector(PayProvider.apple_pay, paymentItems);
 
       loading();
 
@@ -78,24 +84,24 @@ class ApplePay {
         "price": total,
         'type': type,
       };
-      if(reservationId!=null){
+      if (reservationId != null) {
         body['reservation_id'] = reservationId;
       }
       var response = await useCases.applePay(body);
       navPopLoading();
-      // const encoder = JsonEncoder.withIndent('  ');
-      // debugPrint(encoder.convert(result));
-      // return false;
-      return response.fold((l) {
-        showToast(l.message!);
-        return false;
-      }, (r) {
-        return true;
-      });
+      return await response.fold(
+        (l) {
+          showToast(l.message!);
+          return false;
+        },
+        (r) {
+          return true;
+        },
+      );
 
       // onPaymentResult(result);
     } catch (e) {
-      print(e);
+      log(e.toString());
       return false;
     }
   }

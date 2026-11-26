@@ -9,24 +9,28 @@ import '../../domain/entities/ticket_entity.dart';
 import '../../domain/usecases/tickets_use_case.dart';
 import 'add_ticket_provider.dart';
 
-class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass<TicketProblemCategoryEntity>{
-
+class TicketsCategoryProvider extends ChangeNotifier
+    implements DropDownClass<TicketProblemCategoryEntity> {
   TicketProblemCategoryEntity? problemCategory;
-  List<TicketProblemCategoryEntity>?categoriesList;
+  List<TicketProblemCategoryEntity>? categoriesList;
   final TicketsUseCase ticketsUseCase;
   TicketsCategoryProvider(this.ticketsUseCase);
 
   Future getCategories() async {
-    categoriesList= [];
+    categoriesList = [];
     Map<String, dynamic> data = {};
-    Either<DioException, List<TicketProblemCategoryEntity>> response = await ticketsUseCase.getTicketCategory(data);
-    response.fold((l) {
-      showToast(l.message??"");
-    }, (r) {
-      categoriesList ??=[];
-      categoriesList?.addAll(r);
-      notifyListeners();
-    });
+    Either<DioException, List<TicketProblemCategoryEntity>> response =
+        await ticketsUseCase.getTicketCategory(data);
+    response.fold(
+      (l) {
+        showToast(l.message ?? "");
+      },
+      (r) {
+        categoriesList ??= [];
+        categoriesList?.addAll(r);
+        notifyListeners();
+      },
+    );
   }
 
   @override
@@ -36,7 +40,7 @@ class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass<Ti
 
   @override
   String displayedOptionName(type) {
-    return type?.name??"";
+    return type.name;
   }
 
   @override
@@ -65,11 +69,17 @@ class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass<Ti
   }
 
   @override
-  Future onTap(data) async{
-    problemCategory= data;
-    AddTicketProvider addTicketCubit= Provider.of<AddTicketProvider>(Constants.globalContext(),listen: false);
-    addTicketCubit.ticketInputs.firstWhere((element) => element.key=="ticket_category_id",)
-        .controller.text = problemCategory?.name??"";
+  Future onTap(data) async {
+    problemCategory = data;
+    AddTicketProvider addTicketCubit = Provider.of<AddTicketProvider>(
+      Constants.globalContext(),
+      listen: false,
+    );
+    addTicketCubit.ticketInputs
+            .firstWhere((element) => element.key == "ticket_category_id")
+            .controller
+            .text =
+        problemCategory?.name ?? "";
     notifyListeners();
   }
 
@@ -82,12 +92,14 @@ class TicketsCategoryProvider extends ChangeNotifier implements DropDownClass<Ti
   String? titleName() {
     return null;
   }
+
   @override
-  bool isSame(TicketProblemCategoryEntity? first, TicketProblemCategoryEntity? second) {
+  bool isSame(
+    TicketProblemCategoryEntity? first,
+    TicketProblemCategoryEntity? second,
+  ) {
     if (first == null || second == null) return first == second;
 
     return first.id == second.id;
   }
-
-
 }

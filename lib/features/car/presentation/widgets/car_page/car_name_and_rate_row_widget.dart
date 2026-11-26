@@ -1,6 +1,5 @@
 import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/car_rate_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,19 +37,9 @@ class CarNameAndRateRowWidget extends StatelessWidget {
                 color: Color(0xFF747878),
               ),
             ),
-
           ],
         ),
         Spacer(),
-        // if((car.rate??0)>0)Container(
-        //   width: 45.w,
-        //   height: 24.h,
-        //   decoration: BoxDecoration(
-        //     borderRadius: BorderRadius.circular(1000.r),
-        //     color: Color(0xFFFCC340).withAlpha(40),
-        //   ),
-        //   child: CarRateWidget(rate: car.rate.toString()),
-        // ),
       ],
     );
   }

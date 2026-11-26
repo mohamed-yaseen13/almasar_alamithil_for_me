@@ -3,7 +3,6 @@ import 'package:almasar_alamithil/core/Theme/app_theme.dart';
 import 'package:almasar_alamithil/core/widgets/button_widget.dart';
 import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
 import 'package:almasar_alamithil/features/car/presentation/providers/car_details_provider.dart';
-import 'package:almasar_alamithil/features/car/presentation/widgets/car_rate_widget.dart';
 import 'package:almasar_alamithil/features/car/presentation/widgets/car_spec_widget.dart';
 import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +29,6 @@ class SectionCarDetailsWidget extends StatelessWidget {
                 style: context.text.titleMedium!.copyWith(fontSize: 12.sp),
               ),
               Spacer(),
-              // if ((car.rate ?? 0) > 0) CarRateWidget(rate: car.rate.toString()),
             ],
           ),
           SizedBox(height: 12.h),
