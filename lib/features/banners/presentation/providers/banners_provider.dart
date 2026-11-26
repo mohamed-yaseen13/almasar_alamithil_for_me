@@ -23,6 +23,7 @@ class BannersProvider extends ChangeNotifier {
     final result = await useCase.getBanners();
     result.fold(
       (l) {
+        isError = true;
         showToast(l.message!);
       },
       (r) {

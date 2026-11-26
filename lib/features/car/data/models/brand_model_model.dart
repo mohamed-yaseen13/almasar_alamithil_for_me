@@ -1,5 +1,5 @@
-import 'package:almasar_alamithil/features/car/data/models/brand_model.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/brand_model_entity.dart';
+import '../../domain/entities/brand_model_entity.dart';
+import 'brand_model.dart';
 
 class BrandModelModel extends BrandModelEntity {
   BrandModelModel({

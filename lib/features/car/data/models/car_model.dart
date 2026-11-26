@@ -1,11 +1,11 @@
-import 'package:almasar_alamithil/core/helper_function/convert.dart';
-import 'package:almasar_alamithil/core/models/image_model.dart';
-import 'package:almasar_alamithil/features/car/data/models/brand_model_model.dart';
-import 'package:almasar_alamithil/features/car/data/models/feature_model.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/car_entity.dart';
-import 'package:almasar_alamithil/features/favorite/presentation/providers/favorite_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/constants.dart';
+import '../../../../core/helper_function/convert.dart';
+import '../../../../core/models/image_model.dart';
+import '../../domain/entities/car_entity.dart';
+import 'brand_model_model.dart';
+import 'feature_model.dart';
+import '../../../favorite/presentation/providers/favorite_provider.dart';
 
 class CarModel extends CarEntity {
   CarModel({
@@ -15,7 +15,6 @@ class CarModel extends CarEntity {
     required super.type,
     required super.price,
     required super.offerPrice,
-    // required super.rate,
     required super.isFavorited,
     required super.finalPrice,
     required super.image,
@@ -74,7 +73,6 @@ class CarModel extends CarEntity {
       type: json['type'],
       price: convertDataToNum(json['price']),
       offerPrice: convertDataToNumNull(json['offer_price']),
-      // rate: convertDataToNum(json['rate']),
       isFavorited: isFavorite,
       finalPrice: convertDataToNum(json['final_price']),
       image: image,

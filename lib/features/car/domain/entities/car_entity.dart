@@ -1,7 +1,7 @@
-import 'package:almasar_alamithil/core/models/image_entity.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/brand_model_entity.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/feature_entity.dart';
-import 'package:almasar_alamithil/features/language/presentation/provider/language_provider.dart';
+import '../../../../core/models/image_entity.dart';
+import '../../../language/presentation/provider/language_provider.dart';
+import 'brand_model_entity.dart';
+import 'feature_entity.dart';
 
 class CarEntity {
   int id;
@@ -10,7 +10,6 @@ class CarEntity {
   String type;
   num price;
   num? offerPrice;
-  // num? rate;
   bool isFavorited;
   num finalPrice;
   ImageEntity? image;
@@ -28,7 +27,6 @@ class CarEntity {
     required this.type,
     required this.price,
     required this.offerPrice,
-    // required this.rate,
     required this.isFavorited,
     required this.finalPrice,
     required this.image,

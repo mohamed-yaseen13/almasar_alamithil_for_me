@@ -1,5 +1,5 @@
-import 'package:almasar_alamithil/core/helper_function/convert.dart';
-import 'package:almasar_alamithil/features/car/domain/entities/feature_entity.dart';
+import '../../../../core/helper_function/convert.dart';
+import '../../domain/entities/feature_entity.dart';
 
 class FeatureModel extends FeatureEntity {
   FeatureModel({

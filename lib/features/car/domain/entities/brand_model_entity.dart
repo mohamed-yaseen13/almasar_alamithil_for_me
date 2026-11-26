@@ -1,4 +1,4 @@
-import 'package:almasar_alamithil/features/car/domain/entities/brand_entity.dart';
+import 'brand_entity.dart';
 
 class BrandModelEntity {
   int id;

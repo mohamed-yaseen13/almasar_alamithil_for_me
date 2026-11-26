@@ -1,4 +1,4 @@
-import 'package:almasar_alamithil/features/car/domain/entities/brand_entity.dart';
+import '../../domain/entities/brand_entity.dart';
 
 class BrandModel extends BrandEntity {
   BrandModel({required super.id, required super.name});
