@@ -46,18 +46,17 @@ class _DropDownOptionWidgetState extends State<DropDownOptionWidget> {
             child: ListTile(
               leading: Transform.scale(
                 scale: Constants.isTablet ? 2 : 1,
-                child: Radio<bool>(
-                  value: true,
-                  groupValue: widget.dropDownClass.isSame(
-                    widget.selected,
-                    widget.data,
-                  ),
-                  onChanged: (_) {
+                child: RadioGroup<dynamic>(
+                  groupValue: widget.selected,
+                  onChanged: (val) {
                     widget.rebuild();
                   },
-                  activeColor: colors.primary,
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  child: Radio<dynamic>(
+                    value: widget.data,
+                    activeColor: colors.primary,
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
               ),
               horizontalTitleGap: .02.sw,
